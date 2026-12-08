@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IIT Delhi Creator Awards 2026 — Official Indian Creator Honours</title>
+  <title>Creator Awards 2026 — IIT Delhi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,10 +61,41 @@
       background-size: 60px 60px;
     }
 
+    /* Smooth View Transition Animations */
+    @keyframes viewFadeSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.99);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .view-enter {
+      animation: viewFadeSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Stage Curtain Sweep Overlay */
+    #page-transition-overlay {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.24s ease-out;
+      background: radial-gradient(circle at 50% 35%, rgba(223, 185, 116, 0.16), rgba(7, 7, 9, 0.92) 75%);
+      backdrop-filter: blur(6px);
+    }
+
+    #page-transition-overlay.active {
+      opacity: 1;
+    }
+
     /* Scroll reveal animations */
     .reveal-section {
       opacity: 0;
-      transform: translateY(30px);
+      transform: translateY(28px);
       transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -76,10 +107,10 @@
 
     @keyframes goldGlowPulse {
       0%, 100% {
-        box-shadow: 0 0 24px rgba(223, 185, 116, 0.14);
+        box-shadow: 0 0 24px rgba(223, 185, 116, 0.15);
       }
       50% {
-        box-shadow: 0 0 42px rgba(247, 224, 174, 0.28);
+        box-shadow: 0 0 42px rgba(247, 224, 174, 0.3);
       }
     }
 
@@ -107,18 +138,9 @@
 <body class="bg-[#070709] text-slate-100 min-h-screen flex flex-col justify-between relative selection:bg-[#DFB974] selection:text-slate-950">
 
   <!-- =========================================================================
-       IIT DELHI CAMPUS & SUMMIT MOTION BACKGROUND (VIDEO + CANVAS)
+       IIT DELHI CAMPUS & AUDITORIUM MOTION BACKGROUND + WATERMARK
        ========================================================================= -->
   <div id="summit-backdrop" class="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#070709]">
-    <video
-      id="bg-summit-video"
-      class="w-full h-full object-cover opacity-25 scale-105 transition-opacity duration-700"
-      autoplay
-      muted
-      loop
-      playsinline
-    ></video>
-
     <canvas id="campus-motion-canvas" class="absolute inset-0 w-full h-full"></canvas>
 
     <div
@@ -129,13 +151,11 @@
 
     <!-- Subtle Fixed Full-Page IIT Delhi Crest & Architectural Watermark -->
     <div class="fixed inset-0 flex items-center justify-center pointer-events-none select-none opacity-[0.042]">
-      <svg viewBox="0 0 420 420" fill="none" class="w-[340px] h-[340px] sm:w-[500px] sm:h-[500px] text-[#DFB974]" stroke="currentColor">
+      <svg viewBox="0 0 420 420" fill="none" class="w-[300px] h-[300px] sm:w-[460px] sm:h-[460px] lg:w-[540px] lg:h-[540px] text-[#DFB974]" stroke="currentColor">
         <circle cx="210" cy="210" r="192" stroke-width="2" />
         <circle cx="210" cy="210" r="176" stroke-width="1" stroke-dasharray="6 6" />
-        <!-- Outer Engineering Gear Teeth -->
         <circle cx="210" cy="210" r="144" stroke-width="10" stroke-dasharray="14 14.3" />
         <circle cx="210" cy="210" r="126" stroke-width="1.5" />
-        <!-- IIT Delhi Main Building Dome & Arch Silhouette -->
         <path d="M148 252 V198 C148 164 176 140 210 140 C244 140 272 164 272 198 V252" stroke-width="2.5" />
         <path d="M196 140 V116 L210 104 L224 116 V140" stroke-width="2" />
         <line x1="210" y1="88" x2="210" y2="104" stroke-width="2" />
@@ -152,11 +172,20 @@
     </div>
   </div>
 
+  <!-- Stage Transition Curtain Overlay -->
+  <div id="page-transition-overlay" class="fixed inset-0 z-40 flex items-center justify-center">
+    <div class="text-center">
+      <div class="w-12 h-12 mx-auto rounded-full border border-[#DFB974]/60 flex items-center justify-center font-display text-xs font-extrabold text-[#F7E0AE] tracking-widest">
+        IITD
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notifications -->
-  <div id="toast-container" class="fixed top-5 right-5 z-[95] flex flex-col gap-2.5 pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-24 right-4 sm:right-6 z-[95] flex flex-col gap-2.5 pointer-events-none max-w-[90vw]"></div>
 
   <!-- =========================================================================
-       MODAL 1: REGISTER / SIGN IN & GOOGLE AUTHENTICATION GATE
+       MODAL: REGISTER / SIGN IN & GOOGLE AUTHENTICATION GATE
        ========================================================================= -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
     <div class="w-full max-w-md rounded-3xl bg-[#110F0C] border border-[#DFB974]/45 p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
@@ -227,7 +256,7 @@
               type="password"
               required
               placeholder="Enter your password"
-              class="w-full pl-4 pr-12 py-3 rounded-xl bg-black/75 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#DFB974]"
+              class="w-full pl-4 pr-14 py-3 rounded-xl bg-black/75 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#DFB974]"
             />
             <button
               id="toggle-signin-pwd"
@@ -287,7 +316,7 @@
               required
               minlength="4"
               placeholder="Minimum 4 characters"
-              class="w-full pl-4 pr-12 py-3 rounded-xl bg-black/75 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#DFB974]"
+              class="w-full pl-4 pr-14 py-3 rounded-xl bg-black/75 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#DFB974]"
             />
             <button
               id="toggle-register-pwd"
@@ -333,7 +362,7 @@
         <span>Continue with Google Account</span>
       </button>
 
-      <!-- Instant Gmail Quick-Pass Box (revealed when clicking Continue with Google Account) -->
+      <!-- Instant Gmail Quick-Pass Box -->
       <form id="google-quick-pass-form" class="hidden mt-3.5 p-3.5 rounded-2xl bg-black/75 border border-[#DFB974]/35 space-y-2.5">
         <p class="text-[11px] text-[#F7E0AE] font-semibold">
           Verify your Google / Gmail address to continue:
@@ -356,123 +385,145 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 2: HOST PIN MODAL
+       TOP HEADER (DIRECT HOME LOGO + SOUND TOGGLE + REGISTER/SIGN IN)
        ========================================================================= -->
-  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="w-full max-w-sm rounded-3xl bg-[#110F0C] border border-[#DFB974]/45 p-6 shadow-2xl relative">
-      <button
-        id="close-pin-modal"
-        type="button"
-        class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white"
-        aria-label="Close PIN Modal"
-      >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </button>
-
-      <div class="flex items-center gap-2.5 text-[#F7E0AE] mb-2.5">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        </svg>
-        <h3 class="text-lg font-bold text-white">Host Control Access</h3>
-      </div>
-      <p class="text-xs text-slate-400 mb-4">
-        Votes, winners, categories, speakers aur backdrop control karne ke liye PIN daalo (<span class="text-[#F7E0AE] font-mono">1234</span>).
-      </p>
-
-      <form id="pin-form" class="space-y-3">
-        <input
-          id="host-pin-input"
-          type="password"
-          placeholder="Enter PIN (1234)"
-          class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-center text-lg tracking-widest font-mono text-white focus:outline-none focus:border-[#DFB974]"
-        />
-        <button
-          type="submit"
-          class="w-full py-3 rounded-xl bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B58C45] text-slate-950 font-black text-sm hover:brightness-110 transition-all"
-        >
-          Unlock Control Panel
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- =========================================================================
-       TOP HEADER, MAIN CONTENT SHELL & OFFICIAL IIT DELHI FOOTER
-       ========================================================================= -->
-  <header class="relative z-10 border-b border-[#DFB974]/20 bg-[#080706]/90 backdrop-blur-xl sticky top-0">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+  <header class="relative z-20 border-b border-[#DFB974]/20 bg-[#080706]/90 backdrop-blur-xl sticky top-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Top Logo: Clicking directly returns to Homepage with smooth animation -->
       <button
         id="brand-logo-btn"
         type="button"
-        class="flex items-center gap-3 text-left group focus:outline-none select-none"
-        title="IIT Delhi Creator Awards 2026"
+        class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none select-none"
+        title="Return to Homepage"
       >
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#F7E0AE] via-[#DFB974] to-[#8C682B] p-[1.5px] shadow-lg shadow-[#DFB974]/15 group-hover:scale-105 transition-transform">
-          <div class="w-full h-full bg-[#090806] rounded-[10px] flex items-center justify-center font-display font-extrabold text-sm text-[#F7E0AE]">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#F7E0AE] via-[#DFB974] to-[#8C682B] p-[1.5px] shadow-lg shadow-[#DFB974]/15 group-hover:scale-105 transition-transform shrink-0">
+          <div class="w-full h-full bg-[#090806] rounded-[10px] flex items-center justify-center font-display font-extrabold text-xs sm:text-sm text-[#F7E0AE]">
             IITD
           </div>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <span class="font-display text-base sm:text-xl font-bold tracking-wider uppercase bg-gradient-to-r from-[#FFF0C2] via-[#DFB974] to-[#B78E46] bg-clip-text text-transparent">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span class="font-display text-sm sm:text-xl font-bold tracking-wider uppercase bg-gradient-to-r from-[#FFF0C2] via-[#DFB974] to-[#B78E46] bg-clip-text text-transparent">
               Creator Awards
             </span>
-            <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-[#DFB974]/15 text-[#F7E0AE] border border-[#DFB974]/40">
+            <span class="px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-[#DFB974]/15 text-[#F7E0AE] border border-[#DFB974]/40">
               2026
             </span>
           </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">
+          <p class="text-[10px] sm:text-[11px] text-slate-400">
             IIT Delhi • Indian Creator Honours
           </p>
         </div>
       </button>
 
-      <div id="header-right-slot" class="flex items-center gap-3 sm:gap-4"></div>
+      <!-- Right Controls: Sound Toggle + Voter Status -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="sound-toggle-btn"
+          type="button"
+          class="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#DFB974]/15 border border-[#DFB974]/30 text-[#F7E0AE] transition-all"
+          title="Toggle Ambient UI Sound"
+          aria-label="Toggle Sound Effects"
+        >
+          <!-- Sound Icon injected by JS -->
+        </button>
+
+        <div id="header-right-slot" class="flex items-center gap-2 sm:gap-3"></div>
+      </div>
     </div>
   </header>
 
+  <!-- =========================================================================
+       MAIN CONTENT SHELL
+       ========================================================================= -->
   <main id="app-main" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"></main>
 
+  <!-- =========================================================================
+       OFFICIAL IIT DELHI FOOTER (APP ICONS + SINGLE CONTACT)
+       ========================================================================= -->
   <footer class="relative z-10 border-t border-[#DFB974]/25 bg-[#080706]/95 backdrop-blur-xl mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
       <div class="space-y-2.5">
         <p class="font-display text-lg font-bold tracking-wider text-[#F7E0AE]">
-          IIT DELHI CREATOR AWARDS 2026
+          CREATOR AWARDS 2026 — IIT DELHI
         </p>
         <p class="text-xs text-slate-400 leading-relaxed">
           Celebrating Indian streamers, gaming voices, storytellers, and digital creators across Bharat at IIT Delhi.
         </p>
       </div>
 
-      <div class="space-y-2.5">
+      <!-- Official Social Media App Icons -->
+      <div class="space-y-3">
         <h3 class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#DFB974]">
           IIT Delhi Official Socials
         </h3>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <a href="https://www.instagram.com/iitdelhi/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#DFB974]/15 border border-[#DFB974]/25 text-xs text-[#F7E0AE] transition-colors">
-            Instagram • @iitdelhi
+        <div class="flex items-center gap-3 pt-1">
+          <!-- Instagram Official -->
+          <a
+            href="https://www.instagram.com/iitdelhi/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="IIT Delhi Official Instagram"
+            title="IIT Delhi on Instagram"
+            class="w-11 h-11 rounded-xl bg-white/[0.04] hover:bg-[#DFB974]/20 border border-[#DFB974]/35 hover:border-[#F7E0AE] flex items-center justify-center text-[#F7E0AE] transition-all hover:-translate-y-0.5 shadow-md"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
           </a>
-          <a href="https://x.com/iitdelhi" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#DFB974]/15 border border-[#DFB974]/25 text-xs text-[#F7E0AE] transition-colors">
-            X • @iitdelhi
+
+          <!-- X (Twitter) Official -->
+          <a
+            href="https://x.com/iitdelhi"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="IIT Delhi Official X (Twitter)"
+            title="IIT Delhi on X"
+            class="w-11 h-11 rounded-xl bg-white/[0.04] hover:bg-[#DFB974]/20 border border-[#DFB974]/35 hover:border-[#F7E0AE] flex items-center justify-center text-[#F7E0AE] transition-all hover:-translate-y-0.5 shadow-md"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
           </a>
-          <a href="https://www.youtube.com/@iitdelhi" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#DFB974]/15 border border-[#DFB974]/25 text-xs text-[#F7E0AE] transition-colors">
-            YouTube • @iitdelhi
+
+          <!-- YouTube Official -->
+          <a
+            href="https://www.youtube.com/@IITDelhiOfficial"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="IIT Delhi Official YouTube"
+            title="IIT Delhi on YouTube"
+            class="w-11 h-11 rounded-xl bg-white/[0.04] hover:bg-[#DFB974]/20 border border-[#DFB974]/35 hover:border-[#F7E0AE] flex items-center justify-center text-[#F7E0AE] transition-all hover:-translate-y-0.5 shadow-md"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
           </a>
-          <a href="https://www.linkedin.com/school/iitdelhi/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#DFB974]/15 border border-[#DFB974]/25 text-xs text-[#F7E0AE] transition-colors">
-            LinkedIn • IIT Delhi
+
+          <!-- LinkedIn Official -->
+          <a
+            href="https://www.linkedin.com/school/indian-institute-of-technology-delhi/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="IIT Delhi Official LinkedIn"
+            title="IIT Delhi on LinkedIn"
+            class="w-11 h-11 rounded-xl bg-white/[0.04] hover:bg-[#DFB974]/20 border border-[#DFB974]/35 hover:border-[#F7E0AE] flex items-center justify-center text-[#F7E0AE] transition-all hover:-translate-y-0.5 shadow-md"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
           </a>
         </div>
       </div>
 
+      <!-- Single Official Contact -->
       <div class="space-y-2.5">
         <h3 class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#DFB974]">
           Contact Us
         </h3>
-        <p class="text-xs text-slate-300">
+        <p class="text-xs text-slate-300 leading-relaxed">
           Indian Institute of Technology Delhi, Hauz Khas, New Delhi - 110016, India
         </p>
         <p class="text-xs">
@@ -484,29 +535,80 @@
     </div>
 
     <div class="border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <p>© 2026 IIT Delhi Creator Awards. All rights reserved.</p>
-        <button
-          id="footer-host-btn"
-          type="button"
-          class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#F7E0AE] transition-colors"
-          title="Host Control Access"
-        >
-          <span>🔒</span>
-          <span>Host</span>
-        </button>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center sm:text-left text-xs text-slate-500">
+        <p>© 2026 Creator Awards — IIT Delhi. All rights reserved.</p>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================================
-       COMPLETE CLIENT-SIDE ENGINE (16 CATEGORIES, 128 STREAMERS, SPEAKERS, 9-SLOT GALLERY)
+       COMPLETE STANDALONE APPLICATION ENGINE
        ========================================================================= -->
   <script>
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'iitd_creator_awards_2026_full_v1';
+      const STORAGE_KEY = 'iitd_creator_awards_2026_ghpages_v1';
+
+      // =========================================================================
+      // SUBTLE PROFESSIONAL WEB AUDIO SYNTHESIZER (ZERO EXTERNAL SOUND FILES)
+      // =========================================================================
+      const SoundFX = {
+        enabled: true,
+        ctx: null,
+
+        ensureContext() {
+          if (!this.enabled) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+
+        playTone(freq, duration = 0.22, type = 'sine', volume = 0.045, delay = 0) {
+          try {
+            const ctx = this.ensureContext();
+            if (!ctx) return;
+            const now = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(volume, now + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (_e) {}
+        },
+
+        // Soft luxury glass chime on page transitions
+        playTransition() {
+          this.playTone(587.33, 0.24, 'sine', 0.038, 0);      // D5
+          this.playTone(880.00, 0.32, 'triangle', 0.03, 0.055); // A5
+        },
+
+        // Warm royal harmonic chord when casting a vote
+        playVoteSuccess() {
+          this.playTone(523.25, 0.28, 'sine', 0.042, 0);      // C5
+          this.playTone(659.25, 0.30, 'sine', 0.038, 0.06);   // E5
+          this.playTone(783.99, 0.38, 'triangle', 0.036, 0.12); // G5
+          this.playTone(1046.5, 0.45, 'sine', 0.028, 0.18);   // C6
+        },
+
+        // Delicate tactile click for buttons & modals
+        playSoftTap() {
+          this.playTone(740, 0.09, 'sine', 0.025, 0);
+        }
+      };
 
       const ACCENT_PALETTES = {
         gold: {
@@ -564,7 +666,7 @@
         'from-violet-600 via-purple-950 to-slate-950'
       ];
 
-      // All 16 Categories (India-focused copy, zero 'project' or 'global')
+      // All 16 Categories (India-focused copy)
       const INITIAL_CATEGORIES = [
         {
           id: 'cat-gaming-streamer-2026',
@@ -855,77 +957,143 @@
               handle,
               platform,
               avatar: '',
-              votes,
-              forcedWinner: false
+              votes
             });
           });
         });
         return list;
       }
 
-      // Past Speakers associated with IIT Delhi events & conclaves
+      // 6 Pre-loaded Past Speakers with Zero-Glitch Editorial Portraits
       const INITIAL_SPEAKERS = [
         {
           id: 'spk-1',
           name: 'Nandan Nilekani',
           role: 'IIT Delhi Alumnus • Co-founder, Infosys',
           event: 'IIT Delhi Leadership & Innovation Conclave',
-          initials: 'NN',
-          photo: ''
+          accent: '#DFB974',
+          glasses: true,
+          hairStyle: 'silver',
+          suitColor: '#1E293B'
         },
         {
           id: 'spk-2',
           name: 'Jayant Sinha',
           role: 'IIT Delhi Alumnus • Policy & Tech Leader',
           event: 'IIT Delhi Summit Keynote Address',
-          initials: 'JS',
-          photo: ''
+          accent: '#67E8F9',
+          glasses: true,
+          hairStyle: 'parted',
+          suitColor: '#172554'
         },
         {
           id: 'spk-3',
           name: 'Alok Goyal',
           role: 'IIT Delhi Alumnus • Partner, Stellaris Venture Partners',
           event: 'IIT Delhi Founders & Creators Forum',
-          initials: 'AG',
-          photo: ''
+          accent: '#F7E0AE',
+          glasses: false,
+          hairStyle: 'modern',
+          suitColor: '#292524'
         },
         {
           id: 'spk-4',
           name: 'Pankaj Vermani',
           role: 'IIT Delhi Alumnus • Founder & CEO, Clovia',
           event: 'IIT Delhi Campus Conclave',
-          initials: 'PV',
-          photo: ''
+          accent: '#6EE7B7',
+          glasses: false,
+          hairStyle: 'crop',
+          suitColor: '#1E1B4B'
         },
         {
           id: 'spk-5',
           name: 'Vikram Gupta',
           role: 'IIT Delhi Alumnus • Founder, IvyCap Ventures',
           event: 'IIT Delhi Youth & Digital Summit',
-          initials: 'VG',
-          photo: ''
+          accent: '#FCD34D',
+          glasses: true,
+          hairStyle: 'silver',
+          suitColor: '#1F2937'
+        },
+        {
+          id: 'spk-6',
+          name: 'Ritesh Agarwal',
+          role: 'Founder & Group CEO, PRISM (OYO)',
+          event: 'IIT Delhi Entrepreneurship & Creator Dialogue',
+          accent: '#FDA4AF',
+          glasses: false,
+          hairStyle: 'modern',
+          suitColor: '#18181B'
         }
       ];
 
-      // 9 Gallery slots for IIT Delhi events, programs & celebrity/creator moments
-      function buildInitialGallery() {
-        const titles = [
-          'IIT Delhi Main Stage & Creator Showcase',
-          'Celebrity Guest Fireside at Dogra Hall',
-          'Live Gaming & Streamer Arena Highlights',
-          'Rendezvous Cultural Night & Crowd Energy',
-          'Tryst Tech & Digital Media Conclave',
-          'Creator Meet & Greet with IIT Delhi Students',
-          'Late-Night Stage Lights & Live Broadcast',
-          'Campus Auditorium Keynote & Panel Talk',
-          'Awards Night Trophy & Creator Celebration'
-        ];
-        return titles.map((caption, idx) => ({
-          slot: idx + 1,
-          caption,
-          image: ''
-        }));
-      }
+      // 9 Pre-loaded IIT Delhi Event & Celebrity Gallery Frames (Zero-Glitch Editorial Artwork + Optional Replace)
+      const INITIAL_GALLERY = [
+        {
+          slot: 1,
+          caption: 'IIT Delhi Main Building & Creator Showcase',
+          tag: 'INAUGURATION',
+          scene: 'main-building',
+          customImage: ''
+        },
+        {
+          slot: 2,
+          caption: 'Celebrity Guest Fireside at Dogra Hall',
+          tag: 'DOGRA HALL',
+          scene: 'dogra-hall',
+          customImage: ''
+        },
+        {
+          slot: 3,
+          caption: 'Live Gaming & Streamer Arena Finale',
+          tag: 'GAMING ARENA',
+          scene: 'gaming-arena',
+          customImage: ''
+        },
+        {
+          slot: 4,
+          caption: 'Rendezvous Cultural Night & Crowd Energy',
+          tag: 'RENDEZVOUS',
+          scene: 'cultural-night',
+          customImage: ''
+        },
+        {
+          slot: 5,
+          caption: 'Tryst Tech & Digital Media Conclave',
+          tag: 'TRYST CONCLAVE',
+          scene: 'tech-conclave',
+          customImage: ''
+        },
+        {
+          slot: 6,
+          caption: 'Creator Meet & Greet with IIT Delhi Students',
+          tag: 'CAMPUS MEET',
+          scene: 'meet-greet',
+          customImage: ''
+        },
+        {
+          slot: 7,
+          caption: 'Late-Night Stage Lights & Live Broadcast',
+          tag: 'LIVE BROADCAST',
+          scene: 'broadcast-stage',
+          customImage: ''
+        },
+        {
+          slot: 8,
+          caption: 'Alumni & Creators Panel Dialogue',
+          tag: 'KEYNOTE PANEL',
+          scene: 'panel-talk',
+          customImage: ''
+        },
+        {
+          slot: 9,
+          caption: 'Creator Awards Trophy & Grand Celebration',
+          tag: 'AWARDS NIGHT',
+          scene: 'trophy-night',
+          customImage: ''
+        }
+      ];
 
       // Real companies that sponsor IIT Delhi events/fests
       const IITD_SPONSORS = [
@@ -943,17 +1111,14 @@
         return {
           currentView: 'categories',
           activeCategoryId: INITIAL_CATEGORIES[0].id,
-          votingOpen: true,
-          backdropPreset: 'iitd-gold',
-          backdropVideoUrl: '',
+          soundEnabled: true,
           voterProfile: null,
           registeredUsers: [],
           userVotes: {},
           categories: INITIAL_CATEGORIES,
           nominees: buildInitialNominees(),
-          speakers: INITIAL_SPEAKERS,
-          activeSpeakerIndex: 2, // Center spotlight speaker
-          gallery: buildInitialGallery()
+          activeSpeakerIndex: 2,
+          gallery: INITIAL_GALLERY.map((g) => ({ ...g }))
         };
       }
 
@@ -967,18 +1132,11 @@
             ...fresh,
             ...parsed,
             registeredUsers: Array.isArray(parsed.registeredUsers) ? parsed.registeredUsers : [],
-            categories:
-              Array.isArray(parsed.categories) && parsed.categories.length > 0
-                ? parsed.categories
-                : fresh.categories,
+            categories: fresh.categories,
             nominees:
               Array.isArray(parsed.nominees) && parsed.nominees.length > 0
                 ? parsed.nominees
                 : fresh.nominees,
-            speakers:
-              Array.isArray(parsed.speakers) && parsed.speakers.length > 0
-                ? parsed.speakers
-                : fresh.speakers,
             gallery:
               Array.isArray(parsed.gallery) && parsed.gallery.length === 9
                 ? parsed.gallery
@@ -990,19 +1148,14 @@
       }
 
       let state = loadState();
+      SoundFX.enabled = state.soundEnabled !== false;
       let pendingVoteNomineeId = null;
-      let logoClicks = 0;
-      let adminActiveTab = 'votes';
-      let editingCategoryId = null;
-      let editingNomineeId = null;
       let speakerAutoTimer = null;
 
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (_e) {
-          // Safe fallback if localStorage quota is full
-        }
+        } catch (_e) {}
       }
 
       function escapeHtml(str) {
@@ -1023,7 +1176,7 @@
             : type === 'error'
             ? 'bg-rose-950/95 border-rose-400/50 text-rose-200'
             : 'bg-[#17130C]/95 border-[#DFB974]/50 text-[#F7E0AE]';
-        el.className = `pointer-events-auto px-4 py-3 rounded-xl border backdrop-blur-xl shadow-2xl text-sm font-medium transition-all ${cls}`;
+        el.className = `pointer-events-auto px-4 py-3 rounded-xl border backdrop-blur-xl shadow-2xl text-xs sm:text-sm font-medium transition-all ${cls}`;
         el.textContent = msg;
         container.appendChild(el);
         setTimeout(() => {
@@ -1033,9 +1186,182 @@
       }
 
       // =========================================================================
+      // SMOOTH CINEMATIC PAGE TRANSITION HELPER
+      // =========================================================================
+      function transitionToView(nextView, categoryId = null) {
+        SoundFX.playTransition();
+        const overlay = document.getElementById('page-transition-overlay');
+        if (overlay) overlay.classList.add('active');
+
+        setTimeout(() => {
+          state.currentView = nextView;
+          if (categoryId) state.activeCategoryId = categoryId;
+          saveState();
+          renderAll(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          setTimeout(() => {
+            if (overlay) overlay.classList.remove('active');
+          }, 120);
+        }, 170);
+      }
+
+      // =========================================================================
+      // EDITORIAL SPEAKER PORTRAIT ILLUSTRATION (ZERO BROKEN IMAGES)
+      // =========================================================================
+      function renderSpeakerPortraitSvg(spk) {
+        const hairFill = spk.hairStyle === 'silver' ? '#CBD5E1' : '#1E293B';
+        const glassesSvg = spk.glasses
+          ? `<g stroke="#F7E0AE" stroke-width="2" fill="rgba(255,255,255,0.08)">
+              <rect x="108" y="106" width="26" height="15" rx="4" />
+              <rect x="146" y="106" width="26" height="15" rx="4" />
+              <line x1="134" y1="112" x2="146" y2="112" />
+            </g>`
+          : '';
+
+        return `<svg viewBox="0 0 280 340" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-${spk.id}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#271F14" />
+              <stop offset="55%" stop-color="#13100C" />
+              <stop offset="100%" stop-color="#070709" />
+            </linearGradient>
+            <radialGradient id="halo-${spk.id}" cx="50%" cy="35%" r="48%">
+              <stop offset="0%" stop-color="${spk.accent}" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="${spk.accent}" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="280" height="340" fill="url(#bg-${spk.id})" />
+          <circle cx="140" cy="120" r="115" fill="url(#halo-${spk.id})" />
+          <!-- IIT Delhi Conclave Stage Arch in Background -->
+          <path d="M55 260 V135 C55 82 95 48 140 48 C185 48 225 82 225 135 V260" fill="none" stroke="${spk.accent}" stroke-opacity="0.22" stroke-width="1.5" />
+          <path d="M75 260 V142 C75 100 105 70 140 70 C175 70 205 100 205 142 V260" fill="none" stroke="${spk.accent}" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 4" />
+
+          <!-- Tailored Blazer & Collar -->
+          <path d="M56 320 C62 246 95 218 140 218 C185 218 218 246 224 320 Z" fill="${spk.suitColor}" stroke="${spk.accent}" stroke-opacity="0.35" stroke-width="1.5" />
+          <polygon points="140,222 118,268 140,305 162,268" fill="#F8FAFC" fill-opacity="0.92" />
+          <polygon points="140,228 133,245 140,295 147,245" fill="${spk.accent}" />
+
+          <!-- Neck & Portrait Head -->
+          <rect x="125" y="168" width="30" height="44" rx="12" fill="#D6A37A" />
+          <ellipse cx="140" cy="118" rx="44" ry="54" fill="#E2B28A" />
+          <!-- Hair -->
+          <path d="M96 112 C96 72 118 56 142 56 C168 56 186 74 184 112 C178 88 162 80 140 80 C118 80 103 88 96 112 Z" fill="${hairFill}" />
+          <!-- Eyes & Warm Expression -->
+          <circle cx="122" cy="113" r="3" fill="#1E293B" />
+          <circle cx="158" cy="113" r="3" fill="#1E293B" />
+          <path d="M126 142 Q140 152 154 142" fill="none" stroke="#8C4A32" stroke-width="2.5" stroke-linecap="round" />
+          ${glassesSvg}
+
+          <!-- Top IIT Delhi Speaker Crest Pill -->
+          <rect x="74" y="16" width="132" height="22" rx="11" fill="rgba(7,7,9,0.72)" stroke="${spk.accent}" stroke-opacity="0.45" />
+          <text x="140" y="30" text-anchor="middle" fill="${spk.accent}" font-family="Inter, sans-serif" font-size="9" font-weight="800" letter-spacing="2">
+            IIT DELHI KEYNOTE
+          </text>
+        </svg>`;
+      }
+
+      // =========================================================================
+      // EDITORIAL IIT DELHI EVENT & CELEBRITY GALLERY ARTWORK (9 SCENES)
+      // =========================================================================
+      function renderGalleryArtworkSvg(item) {
+        const s = item.scene;
+        let sceneLayers = '';
+
+        if (s === 'main-building') {
+          sceneLayers = `
+            <path d="M40 220 H360" stroke="#F7E0AE" stroke-width="2" />
+            <rect x="70" y="130" width="260" height="90" fill="rgba(223,185,116,0.08)" stroke="#DFB974" stroke-width="1.5" />
+            <path d="M135 130 C135 86 165 62 200 62 C235 62 265 86 265 130" fill="rgba(247,224,174,0.14)" stroke="#F7E0AE" stroke-width="2" />
+            <line x1="200" y1="34" x2="200" y2="62" stroke="#F7E0AE" stroke-width="2" />
+            <path d="M100 220 V165 A20 20 0 0 1 140 165 V220 M180 220 V165 A20 20 0 0 1 220 165 V220 M260 220 V165 A20 20 0 0 1 300 165 V220" stroke="#F7E0AE" stroke-width="1.5" fill="none" />
+          `;
+        } else if (s === 'dogra-hall') {
+          sceneLayers = `
+            <polygon points="200,20 70,220 330,220" fill="rgba(247,224,174,0.09)" />
+            <rect x="65" y="185" width="270" height="35" fill="#1C160C" stroke="#DFB974" stroke-width="1.5" />
+            <circle cx="155" cy="142" r="14" fill="#DFB974" />
+            <path d="M132 185 C134 162 176 162 178 185 Z" fill="#F7E0AE" />
+            <circle cx="245" cy="142" r="14" fill="#67E8F9" />
+            <path d="M222 185 C224 162 266 162 268 185 Z" fill="#BAE6FD" />
+          `;
+        } else if (s === 'gaming-arena') {
+          sceneLayers = `
+            <rect x="75" y="55" width="250" height="125" rx="10" fill="rgba(145,70,255,0.16)" stroke="#C49BFF" stroke-width="1.8" />
+            <polygon points="182,92 226,117 182,142" fill="#53FC18" />
+            <path d="M55 215 H345" stroke="#53FC18" stroke-width="2" />
+            <circle cx="120" cy="200" r="10" fill="#DFB974" />
+            <circle cx="200" cy="200" r="10" fill="#F7E0AE" />
+            <circle cx="280" cy="200" r="10" fill="#DFB974" />
+          `;
+        } else if (s === 'cultural-night') {
+          sceneLayers = `
+            <line x1="80" y1="20" x2="180" y2="210" stroke="#F7E0AE" stroke-opacity="0.35" stroke-width="18" />
+            <line x1="320" y1="20" x2="220" y2="210" stroke="#FDA4AF" stroke-opacity="0.3" stroke-width="18" />
+            <path d="M40 220 Q120 175 200 210 Q280 175 360 220" fill="rgba(223,185,116,0.22)" stroke="#F7E0AE" stroke-width="1.5" />
+            <circle cx="200" cy="115" r="34" fill="none" stroke="#F7E0AE" stroke-width="2" stroke-dasharray="5 5" />
+          `;
+        } else if (s === 'tech-conclave') {
+          sceneLayers = `
+            <circle cx="200" cy="125" r="64" fill="none" stroke="#67E8F9" stroke-width="1.5" />
+            <circle cx="200" cy="125" r="42" fill="rgba(103,232,249,0.1)" stroke="#F7E0AE" stroke-width="1.5" />
+            <path d="M110 125 H136 M264 125 H290 M200 35 V61 M200 189 V215" stroke="#67E8F9" stroke-width="2" />
+          `;
+        } else if (s === 'meet-greet') {
+          sceneLayers = `
+            <circle cx="125" cy="125" r="18" fill="#F7E0AE" />
+            <path d="M96 195 C98 156 152 156 154 195 Z" fill="#DFB974" />
+            <circle cx="200" cy="118" r="20" fill="#FFF0C2" />
+            <path d="M168 195 C170 150 230 150 232 195 Z" fill="#F7E0AE" />
+            <circle cx="275" cy="125" r="18" fill="#F7E0AE" />
+            <path d="M246 195 C248 156 302 156 304 195 Z" fill="#DFB974" />
+          `;
+        } else if (s === 'broadcast-stage') {
+          sceneLayers = `
+            <rect x="90" y="65" width="220" height="120" rx="14" fill="rgba(223,185,116,0.1)" stroke="#F7E0AE" stroke-width="2" />
+            <circle cx="200" cy="125" r="28" fill="none" stroke="#53FC18" stroke-width="2" />
+            <circle cx="200" cy="125" r="10" fill="#53FC18" />
+            <rect x="112" y="82" width="46" height="18" rx="4" fill="#E11D48" />
+            <text x="135" y="94" text-anchor="middle" fill="#FFF" font-family="Inter, sans-serif" font-size="9" font-weight="800">ON AIR</text>
+          `;
+        } else if (s === 'panel-talk') {
+          sceneLayers = `
+            <rect x="60" y="168" width="280" height="16" rx="4" fill="#DFB974" />
+            <circle cx="115" cy="126" r="14" fill="#F7E0AE" />
+            <circle cx="172" cy="126" r="14" fill="#E2E8F0" />
+            <circle cx="228" cy="126" r="14" fill="#F7E0AE" />
+            <circle cx="285" cy="126" r="14" fill="#E2E8F0" />
+          `;
+        } else {
+          // trophy-night
+          sceneLayers = `
+            <path d="M162 68 H238 L228 132 C224 152 212 162 200 162 C188 162 176 152 172 132 L162 68 Z" fill="rgba(247,224,174,0.28)" stroke="#F7E0AE" stroke-width="2.5" />
+            <path d="M162 82 H142 C142 110 154 124 170 124 M238 82 H258 C258 110 246 124 230 124" fill="none" stroke="#DFB974" stroke-width="2" />
+            <rect x="188" y="162" width="24" height="28" fill="#DFB974" />
+            <rect x="164" y="190" width="72" height="16" rx="4" fill="#F7E0AE" />
+          `;
+        }
+
+        return `<svg viewBox="0 0 400 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gal-bg-${item.slot}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#231B10" />
+              <stop offset="55%" stop-color="#110E09" />
+              <stop offset="100%" stop-color="#070709" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="260" fill="url(#gal-bg-${item.slot})" />
+          ${sceneLayers}
+          <text x="200" y="244" text-anchor="middle" fill="#DFB974" fill-opacity="0.75" font-family="Cinzel, Georgia, serif" font-size="11" font-weight="700" letter-spacing="3">
+            IIT DELHI • ${escapeHtml(item.tag)}
+          </text>
+        </svg>`;
+      }
+
+      // =========================================================================
       // ARCHITECTURAL WIREFRAME SVG ICONS FOR CATEGORIES
       // =========================================================================
-      function renderCategoryWireframeSvg(iconType, strokeHex = '#E8C582', sizeClass = 'w-20 h-20') {
+      function renderCategoryWireframeSvg(iconType, strokeHex = '#E8C582', sizeClass = 'w-16 h-16 sm:w-20 sm:h-20') {
         const s = strokeHex;
         switch (iconType) {
           case 'gaming':
@@ -1164,17 +1490,7 @@
         }
       }
 
-      function renderAvatarHtml(nominee, sizeClass = 'w-16 h-16') {
-        const hasImage =
-          nominee.avatar &&
-          typeof nominee.avatar === 'string' &&
-          (nominee.avatar.startsWith('http') || nominee.avatar.startsWith('data:image'));
-
-        if (hasImage) {
-          return `<img src="${escapeHtml(nominee.avatar)}" alt="${escapeHtml(nominee.name)}" class="${sizeClass} rounded-2xl object-cover bg-slate-900 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div class="${sizeClass} rounded-2xl bg-gradient-to-br from-amber-700 to-slate-950 items-center justify-center font-black text-white text-lg shrink-0" style="display:none;">${escapeHtml((nominee.name || 'CR').slice(0, 2).toUpperCase())}</div>`;
-        }
-
+      function renderAvatarHtml(nominee, sizeClass = 'w-14 h-14 sm:w-16 sm:h-16') {
         if (nominee.id === 'cat-gaming-streamer-2026__nom-1' || (nominee.name || '').toLowerCase() === 'graphylive') {
           return `<div class="${sizeClass} rounded-2xl bg-gradient-to-br from-[#9146FF] via-[#4C1D95] to-[#0B0716] flex flex-col items-center justify-center relative overflow-hidden shrink-0 select-none">
             <span class="absolute top-1 right-1 px-1 py-0.2 bg-rose-600 text-[7px] font-black text-white rounded">LIVE</span>
@@ -1211,25 +1527,8 @@
       }
 
       // =========================================================================
-      // BACKGROUND VIDEO & IIT DELHI CAMPUS / AUDITORIUM MOTION CANVAS
+      // IIT DELHI CAMPUS & AUDITORIUM MOTION CANVAS
       // =========================================================================
-      function syncBackdropVideo() {
-        const videoEl = document.getElementById('bg-summit-video');
-        if (!videoEl) return;
-        const url = (state.backdropVideoUrl || '').trim();
-        if (url) {
-          if (videoEl.src !== url) {
-            videoEl.src = url;
-            videoEl.load();
-            videoEl.play().catch(() => {});
-          }
-          videoEl.style.opacity = '0.3';
-        } else {
-          videoEl.removeAttribute('src');
-          videoEl.style.opacity = '0';
-        }
-      }
-
       function initCampusMotionCanvas() {
         const canvas = document.getElementById('campus-motion-canvas');
         if (!canvas) return;
@@ -1242,7 +1541,7 @@
           height = canvas.height = window.innerHeight;
         });
 
-        const sparks = Array.from({ length: 44 }, (_, i) => ({
+        const sparks = Array.from({ length: 42 }, (_, i) => ({
           x: ((i * 173) % 1000) / 1000,
           y: ((i * 293) % 1000) / 1000,
           r: 1 + (i % 3) * 0.7,
@@ -1264,27 +1563,14 @@
             height * 0.45,
             Math.max(width, height) * 0.8
           );
-
-          if (state.backdropPreset === 'dogra-stage') {
-            grad.addColorStop(0, 'rgba(247, 224, 174, 0.16)');
-            grad.addColorStop(0.5, 'rgba(180, 125, 45, 0.08)');
-            grad.addColorStop(1, 'rgba(7, 7, 9, 0.08)');
-          } else if (state.backdropPreset === 'campus-emerald') {
-            grad.addColorStop(0, 'rgba(52, 211, 153, 0.11)');
-            grad.addColorStop(0.5, 'rgba(223, 185, 116, 0.08)');
-            grad.addColorStop(1, 'rgba(7, 7, 9, 0.08)');
-          } else {
-            grad.addColorStop(0, 'rgba(223, 185, 116, 0.14)');
-            grad.addColorStop(0.55, 'rgba(36, 28, 16, 0.14)');
-            grad.addColorStop(1, 'rgba(7, 7, 9, 0.08)');
-          }
-
+          grad.addColorStop(0, 'rgba(223, 185, 116, 0.14)');
+          grad.addColorStop(0.55, 'rgba(36, 28, 16, 0.14)');
+          grad.addColorStop(1, 'rgba(7, 7, 9, 0.08)');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, width, height);
 
-          // IIT Delhi architectural colonnade arches along lower horizon
           const horizonY = height * 0.88;
-          const cols = Math.max(5, Math.floor(width / 195));
+          const cols = Math.max(4, Math.floor(width / 195));
           const colW = width / cols;
 
           ctx.save();
@@ -1304,7 +1590,6 @@
             ctx.stroke();
           }
 
-          // Sweeping gold stage beams
           for (let b = -1; b <= 1; b++) {
             ctx.save();
             ctx.translate(width * 0.5 + b * (width * 0.16), -30);
@@ -1323,7 +1608,6 @@
             ctx.restore();
           }
 
-          // Floating gold embers
           sparks.forEach((sp) => {
             sp.x += sp.vx;
             sp.y += sp.vy;
@@ -1362,33 +1646,50 @@
               }
             });
           },
-          { threshold: 0.12 }
+          { threshold: 0.1 }
         );
         els.forEach((el) => observer.observe(el));
       }
 
       // =========================================================================
-      // RENDER HEADER, HOMEPAGE & CATEGORY NOMINEES PAGE
+      // RENDER HEADER & SOUND TOGGLE
       // =========================================================================
+      function renderSoundButton() {
+        const btn = document.getElementById('sound-toggle-btn');
+        if (!btn) return;
+        btn.innerHTML = SoundFX.enabled
+          ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>`
+          : `<svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>`;
+      }
+
       function renderHeader() {
+        renderSoundButton();
         const slot = document.getElementById('header-right-slot');
         if (!slot) return;
 
-        const statusBadge = `<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#DFB974]/10 border border-[#DFB974]/30 text-xs font-medium text-[#F7E0AE]">
-          <span class="w-2 h-2 rounded-full ${state.votingOpen ? 'bg-emerald-400 animate-pulse' : 'bg-rose-500'}"></span>
-          <span>${state.votingOpen ? 'LIVE POLLS OPEN' : 'POLLS PAUSED'}</span>
+        const statusBadge = `<div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#DFB974]/10 border border-[#DFB974]/30 text-xs font-medium text-[#F7E0AE]">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>LIVE POLLS OPEN</span>
         </div>`;
 
         if (state.voterProfile) {
           const initial = (state.voterProfile.displayName || 'V')[0].toUpperCase();
           slot.innerHTML = `${statusBadge}
-            <div class="flex items-center gap-2.5 bg-white/[0.05] border border-[#DFB974]/35 pl-2 pr-3 py-1.5 rounded-full">
-              <div class="w-8 h-8 rounded-full bg-[#DFB974]/20 border border-[#DFB974]/50 flex items-center justify-center text-xs font-black text-[#F7E0AE]">
+            <div class="flex items-center gap-2 bg-white/[0.05] border border-[#DFB974]/35 pl-2 pr-2.5 py-1.5 rounded-full">
+              <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#DFB974]/20 border border-[#DFB974]/50 flex items-center justify-center text-xs font-black text-[#F7E0AE]">
                 ${escapeHtml(initial)}
               </div>
               <div class="hidden sm:block text-left">
                 <p class="text-xs font-semibold text-white leading-tight">${escapeHtml(state.voterProfile.displayName)}</p>
-                <p class="text-[11px] text-slate-400 leading-tight truncate max-w-[130px]">${escapeHtml(state.voterProfile.email)}</p>
+                <p class="text-[11px] text-slate-400 leading-tight truncate max-w-[120px]">${escapeHtml(state.voterProfile.email)}</p>
               </div>
               <button id="sign-out-voter-btn" type="button" class="p-1.5 rounded-full text-slate-400 hover:text-rose-400 hover:bg-white/10 transition-colors" title="Sign Out">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1400,6 +1701,7 @@
             </div>`;
 
           document.getElementById('sign-out-voter-btn')?.addEventListener('click', () => {
+            SoundFX.playSoftTap();
             state.voterProfile = null;
             state.userVotes = {};
             saveState();
@@ -1408,8 +1710,8 @@
           });
         } else {
           slot.innerHTML = `${statusBadge}
-            <button id="open-voter-auth-btn" type="button" class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-[#DFB974]/20 hover:brightness-110 active:scale-95 transition-all">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <button id="open-voter-auth-btn" type="button" class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-[#DFB974]/20 hover:brightness-110 active:scale-95 transition-all">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
                 <line x1="19" y1="8" x2="19" y2="14" />
@@ -1419,48 +1721,38 @@
             </button>`;
 
           document.getElementById('open-voter-auth-btn')?.addEventListener('click', () => {
+            SoundFX.playSoftTap();
             openAuthModal(null, 'signin');
           });
         }
       }
 
+      // =========================================================================
+      // PAST SPEAKERS SPOTLIGHT CAROUSEL (RESPONSIVE + TOUCH SWIPE)
+      // =========================================================================
       function renderPastSpeakersCarouselHtml() {
-        const speakers = state.speakers || INITIAL_SPEAKERS;
+        const speakers = INITIAL_SPEAKERS;
         const activeIdx = Math.max(0, Math.min(state.activeSpeakerIndex || 0, speakers.length - 1));
 
-        // Build ordered spotlight cards so the active speaker sits prominently in the center
         const cardItems = speakers.map((spk, idx) => {
           const offset = idx - activeIdx;
           const isCenter = idx === activeIdx;
-          const hasPhoto =
-            spk.photo &&
-            typeof spk.photo === 'string' &&
-            (spk.photo.startsWith('http') || spk.photo.startsWith('data:image'));
-
-          const visualBlock = hasPhoto
-            ? `<img src="${escapeHtml(spk.photo)}" alt="${escapeHtml(spk.name)}" class="w-full h-full object-cover" />`
-            : `<div class="w-full h-full bg-gradient-to-b from-[#2A2215] via-[#14110C] to-[#080706] flex flex-col items-center justify-center p-4 text-center relative">
-                <div class="w-20 h-20 rounded-full border-2 border-[#DFB974]/60 bg-[#DFB974]/10 flex items-center justify-center font-display text-2xl font-extrabold text-[#F7E0AE] mb-3">
-                  ${escapeHtml(spk.initials || (spk.name || 'SP').slice(0, 2).toUpperCase())}
-                </div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-[#DFB974]/80">IIT Delhi Conclave</span>
-              </div>`;
 
           return `<button
             type="button"
             data-select-speaker="${idx}"
-            class="speaker-card-btn group relative rounded-2xl overflow-hidden border transition-all duration-500 text-left focus:outline-none ${
+            class="speaker-card-btn group relative rounded-2xl overflow-hidden border transition-all duration-500 text-left focus:outline-none shrink-0 ${
               isCenter
-                ? 'w-64 sm:w-72 h-80 sm:h-96 border-[#F7E0AE] scale-100 opacity-100 z-20 gold-glow-card'
+                ? 'w-60 sm:w-72 h-80 sm:h-96 border-[#F7E0AE] scale-100 opacity-100 z-20 gold-glow-card'
                 : Math.abs(offset) === 1
-                ? 'w-48 sm:w-56 h-72 sm:h-80 border-[#DFB974]/35 scale-95 opacity-80 hover:opacity-100 z-10'
-                : 'hidden md:block w-44 h-64 border-white/10 scale-90 opacity-50 hover:opacity-80 z-0'
+                ? 'hidden sm:block w-48 sm:w-56 h-72 sm:h-80 border-[#DFB974]/35 scale-95 opacity-80 hover:opacity-100 z-10'
+                : 'hidden lg:block w-44 h-64 border-white/10 scale-90 opacity-50 hover:opacity-80 z-0'
             }"
           >
             <div class="w-full h-full ${isCenter ? '' : 'grayscale contrast-125'} transition-all duration-500">
-              ${visualBlock}
+              ${renderSpeakerPortraitSvg(spk)}
             </div>
-            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black via-black/85 to-transparent">
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black via-black/90 to-transparent">
               <p class="font-extrabold text-white ${isCenter ? 'text-lg sm:text-xl' : 'text-sm'} leading-tight">
                 ${escapeHtml(spk.name)}
               </p>
@@ -1474,11 +1766,11 @@
           </button>`;
         });
 
-        return `<div class="relative flex items-center justify-center gap-3 sm:gap-5 py-4 min-h-[360px]">
+        return `<div id="speakers-touch-area" class="relative flex items-center justify-center gap-2 sm:gap-5 py-4 min-h-[350px] sm:min-h-[400px]">
           <button
             id="prev-speaker-btn"
             type="button"
-            class="p-2.5 rounded-full bg-black/75 hover:bg-[#DFB974]/20 border border-[#DFB974]/40 text-[#F7E0AE] transition-colors z-30 shrink-0"
+            class="w-10 h-10 rounded-full bg-black/80 hover:bg-[#DFB974]/20 border border-[#DFB974]/45 text-[#F7E0AE] flex items-center justify-center transition-colors z-30 shrink-0"
             aria-label="Previous Speaker"
           >
             ←
@@ -1491,7 +1783,7 @@
           <button
             id="next-speaker-btn"
             type="button"
-            class="p-2.5 rounded-full bg-black/75 hover:bg-[#DFB974]/20 border border-[#DFB974]/40 text-[#F7E0AE] transition-colors z-30 shrink-0"
+            class="w-10 h-10 rounded-full bg-black/80 hover:bg-[#DFB974]/20 border border-[#DFB974]/45 text-[#F7E0AE] flex items-center justify-center transition-colors z-30 shrink-0"
             aria-label="Next Speaker"
           >
             →
@@ -1515,31 +1807,52 @@
       }
 
       function bindSpeakerCarouselEvents() {
-        const total = (state.speakers || INITIAL_SPEAKERS).length;
-        if (total === 0) return;
+        const total = INITIAL_SPEAKERS.length;
 
-        document.getElementById('prev-speaker-btn')?.addEventListener('click', () => {
-          state.activeSpeakerIndex = ((state.activeSpeakerIndex || 0) - 1 + total) % total;
+        const stepSpeaker = (delta) => {
+          SoundFX.playSoftTap();
+          state.activeSpeakerIndex = ((state.activeSpeakerIndex || 0) + delta + total) % total;
           saveState();
           refreshSpeakerSpotOnly();
-        });
+        };
 
-        document.getElementById('next-speaker-btn')?.addEventListener('click', () => {
-          state.activeSpeakerIndex = ((state.activeSpeakerIndex || 0) + 1) % total;
-          saveState();
-          refreshSpeakerSpotOnly();
-        });
+        document.getElementById('prev-speaker-btn')?.addEventListener('click', () => stepSpeaker(-1));
+        document.getElementById('next-speaker-btn')?.addEventListener('click', () => stepSpeaker(1));
 
         document.querySelectorAll('.speaker-card-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const idx = parseInt(btn.getAttribute('data-select-speaker'), 10);
             if (!Number.isNaN(idx)) {
+              SoundFX.playSoftTap();
               state.activeSpeakerIndex = idx;
               saveState();
               refreshSpeakerSpotOnly();
             }
           });
         });
+
+        // Mobile Touch Swipe Support
+        const touchArea = document.getElementById('speakers-touch-area');
+        if (touchArea) {
+          let touchStartX = 0;
+          touchArea.addEventListener(
+            'touchstart',
+            (e) => {
+              touchStartX = e.changedTouches[0].screenX;
+            },
+            { passive: true }
+          );
+          touchArea.addEventListener(
+            'touchend',
+            (e) => {
+              const diff = e.changedTouches[0].screenX - touchStartX;
+              if (Math.abs(diff) > 40) {
+                stepSpeaker(diff < 0 ? 1 : -1);
+              }
+            },
+            { passive: true }
+          );
+        }
       }
 
       function refreshSpeakerSpotOnly() {
@@ -1549,44 +1862,37 @@
         bindSpeakerCarouselEvents();
       }
 
+      // =========================================================================
+      // 9-SLOT PHOTO GALLERY (PRE-LOADED ARTWORK + OPTIONAL BROWSE REPLACE)
+      // =========================================================================
       function renderGallerySlotsHtml() {
-        const slots = state.gallery || buildInitialGallery();
+        const slots = state.gallery || INITIAL_GALLERY;
         return slots
           .map((item, idx) => {
-            const hasImg =
-              item.image &&
-              typeof item.image === 'string' &&
-              (item.image.startsWith('http') || item.image.startsWith('data:image'));
+            const hasCustom =
+              item.customImage &&
+              typeof item.customImage === 'string' &&
+              item.customImage.startsWith('data:image');
 
-            const previewArea = hasImg
-              ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" />`
-              : `<div class="w-full h-full bg-gradient-to-br from-[#1C160C] via-[#110E09] to-[#080706] flex flex-col items-center justify-center p-4 text-center">
-                  <div class="w-11 h-11 rounded-xl border border-[#DFB974]/40 bg-[#DFB974]/10 flex items-center justify-center font-mono text-xs font-bold text-[#F7E0AE] mb-2.5">
-                    0${item.slot}
-                  </div>
-                  <p class="text-[11px] uppercase tracking-widest text-[#DFB974]/80 font-semibold">
-                    IIT Delhi Event Frame
-                  </p>
-                  <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">
-                    ${escapeHtml(item.caption)}
-                  </p>
-                </div>`;
+            const visualHtml = hasCustom
+              ? `<img src="${escapeHtml(item.customImage)}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
+              : `<div class="w-full h-full group-hover:scale-105 transition-transform duration-500">${renderGalleryArtworkSvg(item)}</div>`;
 
             return `<div class="rounded-2xl bg-[#110E0A]/90 border border-[#DFB974]/30 hover:border-[#F7E0AE]/70 overflow-hidden flex flex-col justify-between transition-all group">
-              <div class="relative aspect-[4/3] w-full overflow-hidden bg-black">
-                ${previewArea}
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-black">
+                ${visualHtml}
                 <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/75 border border-[#DFB974]/35 text-[10px] font-mono font-bold text-[#F7E0AE]">
-                  SLOT #0${item.slot}
+                  #0${item.slot} • ${escapeHtml(item.tag)}
                 </span>
               </div>
 
-              <div class="p-3.5 space-y-2.5">
+              <div class="p-3.5 flex items-center justify-between gap-2">
                 <p class="text-xs font-semibold text-slate-200 line-clamp-1" title="${escapeHtml(item.caption)}">
                   ${escapeHtml(item.caption)}
                 </p>
-                <div class="flex items-center gap-2">
-                  <label class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 font-extrabold text-[11px] text-center cursor-pointer hover:brightness-110 transition-all">
-                    Browse Photo
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <label class="py-1.5 px-2.5 rounded-lg bg-[#DFB974]/15 hover:bg-[#DFB974]/30 border border-[#DFB974]/40 text-[#F7E0AE] font-bold text-[10px] uppercase tracking-wider cursor-pointer transition-all">
+                    Replace
                     <input
                       type="file"
                       accept="image/*"
@@ -1595,14 +1901,14 @@
                     />
                   </label>
                   ${
-                    hasImg
+                    hasCustom
                       ? `<button
                           type="button"
                           data-clear-gallery-idx="${idx}"
-                          class="gallery-clear-btn py-2 px-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 text-[11px] font-bold text-slate-300 hover:text-rose-300 transition-colors"
-                          title="Clear Photo"
+                          class="gallery-clear-btn py-1.5 px-2 rounded-lg bg-white/5 hover:bg-rose-500/20 border border-white/10 text-[10px] font-bold text-slate-300 hover:text-rose-300 transition-colors"
+                          title="Restore Default Frame"
                         >
-                          Clear
+                          Reset
                         </button>`
                       : ''
                   }
@@ -1622,9 +1928,10 @@
 
             const reader = new FileReader();
             reader.onload = () => {
+              SoundFX.playSoftTap();
               state.gallery[idx] = {
                 ...state.gallery[idx],
-                image: reader.result
+                customImage: reader.result
               };
               saveState();
               const grid = document.getElementById('photo-gallery-grid');
@@ -1632,7 +1939,7 @@
                 grid.innerHTML = renderGallerySlotsHtml();
                 bindGalleryEvents();
               }
-              showToast(`Gallery Slot #0${idx + 1} photo update ho gayi!`, 'success');
+              showToast(`Gallery Frame #0${idx + 1} updated!`, 'success');
             };
             reader.readAsDataURL(file);
           });
@@ -1642,9 +1949,10 @@
           btn.addEventListener('click', () => {
             const idx = parseInt(btn.getAttribute('data-clear-gallery-idx'), 10);
             if (Number.isNaN(idx)) return;
+            SoundFX.playSoftTap();
             state.gallery[idx] = {
               ...state.gallery[idx],
-              image: ''
+              customImage: ''
             };
             saveState();
             const grid = document.getElementById('photo-gallery-grid');
@@ -1652,12 +1960,15 @@
               grid.innerHTML = renderGallerySlotsHtml();
               bindGalleryEvents();
             }
-            showToast(`Slot #0${idx + 1} reset ho gaya.`, 'info');
+            showToast(`Frame #0${idx + 1} restored.`, 'info');
           });
         });
       }
 
-      function renderHomepage() {
+      // =========================================================================
+      // HOMEPAGE & CATEGORY NOMINEES PAGE RENDERERS
+      // =========================================================================
+      function renderHomepage(animateEnter = false) {
         const main = document.getElementById('app-main');
         const totalVotes = state.nominees.reduce((sum, n) => sum + (Number(n.votes) || 0), 0);
         const votedCount = Object.keys(state.userVotes || {}).length;
@@ -1671,24 +1982,24 @@
             return `<button
               type="button"
               data-open-category="${escapeHtml(cat.id)}"
-              class="category-card-btn group flex flex-col items-center text-center w-full max-w-[265px] focus:outline-none"
+              class="category-card-btn group flex flex-col items-center text-center w-full focus:outline-none"
             >
               <div class="relative w-full aspect-[4/3] bg-[#090806]/90 border ${pal.border} ${pal.hoverBg} ${pal.glow} transition-all duration-300 flex items-center justify-center group-hover:-translate-y-1">
                 <div class="transform group-hover:scale-110 transition-transform duration-300">
-                  ${renderCategoryWireframeSvg(cat.icon, pal.stroke, 'w-20 h-20 sm:w-24 sm:h-24')}
+                  ${renderCategoryWireframeSvg(cat.icon, pal.stroke, 'w-14 h-14 sm:w-20 sm:h-20')}
                 </div>
                 ${
                   hasVoted
-                    ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-950/90 text-emerald-300 border border-emerald-400/40">
+                    ? `<span class="absolute top-2 right-2 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-emerald-950/90 text-emerald-300 border border-emerald-400/40">
                         ✓ Voted
                       </span>`
                     : ''
                 }
-                <span class="absolute bottom-2 right-2.5 text-[10px] tracking-widest uppercase text-[#DFB974]/65 group-hover:text-[#F7E0AE] transition-colors">
+                <span class="absolute bottom-1.5 right-2 text-[9px] sm:text-[10px] tracking-widest uppercase text-[#DFB974]/70 group-hover:text-[#F7E0AE] transition-colors">
                   ${count} Nominees →
                 </span>
               </div>
-              <span class="mt-4 text-base sm:text-lg font-normal tracking-wide ${pal.text} transition-colors leading-snug">
+              <span class="mt-3 text-xs sm:text-base font-medium tracking-wide ${pal.text} transition-colors leading-snug px-1">
                 ${escapeHtml(cat.title)}
               </span>
             </button>`;
@@ -1696,8 +2007,8 @@
           .join('');
 
         const sponsorsHtml = IITD_SPONSORS.map(
-          (sp) => `<div class="rounded-2xl bg-[#110E0A]/85 border border-[#DFB974]/25 hover:border-[#F7E0AE]/70 px-5 py-6 flex flex-col items-center justify-center text-center transition-all hover:-translate-y-0.5">
-            <span class="font-display text-base sm:text-lg font-extrabold tracking-[0.14em] text-[#F7E0AE]">
+          (sp) => `<div class="rounded-2xl bg-[#110E0A]/85 border border-[#DFB974]/25 hover:border-[#F7E0AE]/70 px-4 py-5 sm:px-5 sm:py-6 flex flex-col items-center justify-center text-center transition-all hover:-translate-y-0.5">
+            <span class="font-display text-sm sm:text-lg font-extrabold tracking-[0.14em] text-[#F7E0AE]">
               ${escapeHtml(sp.name)}
             </span>
             <span class="text-[10px] uppercase tracking-widest text-slate-400 mt-1.5">
@@ -1706,21 +2017,21 @@
           </div>`
         ).join('');
 
-        main.innerHTML = `
-          <!-- 1. CHOOSE A CATEGORY GRID -->
-          <section class="max-w-6xl mx-auto pt-2 pb-16">
-            <div class="text-center mb-12 sm:mb-16">
-              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#DFB974]/10 border border-[#DFB974]/35 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F7E0AE] mb-4">
+        main.innerHTML = `<div class="${animateEnter ? 'view-enter' : ''}">
+          <!-- 1. CHOOSE A CATEGORY GRID (2-col mobile, 3-col tablet, 4-col desktop) -->
+          <section class="max-w-6xl mx-auto pt-1 pb-14 sm:pb-16">
+            <div class="text-center mb-10 sm:mb-16">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DFB974]/10 border border-[#DFB974]/35 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#F7E0AE] mb-4">
                 <span>IIT Delhi • Indian Creator Honours 2026</span>
               </div>
-              <h1 class="text-3xl sm:text-5xl md:text-6xl font-normal tracking-[0.14em] uppercase text-[#DFB974] mb-3">
+              <h1 class="text-2xl sm:text-5xl md:text-6xl font-normal tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#DFB974] mb-3">
                 CHOOSE A CATEGORY
               </h1>
-              <p class="text-sm sm:text-lg text-white/90 font-normal tracking-wide">
+              <p class="text-xs sm:text-lg text-white/90 font-normal tracking-wide px-2">
                 You have the right to vote once in each category
               </p>
 
-              <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 px-5 py-2 rounded-full bg-[#DFB974]/[0.06] border border-[#DFB974]/30 text-xs">
+              <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 px-4 sm:px-5 py-2 rounded-full bg-[#DFB974]/[0.06] border border-[#DFB974]/30 text-[11px] sm:text-xs">
                 <span class="text-slate-300">
                   Total Votes Cast: <strong class="text-[#F7E0AE] font-bold">${totalVotes.toLocaleString()}</strong>
                 </span>
@@ -1731,21 +2042,21 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 sm:gap-x-10 sm:gap-y-14 justify-items-center">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-8 sm:gap-y-12 justify-items-center">
               ${categoryCards}
             </div>
           </section>
 
           <!-- 2. SCROLL-ANIMATED "WHO WE ARE" SECTION (INDIA / BHARAT FOCUS) -->
-          <section id="who-we-are-section" class="reveal-section max-w-5xl mx-auto py-16 border-t border-[#DFB974]/20">
-            <div class="rounded-3xl bg-gradient-to-br from-[#16120B]/90 via-[#0E0C08]/95 to-[#1A140A]/90 border border-[#DFB974]/35 p-7 sm:p-12 shadow-2xl">
+          <section id="who-we-are-section" class="reveal-section max-w-5xl mx-auto py-12 sm:py-16 border-t border-[#DFB974]/20">
+            <div class="rounded-3xl bg-gradient-to-br from-[#16120B]/90 via-[#0E0C08]/95 to-[#1A140A]/90 border border-[#DFB974]/35 p-6 sm:p-12 shadow-2xl">
               <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-[#DFB974] mb-3">
                 Who We Are
               </p>
-              <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#F7E0AE] leading-snug mb-6">
+              <h2 class="font-display text-xl sm:text-4xl font-bold text-[#F7E0AE] leading-snug mb-6">
                 We are Creator Awards at IIT Delhi, an Indian, prestige-driven awards showcase celebrating the cultural impact of creators across Bharat.
               </h2>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-[#DFB974]/15 text-sm text-slate-300 leading-relaxed">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-5 border-t border-[#DFB974]/15 text-sm text-slate-300 leading-relaxed">
                 <div class="space-y-1.5">
                   <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F7E0AE]">
                     Indian Streamer Ecosystem
@@ -1767,7 +2078,7 @@
                     Community-Driven Choice
                   </h3>
                   <p class="text-xs text-slate-400">
-                    Every category features transparent live vote tallies and verified Google sign-in so fans across India can back their favourite creators.
+                    Every category features transparent live vote tallies and verified voter sign-in so fans across India can back their favourite creators.
                   </p>
                 </div>
               </div>
@@ -1775,15 +2086,15 @@
           </section>
 
           <!-- 3. ANIMATED PAST SPEAKERS SPOTLIGHT CAROUSEL -->
-          <section id="past-speakers-section" class="reveal-section max-w-6xl mx-auto py-16 border-t border-[#DFB974]/20">
-            <div class="text-center mb-8">
+          <section id="past-speakers-section" class="reveal-section max-w-6xl mx-auto py-12 sm:py-16 border-t border-[#DFB974]/20">
+            <div class="text-center mb-6 sm:mb-8">
               <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-[#DFB974] mb-2">
                 IIT Delhi Conclaves &amp; Keynotes
               </p>
-              <h2 class="font-display text-3xl sm:text-5xl font-bold bg-gradient-to-r from-[#FFF0C2] via-[#DFB974] to-[#B78E46] bg-clip-text text-transparent">
+              <h2 class="font-display text-2xl sm:text-5xl font-bold bg-gradient-to-r from-[#FFF0C2] via-[#DFB974] to-[#B78E46] bg-clip-text text-transparent">
                 Past Speakers
               </h2>
-              <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl mx-auto">
+              <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl mx-auto px-2">
                 Visionaries, founders, and leaders who have addressed audiences at IIT Delhi summits and campus forums.
               </p>
             </div>
@@ -1793,30 +2104,28 @@
             </div>
           </section>
 
-          <!-- 4. 9-SLOT PHOTO GALLERY WITH BROWSE UPLOAD -->
-          <section id="photo-gallery-section" class="reveal-section max-w-6xl mx-auto py-16 border-t border-[#DFB974]/20">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-              <div>
-                <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-[#DFB974] mb-2">
-                  IIT Delhi Events, Programs &amp; Celebrities
-                </p>
-                <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#F7E0AE]">
-                  Photo Gallery
-                </h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
-                  9 dedicated frames for IIT Delhi events, celebrity appearances, and creator moments — click <strong class="text-[#F7E0AE]">Browse Photo</strong> on any slot to upload your picture.
-                </p>
-              </div>
+          <!-- 4. 9-SLOT PHOTO GALLERY -->
+          <section id="photo-gallery-section" class="reveal-section max-w-6xl mx-auto py-12 sm:py-16 border-t border-[#DFB974]/20">
+            <div class="mb-8 sm:mb-10">
+              <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-[#DFB974] mb-2">
+                IIT Delhi Events, Programs &amp; Celebrities
+              </p>
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#F7E0AE]">
+                Photo Gallery
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
+                Highlights from IIT Delhi campus stages, celebrity dialogues, and creator showcases.
+              </p>
             </div>
 
-            <div id="photo-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div id="photo-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               ${renderGallerySlotsHtml()}
             </div>
           </section>
 
           <!-- 5. OFFICIAL IIT DELHI EVENT SPONSORS -->
-          <section id="sponsors-section" class="reveal-section max-w-6xl mx-auto py-14 border-t border-[#DFB974]/20">
-            <div class="text-center mb-10">
+          <section id="sponsors-section" class="reveal-section max-w-6xl mx-auto py-12 sm:py-14 border-t border-[#DFB974]/20">
+            <div class="text-center mb-8 sm:mb-10">
               <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-[#DFB974] mb-2">
                 Campus &amp; Fest Ecosystem
               </p>
@@ -1825,19 +2134,16 @@
               </h2>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
               ${sponsorsHtml}
             </div>
           </section>
-        `;
+        </div>`;
 
         document.querySelectorAll('.category-card-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            state.activeCategoryId = btn.getAttribute('data-open-category');
-            state.currentView = 'nominees';
-            saveState();
-            renderAll();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const catId = btn.getAttribute('data-open-category');
+            transitionToView('nominees', catId);
           });
         });
 
@@ -1846,25 +2152,21 @@
         observeScrollSections();
       }
 
-      function renderCategoryNomineesPage() {
+      function renderCategoryNomineesPage(animateEnter = false) {
         const main = document.getElementById('app-main');
         const category =
           state.categories.find((c) => c.id === state.activeCategoryId) || state.categories[0];
 
         if (!category) {
           state.currentView = 'categories';
-          renderHomepage();
+          renderHomepage(animateEnter);
           return;
         }
 
         const pal = ACCENT_PALETTES[category.accent] || ACCENT_PALETTES.gold;
         const nomineesInCat = state.nominees
           .filter((n) => n.categoryId === category.id)
-          .sort((a, b) => {
-            if (a.forcedWinner && !b.forcedWinner) return -1;
-            if (!a.forcedWinner && b.forcedWinner) return 1;
-            return (Number(b.votes) || 0) - (Number(a.votes) || 0);
-          });
+          .sort((a, b) => (Number(b.votes) || 0) - (Number(a.votes) || 0));
 
         const totalCatVotes = nomineesInCat.reduce((sum, n) => sum + (Number(n.votes) || 0), 0);
         const myVoteId = state.userVotes ? state.userVotes[category.id] : null;
@@ -1893,48 +2195,44 @@
               btnClass = 'bg-white/5 text-slate-500 border border-white/10 cursor-not-allowed';
               btnText = 'Voted in Category';
               disabled = 'disabled';
-            } else if (!state.votingOpen) {
-              btnClass = 'bg-rose-500/15 text-rose-300 border border-rose-500/30 cursor-not-allowed';
-              btnText = 'Voting Paused';
-              disabled = 'disabled';
             }
 
-            return `<div class="relative rounded-3xl p-6 transition-all duration-300 backdrop-blur-xl border flex flex-col justify-between ${
+            return `<div class="relative rounded-3xl p-5 sm:p-6 transition-all duration-300 backdrop-blur-xl border flex flex-col justify-between ${
               isLeader
                 ? 'bg-gradient-to-b from-[#DFB974]/15 via-[#14100A]/95 to-[#0B0907]/95 border-[#F7E0AE]/65 shadow-2xl shadow-[#DFB974]/10'
                 : 'bg-[#100D09]/85 border-white/10 hover:border-[#DFB974]/45'
             }">
               ${
                 isLeader
-                  ? `<div class="absolute -top-3.5 right-6 flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#F7E0AE] to-[#DFB974] text-slate-950 font-black text-[11px] uppercase tracking-wider shadow-lg">
+                  ? `<div class="absolute -top-3.5 right-5 flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#F7E0AE] to-[#DFB974] text-slate-950 font-black text-[10px] sm:text-[11px] uppercase tracking-wider shadow-lg">
                       <span>👑 #1 Leading</span>
                     </div>`
                   : ''
               }
 
               <div>
-                <div class="flex items-center gap-4 mb-6">
+                <div class="flex items-center gap-3.5 sm:gap-4 mb-5 sm:mb-6">
                   <div class="p-[2px] rounded-2xl ${
                     isLeader
                       ? 'bg-gradient-to-tr from-[#F7E0AE] to-amber-600'
                       : 'bg-[#DFB974]/30'
                   } shrink-0">
-                    ${renderAvatarHtml(nominee, 'w-16 h-16')}
+                    ${renderAvatarHtml(nominee)}
                   </div>
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-2 flex-wrap">
-                      <h3 class="text-xl font-bold text-white truncate">${escapeHtml(nominee.name)}</h3>
+                      <h3 class="text-lg sm:text-xl font-bold text-white truncate">${escapeHtml(nominee.name)}</h3>
                       ${getPlatformBadgeHtml(nominee.platform)}
                     </div>
-                    <p class="text-sm text-[#E8C582]/80 font-medium truncate mt-0.5">${escapeHtml(nominee.handle)}</p>
+                    <p class="text-xs sm:text-sm text-[#E8C582]/80 font-medium truncate mt-0.5">${escapeHtml(nominee.handle)}</p>
                   </div>
                 </div>
 
-                <div class="mb-6">
+                <div class="mb-5 sm:mb-6">
                   <div class="flex items-baseline justify-between mb-2">
-                    <span class="text-2xl font-black text-white">
+                    <span class="text-xl sm:text-2xl font-black text-white">
                       ${votes.toLocaleString()}
-                      <span class="text-xs font-semibold text-slate-400 ml-1.5 uppercase">votes</span>
+                      <span class="text-[11px] font-semibold text-slate-400 ml-1 uppercase">votes</span>
                     </span>
                     <span class="text-sm font-extrabold ${isLeader ? 'text-[#F7E0AE]' : 'text-slate-300'}">${pct}%</span>
                   </div>
@@ -1955,7 +2253,7 @@
                 type="button"
                 ${disabled}
                 data-vote-nominee="${escapeHtml(nominee.id)}"
-                class="vote-action-btn w-full py-3.5 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${btnClass}"
+                class="vote-action-btn w-full py-3 sm:py-3.5 px-4 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${btnClass}"
               >
                 <span>${btnText}</span>
               </button>
@@ -1963,55 +2261,51 @@
           })
           .join('');
 
-        // Clean single "Back to Categories" button only
-        main.innerHTML = `<section>
-          <div class="mb-8">
+        main.innerHTML = `<section class="${animateEnter ? 'view-enter' : ''}">
+          <div class="mb-6 sm:mb-8">
             <button
               id="back-to-categories-btn"
               type="button"
-              class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#DFB974]/10 hover:bg-[#DFB974]/20 border border-[#DFB974]/40 text-[#F7E0AE] font-semibold text-sm transition-all group"
+              class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#DFB974]/10 hover:bg-[#DFB974]/20 border border-[#DFB974]/40 text-[#F7E0AE] font-semibold text-xs sm:text-sm transition-all group"
             >
               <span class="group-hover:-translate-x-1 transition-transform">←</span>
               <span>Back to Categories</span>
             </button>
           </div>
 
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 pb-8 border-b border-[#DFB974]/25">
-            <div class="flex items-center gap-5">
-              <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 bg-[#090806] border ${pal.border} flex items-center justify-center">
-                ${renderCategoryWireframeSvg(category.icon, pal.stroke, 'w-14 h-14 sm:w-16 sm:h-16')}
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6 mb-8 sm:mb-10 pb-6 sm:pb-8 border-b border-[#DFB974]/25">
+            <div class="flex items-center gap-4 sm:gap-5">
+              <div class="w-16 h-16 sm:w-24 sm:h-24 shrink-0 bg-[#090806] border ${pal.border} flex items-center justify-center">
+                ${renderCategoryWireframeSvg(category.icon, pal.stroke, 'w-11 h-11 sm:w-16 sm:h-16')}
               </div>
               <div>
-                <span class="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#DFB974] mb-1">
-                  IIT Delhi Creator Awards 2026 • Official Nominees
+                <span class="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-[#DFB974] mb-1">
+                  Creator Awards 2026 • Official Nominees
                 </span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                <h2 class="text-xl sm:text-4xl font-extrabold text-white tracking-tight">
                   ${escapeHtml(category.title)}
                 </h2>
-                <p class="text-slate-400 text-sm mt-1.5 max-w-2xl">
+                <p class="text-slate-400 text-xs sm:text-sm mt-1.5 max-w-2xl">
                   ${escapeHtml(category.subtitle)}
                 </p>
               </div>
             </div>
 
-            <div class="flex items-center gap-3 bg-[#090806] border border-[#DFB974]/40 px-5 py-3 rounded-2xl self-start md:self-auto">
+            <div class="flex items-center gap-3 bg-[#090806] border border-[#DFB974]/40 px-4 sm:px-5 py-3 rounded-2xl self-start md:self-auto">
               <div>
                 <p class="text-[10px] uppercase tracking-widest text-slate-400">Category Votes</p>
-                <p class="text-xl font-black text-[#F7E0AE]">${totalCatVotes.toLocaleString()}</p>
+                <p class="text-lg sm:text-xl font-black text-[#F7E0AE]">${totalCatVotes.toLocaleString()}</p>
               </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             ${cardsHtml}
           </div>
         </section>`;
 
         document.getElementById('back-to-categories-btn')?.addEventListener('click', () => {
-          state.currentView = 'categories';
-          saveState();
-          renderAll();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          transitionToView('categories');
         });
 
         document.querySelectorAll('.vote-action-btn').forEach((btn) => {
@@ -2020,11 +2314,8 @@
             const nomId = btn.getAttribute('data-vote-nominee');
             const nominee = state.nominees.find((n) => n.id === nomId);
             if (!nominee) return;
-            if (!state.votingOpen) {
-              showToast('Voting abhi pause hai.', 'error');
-              return;
-            }
             if (!state.voterProfile) {
+              SoundFX.playSoftTap();
               openAuthModal(nominee.id);
               return;
             }
@@ -2033,17 +2324,17 @@
         });
       }
 
-      function renderAll() {
+      function renderAll(animateEnter = false) {
         renderHeader();
         if (state.currentView === 'nominees') {
-          renderCategoryNomineesPage();
+          renderCategoryNomineesPage(animateEnter);
         } else {
-          renderHomepage();
+          renderHomepage(animateEnter);
         }
       }
 
       // =========================================================================
-      // MODALS & VOTING LOGIC
+      // VOTER AUTH MODAL & VOTING LOGIC
       // =========================================================================
       function switchAuthModalTab(tab) {
         const signInTab = document.getElementById('auth-tab-signin');
@@ -2093,17 +2384,16 @@
         if (pendingVoteNomineeId) {
           const target = state.nominees.find((n) => n.id === pendingVoteNomineeId);
           pendingVoteNomineeId = null;
-          if (target) castVote(target);
+          if (target) {
+            castVote(target);
+            return;
+          }
         }
+        SoundFX.playSoftTap();
       }
 
-      // Cast 1 verified vote per category for the logged-in voter
       function castVote(nominee) {
         if (!nominee) return;
-        if (!state.votingOpen) {
-          showToast('Voting abhi pause hai.', 'error');
-          return;
-        }
         if (!state.voterProfile) {
           openAuthModal(nominee.id);
           return;
@@ -2121,520 +2411,52 @@
           n.id === nominee.id ? { ...n, votes: (Number(n.votes) || 0) + 1 } : n
         );
         saveState();
+        SoundFX.playVoteSuccess();
         renderAll();
         showToast(`${nominee.name} ko aapka vote lock ho gaya!`, 'success');
       }
 
-      // Host PIN & Admin Modal helpers
-      function openPinModal() {
-        const m = document.getElementById('pin-modal');
-        if (!m) return;
-        const input = document.getElementById('host-pin-input');
-        if (input) input.value = '';
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-        input?.focus();
-      }
-
-      function closePinModal() {
-        const m = document.getElementById('pin-modal');
-        if (!m) return;
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      }
-
-      function openAdminModal() {
-        const m = document.getElementById('admin-modal');
-        if (!m) return;
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-        renderAdminTabs();
-        renderAdminBody();
-      }
-
-      function closeAdminModal() {
-        const m = document.getElementById('admin-modal');
-        if (!m) return;
-        editingCategoryId = null;
-        editingNomineeId = null;
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-      }
-
-      function renderAdminTabs() {
-        const labels = {
-          votes: 'Votes & Winner Lock',
-          nominees: 'Manage Nominees',
-          categories: 'Categories',
-          speakers: 'Past Speakers',
-          backdrop: 'Backdrop & Reset'
-        };
-        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
-          const tabId = btn.getAttribute('data-admin-tab');
-          btn.textContent = labels[tabId] || tabId;
-          if (tabId === adminActiveTab) {
-            btn.className =
-              'admin-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 shadow';
-          } else {
-            btn.className =
-              'admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all text-slate-400 hover:text-white hover:bg-white/5';
-          }
-        });
-      }
-
-      function renderAdminBody() {
-        const body = document.getElementById('admin-body');
-        if (!body) return;
-
-        if (adminActiveTab === 'votes') {
-          body.innerHTML = state.categories
-            .map((cat) => {
-              const catNoms = state.nominees.filter((n) => n.categoryId === cat.id);
-              return `<div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-3">
-                <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#F7E0AE]">${escapeHtml(cat.title)}</h3>
-                ${catNoms
-                  .map(
-                    (nom) => `<div class="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3.5 rounded-xl bg-black/65 border ${
-                      nom.forcedWinner ? 'border-[#F7E0AE]' : 'border-white/10'
-                    }">
-                    <div class="flex items-center gap-3">
-                      ${renderAvatarHtml(nom, 'w-11 h-11')}
-                      <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                          <span class="font-bold text-white text-sm">${escapeHtml(nom.name)}</span>
-                          ${getPlatformBadgeHtml(nom.platform)}
-                          ${
-                            nom.forcedWinner
-                              ? `<span class="px-2 py-0.5 text-[10px] font-black uppercase rounded bg-[#F7E0AE] text-slate-950">Winner Locked</span>`
-                              : ''
-                          }
-                        </div>
-                        <span class="text-xs text-slate-400">${escapeHtml(nom.handle)}</span>
-                      </div>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <input
-                        type="number"
-                        min="0"
-                        value="${Number(nom.votes) || 0}"
-                        data-vote-input-id="${escapeHtml(nom.id)}"
-                        class="admin-vote-input w-28 px-3 py-1.5 rounded-lg bg-[#110E0A] border border-white/15 text-sm font-mono text-white"
-                      />
-                      <button
-                        type="button"
-                        data-set-vote-id="${escapeHtml(nom.id)}"
-                        class="admin-set-vote-btn px-3 py-1.5 rounded-lg bg-[#DFB974] text-slate-950 text-xs font-extrabold"
-                      >
-                        Set
-                      </button>
-                      <button
-                        type="button"
-                        data-boost-id="${escapeHtml(nom.id)}"
-                        data-boost-amt="100"
-                        class="admin-boost-btn px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold"
-                      >
-                        +100
-                      </button>
-                      <button
-                        type="button"
-                        data-boost-id="${escapeHtml(nom.id)}"
-                        data-boost-amt="500"
-                        class="admin-boost-btn px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold"
-                      >
-                        +500
-                      </button>
-                      <button
-                        type="button"
-                        data-lock-winner-id="${escapeHtml(nom.id)}"
-                        class="admin-lock-winner-btn px-3 py-1.5 rounded-lg text-xs font-extrabold border ${
-                          nom.forcedWinner
-                            ? 'bg-[#F7E0AE] text-slate-950 border-[#F7E0AE]'
-                            : 'bg-white/5 text-[#F7E0AE] border-[#DFB974]/35'
-                        }"
-                      >
-                        ${nom.forcedWinner ? 'Winner Locked' : 'Lock Winner'}
-                      </button>
-                    </div>
-                  </div>`
-                  )
-                  .join('')}
-              </div>`;
-            })
-            .join('');
-
-          body.querySelectorAll('.admin-set-vote-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const id = btn.getAttribute('data-set-vote-id');
-              const inp = body.querySelector(`.admin-vote-input[data-vote-input-id="${id}"]`);
-              const val = Math.max(0, parseInt(inp?.value, 10) || 0);
-              state.nominees = state.nominees.map((n) => (n.id === id ? { ...n, votes: val } : n));
-              saveState();
-              renderAll();
-              renderAdminBody();
-              showToast(`Votes set to ${val.toLocaleString()}!`, 'success');
-            });
-          });
-
-          body.querySelectorAll('.admin-boost-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const id = btn.getAttribute('data-boost-id');
-              const amt = parseInt(btn.getAttribute('data-boost-amt'), 10) || 100;
-              state.nominees = state.nominees.map((n) =>
-                n.id === id ? { ...n, votes: (Number(n.votes) || 0) + amt } : n
-              );
-              saveState();
-              renderAll();
-              renderAdminBody();
-              showToast(`+${amt} votes boosted!`, 'success');
-            });
-          });
-
-          body.querySelectorAll('.admin-lock-winner-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const id = btn.getAttribute('data-lock-winner-id');
-              const target = state.nominees.find((n) => n.id === id);
-              if (!target) return;
-              const peers = state.nominees.filter((n) => n.categoryId === target.categoryId);
-              const maxVotes = Math.max(...peers.map((p) => Number(p.votes) || 0));
-              const nextLock = !target.forcedWinner;
-
-              state.nominees = state.nominees.map((n) => {
-                if (n.categoryId !== target.categoryId) return n;
-                if (n.id === id) {
-                  const boosted =
-                    nextLock && (Number(n.votes) || 0) <= maxVotes
-                      ? maxVotes + 250
-                      : Number(n.votes) || 0;
-                  return { ...n, forcedWinner: nextLock, votes: boosted };
-                }
-                return { ...n, forcedWinner: false };
-              });
-              saveState();
-              renderAll();
-              renderAdminBody();
-              showToast(
-                nextLock ? `${target.name} ko #1 Winner lock kar diya!` : 'Winner lock hata diya.',
-                'success'
-              );
-            });
-          });
-          return;
-        }
-
-        if (adminActiveTab === 'nominees') {
-          const editingNom = editingNomineeId
-            ? state.nominees.find((n) => n.id === editingNomineeId)
-            : null;
-
-          body.innerHTML = `
-            <form id="admin-add-nominee-form" class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-3">
-              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#F7E0AE]">Add New Creator Nominee</h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                <select id="new-nom-cat" class="px-3 py-2.5 rounded-xl bg-black/75 border border-white/15 text-sm text-white">
-                  ${state.categories
-                    .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`)
-                    .join('')}
-                </select>
-                <input id="new-nom-name" type="text" required placeholder="Creator Name" class="px-3 py-2.5 rounded-xl bg-black/75 border border-white/15 text-sm text-white" />
-                <input id="new-nom-handle" type="text" placeholder="@handle" class="px-3 py-2.5 rounded-xl bg-black/75 border border-white/15 text-sm text-white" />
-                <select id="new-nom-platform" class="px-3 py-2.5 rounded-xl bg-black/75 border border-white/15 text-sm text-white">
-                  <option value="Kick">Kick</option>
-                  <option value="Twitch">Twitch</option>
-                  <option value="YouTube">YouTube</option>
-                </select>
-                <button type="submit" class="py-2.5 px-4 rounded-xl bg-[#DFB974] text-slate-950 font-extrabold text-sm">Add Nominee</button>
-              </div>
-            </form>
-
-            ${
-              editingNom
-                ? `<form id="admin-edit-nominee-form" class="rounded-2xl bg-[#1C160B] border border-[#F7E0AE]/50 p-5 space-y-3">
-                    <div class="flex items-center justify-between">
-                      <span class="text-xs font-extrabold uppercase tracking-wider text-[#F7E0AE]">Editing: ${escapeHtml(editingNom.name)}</span>
-                      <button type="button" id="cancel-edit-nom-btn" class="text-xs text-slate-400 hover:text-white">Cancel</button>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                      <input id="edit-nom-name" type="text" value="${escapeHtml(editingNom.name)}" class="px-3 py-2 rounded-xl bg-black/80 border border-white/15 text-sm text-white" />
-                      <input id="edit-nom-handle" type="text" value="${escapeHtml(editingNom.handle)}" class="px-3 py-2 rounded-xl bg-black/80 border border-white/15 text-sm text-white" />
-                      <select id="edit-nom-platform" class="px-3 py-2 rounded-xl bg-black/80 border border-white/15 text-sm text-white">
-                        <option value="Kick" ${editingNom.platform === 'Kick' ? 'selected' : ''}>Kick</option>
-                        <option value="Twitch" ${editingNom.platform === 'Twitch' ? 'selected' : ''}>Twitch</option>
-                        <option value="YouTube" ${editingNom.platform === 'YouTube' ? 'selected' : ''}>YouTube</option>
-                      </select>
-                      <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-sm">Save Nominee</button>
-                    </div>
-                  </form>`
-                : ''
-            }
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[380px] overflow-y-auto pr-1">
-              ${state.nominees
-                .map((nom) => {
-                  const catTitle =
-                    state.categories.find((c) => c.id === nom.categoryId)?.title || '';
-                  return `<div class="flex items-center justify-between p-3 rounded-xl bg-black/65 border border-white/10">
-                    <div class="flex items-center gap-3 min-w-0">
-                      ${renderAvatarHtml(nom, 'w-10 h-10')}
-                      <div class="min-w-0">
-                        <p class="text-sm font-bold text-white truncate">${escapeHtml(nom.name)}</p>
-                        <p class="text-[11px] text-slate-400 truncate">${escapeHtml(nom.platform)} • ${escapeHtml(catTitle)}</p>
-                      </div>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                      <button type="button" data-edit-nom-id="${escapeHtml(nom.id)}" class="admin-edit-nom-btn px-2.5 py-1.5 rounded-lg bg-white/10 text-xs font-bold text-white">Edit</button>
-                      <button type="button" data-del-nom-id="${escapeHtml(nom.id)}" class="admin-del-nom-btn px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-xs font-bold text-rose-300">Delete</button>
-                    </div>
-                  </div>`;
-                })
-                .join('')}
-            </div>`;
-
-          document.getElementById('admin-add-nominee-form')?.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const catId = document.getElementById('new-nom-cat')?.value || state.categories[0].id;
-            const name = (document.getElementById('new-nom-name')?.value || '').trim();
-            const rawHandle = (document.getElementById('new-nom-handle')?.value || '').trim();
-            const platform = document.getElementById('new-nom-platform')?.value || 'Kick';
-            if (!name) return;
-            const handle = rawHandle
-              ? rawHandle.startsWith('@')
-                ? rawHandle
-                : `@${rawHandle}`
-              : `@${name.replace(/\s+/g, '')}`;
-
-            state.nominees.unshift({
-              id: `nom-${Date.now()}`,
-              categoryId: catId,
-              name,
-              handle,
-              platform,
-              avatar: '',
-              votes: 1000,
-              forcedWinner: false
-            });
-            saveState();
-            renderAll();
-            renderAdminBody();
-            showToast(`${name} add ho gaya!`, 'success');
-          });
-
-          body.querySelectorAll('.admin-edit-nom-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              editingNomineeId = btn.getAttribute('data-edit-nom-id');
-              renderAdminBody();
-            });
-          });
-
-          document.getElementById('cancel-edit-nom-btn')?.addEventListener('click', () => {
-            editingNomineeId = null;
-            renderAdminBody();
-          });
-
-          document.getElementById('admin-edit-nominee-form')?.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = (document.getElementById('edit-nom-name')?.value || '').trim();
-            const handle = (document.getElementById('edit-nom-handle')?.value || '').trim();
-            const platform = document.getElementById('edit-nom-platform')?.value || 'Twitch';
-            if (!editingNomineeId || !name) return;
-            state.nominees = state.nominees.map((n) =>
-              n.id === editingNomineeId ? { ...n, name, handle: handle || n.handle, platform } : n
-            );
-            editingNomineeId = null;
-            saveState();
-            renderAll();
-            renderAdminBody();
-            showToast('Nominee update ho gaya!', 'success');
-          });
-
-          body.querySelectorAll('.admin-del-nom-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const id = btn.getAttribute('data-del-nom-id');
-              state.nominees = state.nominees.filter((n) => n.id !== id);
-              saveState();
-              renderAll();
-              renderAdminBody();
-              showToast('Nominee delete ho gaya.', 'info');
-            });
-          });
-          return;
-        }
-
-        if (adminActiveTab === 'categories') {
-          const editingCat = editingCategoryId
-            ? state.categories.find((c) => c.id === editingCategoryId)
-            : null;
-
-          body.innerHTML = `
-            ${
-              editingCat
-                ? `<form id="admin-edit-cat-form" class="rounded-2xl bg-[#1C160B] border border-[#F7E0AE]/50 p-5 space-y-3">
-                    <div class="flex items-center justify-between">
-                      <span class="text-xs font-extrabold uppercase tracking-wider text-[#F7E0AE]">Edit Category</span>
-                      <button type="button" id="cancel-edit-cat-btn" class="text-xs text-slate-400 hover:text-white">Cancel</button>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      <input id="edit-cat-title" type="text" value="${escapeHtml(editingCat.title)}" class="px-3 py-2 rounded-xl bg-black/80 border border-white/15 text-sm text-white" />
-                      <input id="edit-cat-sub" type="text" value="${escapeHtml(editingCat.subtitle)}" class="px-3 py-2 rounded-xl bg-black/80 border border-white/15 text-sm text-white" />
-                      <button type="submit" class="py-2 px-4 rounded-xl bg-[#DFB974] text-slate-950 font-extrabold text-sm">Save Category</button>
-                    </div>
-                  </form>`
-                : ''
-            }
-
-            <div class="space-y-2.5">
-              ${state.categories
-                .map(
-                  (c) => `<div class="flex items-center justify-between p-3.5 rounded-xl bg-black/65 border border-white/10">
-                    <div>
-                      <p class="text-sm font-bold text-white">${escapeHtml(c.title)}</p>
-                      <p class="text-xs text-slate-400">${escapeHtml(c.subtitle)}</p>
-                    </div>
-                    <button type="button" data-edit-cat-id="${escapeHtml(c.id)}" class="admin-edit-cat-btn px-3 py-1.5 rounded-lg bg-white/10 text-xs font-bold text-[#F7E0AE]">Edit</button>
-                  </div>`
-                )
-                .join('')}
-            </div>`;
-
-          body.querySelectorAll('.admin-edit-cat-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              editingCategoryId = btn.getAttribute('data-edit-cat-id');
-              renderAdminBody();
-            });
-          });
-
-          document.getElementById('cancel-edit-cat-btn')?.addEventListener('click', () => {
-            editingCategoryId = null;
-            renderAdminBody();
-          });
-
-          document.getElementById('admin-edit-cat-form')?.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const title = (document.getElementById('edit-cat-title')?.value || '').trim();
-            const subtitle = (document.getElementById('edit-cat-sub')?.value || '').trim();
-            if (!editingCategoryId || !title) return;
-            state.categories = state.categories.map((c) =>
-              c.id === editingCategoryId ? { ...c, title, subtitle: subtitle || c.subtitle } : c
-            );
-            editingCategoryId = null;
-            saveState();
-            renderAll();
-            renderAdminBody();
-            showToast('Category update ho gayi!', 'success');
-          });
-          return;
-        }
-
-        if (adminActiveTab === 'speakers') {
-          body.innerHTML = `<div class="space-y-3">
-            ${(state.speakers || [])
-              .map(
-                (spk, idx) => `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-black/65 border border-white/10">
-                  <div>
-                    <p class="font-bold text-white text-sm">${escapeHtml(spk.name)}</p>
-                    <p class="text-xs text-[#F7E0AE]">${escapeHtml(spk.role)}</p>
-                    <p class="text-xs text-slate-400">${escapeHtml(spk.event)}</p>
-                  </div>
-                  <label class="px-3.5 py-2 rounded-xl bg-[#DFB974] text-slate-950 text-xs font-extrabold cursor-pointer text-center">
-                    Upload Photo
-                    <input type="file" accept="image/*" data-spk-upload-idx="${idx}" class="spk-photo-input hidden" />
-                  </label>
-                </div>`
-              )
-              .join('')}
-          </div>`;
-
-          body.querySelectorAll('.spk-photo-input').forEach((inp) => {
-            inp.addEventListener('change', () => {
-              const file = inp.files?.[0];
-              const idx = parseInt(inp.getAttribute('data-spk-upload-idx'), 10);
-              if (!file || Number.isNaN(idx)) return;
-              const reader = new FileReader();
-              reader.onload = () => {
-                state.speakers[idx] = { ...state.speakers[idx], photo: reader.result };
-                saveState();
-                refreshSpeakerSpotOnly();
-                showToast('Speaker photo update ho gayi!', 'success');
-              };
-              reader.readAsDataURL(file);
-            });
-          });
-          return;
-        }
-
-        // Default: 'backdrop' tab
-        body.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-4">
-            <h4 class="text-sm font-extrabold uppercase tracking-wider text-[#F7E0AE]">IIT Delhi Backdrop &amp; Video</h4>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1.5">Lighting Theme Preset</label>
-              <select id="admin-backdrop-preset" class="w-full px-3.5 py-2.5 rounded-xl bg-black/80 border border-white/15 text-sm text-white">
-                <option value="iitd-gold" ${state.backdropPreset === 'iitd-gold' ? 'selected' : ''}>IIT Delhi Gold &amp; Colonnade</option>
-                <option value="dogra-stage" ${state.backdropPreset === 'dogra-stage' ? 'selected' : ''}>Dogra Hall Stage Spotlights</option>
-                <option value="campus-emerald" ${state.backdropPreset === 'campus-emerald' ? 'selected' : ''}>Campus Emerald &amp; Gold</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1.5">Custom Event Video URL (.mp4)</label>
-              <input id="admin-backdrop-video" type="text" value="${escapeHtml(state.backdropVideoUrl || '')}" placeholder="https://example.com/iit-delhi-event.mp4" class="w-full px-3.5 py-2.5 rounded-xl bg-black/80 border border-white/15 text-sm text-white" />
-            </div>
-            <button id="save-backdrop-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#DFB974] text-slate-950 text-xs font-extrabold">Save Backdrop</button>
-          </div>
-
-          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 flex flex-col justify-between gap-4">
-            <div>
-              <h4 class="text-sm font-extrabold uppercase tracking-wider text-rose-300">Reset All Event Data</h4>
-              <p class="text-xs text-slate-400 mt-1">Default 16 categories, votes, gallery aur speakers restore karo.</p>
-            </div>
-            <button id="reset-all-default-btn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs font-extrabold">Restore Default Event State</button>
-          </div>
-        </div>`;
-
-        document.getElementById('save-backdrop-btn')?.addEventListener('click', () => {
-          state.backdropPreset =
-            document.getElementById('admin-backdrop-preset')?.value || 'iitd-gold';
-          state.backdropVideoUrl = (
-            document.getElementById('admin-backdrop-video')?.value || ''
-          ).trim();
-          saveState();
-          syncBackdropVideo();
-          showToast('Backdrop settings save ho gayi!', 'success');
-        });
-
-        document.getElementById('reset-all-default-btn')?.addEventListener('click', () => {
-          localStorage.removeItem(STORAGE_KEY);
-          state = createDefaultState();
-          saveState();
-          syncBackdropVideo();
-          renderAll();
-          renderAdminBody();
-          showToast('Default IIT Delhi Creator Awards state restore ho gaya!', 'success');
-        });
-      }
-
       // =========================================================================
-      // BIND EVENTS & BOOTSTRAP
+      // BIND GLOBAL EVENTS & BOOTSTRAP
       // =========================================================================
       function bindEvents() {
+        // Top Header Logo -> Direct return to Homepage with smooth transition
         document.getElementById('brand-logo-btn')?.addEventListener('click', () => {
-          logoClicks += 1;
-          if (logoClicks >= 5) {
-            logoClicks = 0;
-            openPinModal();
+          if (state.currentView !== 'categories') {
+            transitionToView('categories');
+          } else {
+            SoundFX.playSoftTap();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         });
 
-        document.getElementById('footer-host-btn')?.addEventListener('click', openPinModal);
+        // Sound Effects Toggle Button
+        document.getElementById('sound-toggle-btn')?.addEventListener('click', () => {
+          SoundFX.enabled = !SoundFX.enabled;
+          state.soundEnabled = SoundFX.enabled;
+          saveState();
+          renderSoundButton();
+          if (SoundFX.enabled) {
+            SoundFX.playSoftTap();
+            showToast('Sound effects enabled', 'info');
+          } else {
+            showToast('Sound effects muted', 'info');
+          }
+        });
 
         document.getElementById('close-auth-modal')?.addEventListener('click', () => {
+          SoundFX.playSoftTap();
           pendingVoteNomineeId = null;
           closeAuthModal();
         });
 
         document.getElementById('auth-tab-signin')?.addEventListener('click', () => {
+          SoundFX.playSoftTap();
           switchAuthModalTab('signin');
         });
 
         document.getElementById('auth-tab-register')?.addEventListener('click', () => {
+          SoundFX.playSoftTap();
           switchAuthModalTab('register');
         });
 
@@ -2701,6 +2523,7 @@
         });
 
         document.getElementById('google-continue-btn')?.addEventListener('click', () => {
+          SoundFX.playSoftTap();
           const quickBox = document.getElementById('google-quick-pass-form');
           if (quickBox) {
             quickBox.classList.remove('hidden');
@@ -2719,45 +2542,20 @@
           completeVoterLogin({ displayName, email }, `Google Account verified (${email})!`);
         });
 
-        document.getElementById('close-pin-modal')?.addEventListener('click', closePinModal);
-        document.getElementById('pin-form')?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const pin = (document.getElementById('host-pin-input')?.value || '').trim();
-          if (pin === '1234' || pin === '2026') {
-            closePinModal();
-            openAdminModal();
-            showToast('Host Control Panel unlock ho gaya!', 'success');
-          } else {
-            showToast('Galat PIN! Try 1234.', 'error');
-          }
-        });
-
-        document.getElementById('close-admin-modal')?.addEventListener('click', closeAdminModal);
-        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            adminActiveTab = btn.getAttribute('data-admin-tab');
-            renderAdminTabs();
-            renderAdminBody();
-          });
-        });
-
         // Auto-advance Past Speakers spotlight smoothly every 4.5 seconds
         if (speakerAutoTimer) clearInterval(speakerAutoTimer);
         speakerAutoTimer = setInterval(() => {
           if (state.currentView !== 'categories') return;
-          const total = (state.speakers || []).length;
-          if (total > 1) {
-            state.activeSpeakerIndex = ((state.activeSpeakerIndex || 0) + 1) % total;
-            refreshSpeakerSpotOnly();
-          }
+          const total = INITIAL_SPEAKERS.length;
+          state.activeSpeakerIndex = ((state.activeSpeakerIndex || 0) + 1) % total;
+          refreshSpeakerSpotOnly();
         }, 4500);
       }
 
       window.addEventListener('DOMContentLoaded', () => {
         bindEvents();
-        syncBackdropVideo();
         initCampusMotionCanvas();
-        renderAll();
+        renderAll(true);
       });
     })();
   </script>
