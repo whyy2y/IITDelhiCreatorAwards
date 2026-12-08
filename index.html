@@ -1,0 +1,2765 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IIT Delhi Creator Awards 2026 — Official Indian Creator Honours</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Cinzel', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            obsidian: '#070709',
+            charcoal: '#100E0C',
+            gold: {
+              DEFAULT: '#DFB974',
+              light: '#F7E0AE',
+              dark: '#9A7638'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #070709;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Warm gold-tinted architectural grid */
+    .gold-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(223, 185, 116, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(223, 185, 116, 0.045) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Scroll reveal animations */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes goldGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 24px rgba(223, 185, 116, 0.14);
+      }
+      50% {
+        box-shadow: 0 0 42px rgba(247, 224, 174, 0.28);
+      }
+    }
+
+    .gold-glow-card {
+      animation: goldGlowPulse 4.5s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08080b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(223, 185, 116, 0.32);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(247, 224, 174, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-[#070709] text-slate-100 min-h-screen flex flex-col justify-between relative selection:bg-[#DFB974] selection:text-slate-950">
+
+  <!-- =========================================================================
+       IIT DELHI CAMPUS & SUMMIT MOTION BACKGROUND (VIDEO + CANVAS)
+       ========================================================================= -->
+  <div id="summit-backdrop" class="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#070709]">
+    <video
+      id="bg-summit-video"
+      class="w-full h-full object-cover opacity-25 scale-105 transition-opacity duration-700"
+      autoplay
+      muted
+      loop
+      playsinline
+    ></video>
+
+    <canvas id="campus-motion-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+    <div
+      class="absolute inset-0"
+      style="background: radial-gradient(circle at 50% 16%, rgba(223, 185, 116, 0.13) 0%, rgba(16, 13, 10, 0.72) 52%, rgba(6, 6, 8, 0.96) 100%);"
+    ></div>
+    <div class="absolute inset-0 gold-grid-bg opacity-80"></div>
+
+    <!-- Subtle Fixed Full-Page IIT Delhi Crest & Architectural Watermark -->
+    <div class="fixed inset-0 flex items-center justify-center pointer-events-none select-none opacity-[0.042]">
+      <svg viewBox="0 0 420 420" fill="none" class="w-[340px] h-[340px] sm:w-[500px] sm:h-[500px] text-[#DFB974]" stroke="currentColor">
+        <circle cx="210" cy="210" r="192" stroke-width="2" />
+        <circle cx="210" cy="210" r="176" stroke-width="1" stroke-dasharray="6 6" />
+        <!-- Outer Engineering Gear Teeth -->
+        <circle cx="210" cy="210" r="144" stroke-width="10" stroke-dasharray="14 14.3" />
+        <circle cx="210" cy="210" r="126" stroke-width="1.5" />
+        <!-- IIT Delhi Main Building Dome & Arch Silhouette -->
+        <path d="M148 252 V198 C148 164 176 140 210 140 C244 140 272 164 272 198 V252" stroke-width="2.5" />
+        <path d="M196 140 V116 L210 104 L224 116 V140" stroke-width="2" />
+        <line x1="210" y1="88" x2="210" y2="104" stroke-width="2" />
+        <path d="M126 252 H294" stroke-width="2.5" />
+        <path d="M164 252 V214 C164 202 174 194 185 194 C196 194 206 202 206 214 V252" stroke-width="1.8" />
+        <path d="M214 252 V214 C214 202 224 194 235 194 C246 194 256 202 256 214 V252" stroke-width="1.8" />
+        <text x="210" y="286" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cinzel, Georgia, serif" font-weight="800" font-size="24" letter-spacing="8">
+          IIT DELHI
+        </text>
+        <text x="210" y="308" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter, sans-serif" font-weight="700" font-size="10" letter-spacing="5">
+          CREATOR AWARDS
+        </text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="fixed top-5 right-5 z-[95] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- =========================================================================
+       MODAL 1: REGISTER / SIGN IN & GOOGLE AUTHENTICATION GATE
+       ========================================================================= -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-md rounded-3xl bg-[#110F0C] border border-[#DFB974]/45 p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button
+        id="close-auth-modal"
+        type="button"
+        class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+        aria-label="Close Voter Auth Modal"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-[#DFB974]/15 border border-[#DFB974]/40 flex items-center justify-center mb-4 text-[#F7E0AE]">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      </div>
+
+      <h3 class="text-2xl font-black text-white mb-1">Voter Pass Verification</h3>
+      <p class="text-xs sm:text-sm text-slate-400 mb-5">
+        Har category mein 1 verified vote lock karne ke liye Sign In ya Register karo.
+      </p>
+
+      <!-- Dual Tabs: Sign In / Register -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/75 border border-[#DFB974]/25 mb-5">
+        <button
+          id="auth-tab-signin"
+          type="button"
+          class="py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 shadow"
+        >
+          Sign In
+        </button>
+        <button
+          id="auth-tab-register"
+          type="button"
+          class="py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all text-slate-400 hover:text-[#F7E0AE]"
+        >
+          Register
+        </button>
+      </div>
+
+      <!-- TAB A: SIGN IN FORM -->
+      <form id="signin-email-form" class="space-y-3.5">
+        <div>
+          <label for="signin-email-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            Email Address
+          </label>
+          <input
+            id="signin-email-input"
+            type="email"
+            required
+            placeholder="voter@example.com"
+            class="w-full px-4 py-3 rounded-xl bg-black/75 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#DFB974]"
+          />
+        </div>
+
+        <div>
+          <label for="signin-password-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            Password
+          </label>
+          <div class="relative">
+            <input
+              id="signin-password-input"
+              type="password"
+              required
+              placeholder="Enter your password"
+              class="w-full pl-4 pr-12 py-3 rounded-xl bg-black/75 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#DFB974]"
+            />
+            <button
+              id="toggle-signin-pwd"
+              type="button"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-[#F7E0AE] text-xs font-semibold"
+              aria-label="Toggle Password Visibility"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 font-black text-sm hover:brightness-110 transition-all shadow-lg shadow-[#DFB974]/15"
+        >
+          Sign In to Vote
+        </button>
+      </form>
+
+      <!-- TAB B: REGISTER FORM -->
+      <form id="register-email-form" class="space-y-3.5 hidden">
+        <div>
+          <label for="register-name-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            Full Name
+          </label>
+          <input
+            id="register-name-input"
+            type="text"
+            required
+            placeholder="e.g. Aarav Sharma"
+            class="w-full px-4 py-3 rounded-xl bg-black/75 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#DFB974]"
+          />
+        </div>
+
+        <div>
+          <label for="register-email-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            Email Address
+          </label>
+          <input
+            id="register-email-input"
+            type="email"
+            required
+            placeholder="aarav@example.com"
+            class="w-full px-4 py-3 rounded-xl bg-black/75 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#DFB974]"
+          />
+        </div>
+
+        <div>
+          <label for="register-password-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            Create Password
+          </label>
+          <div class="relative">
+            <input
+              id="register-password-input"
+              type="password"
+              required
+              minlength="4"
+              placeholder="Minimum 4 characters"
+              class="w-full pl-4 pr-12 py-3 rounded-xl bg-black/75 border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#DFB974]"
+            />
+            <button
+              id="toggle-register-pwd"
+              type="button"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-[#F7E0AE] text-xs font-semibold"
+              aria-label="Toggle Password Visibility"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 font-black text-sm hover:brightness-110 transition-all shadow-lg shadow-[#DFB974]/15"
+        >
+          Create Voter Account
+        </button>
+      </form>
+
+      <!-- OR Divider -->
+      <div class="relative my-5">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-white/15"></div>
+        </div>
+        <div class="relative flex justify-center text-[11px] font-bold uppercase tracking-widest">
+          <span class="bg-[#110F0C] px-3 text-slate-400">OR</span>
+        </div>
+      </div>
+
+      <!-- Continue with Google Account Button -->
+      <button
+        id="google-continue-btn"
+        type="button"
+        class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm flex items-center justify-center gap-3 transition-all shadow-md"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+        </svg>
+        <span>Continue with Google Account</span>
+      </button>
+
+      <!-- Instant Gmail Quick-Pass Box (revealed when clicking Continue with Google Account) -->
+      <form id="google-quick-pass-form" class="hidden mt-3.5 p-3.5 rounded-2xl bg-black/75 border border-[#DFB974]/35 space-y-2.5">
+        <p class="text-[11px] text-[#F7E0AE] font-semibold">
+          Verify your Google / Gmail address to continue:
+        </p>
+        <input
+          id="google-quick-email"
+          type="email"
+          required
+          placeholder="yourname@gmail.com"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#110F0C] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#DFB974]"
+        />
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-xl bg-[#DFB974] text-slate-950 font-extrabold text-xs uppercase tracking-wider hover:brightness-110 transition-all"
+        >
+          Verify Google Account &amp; Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: HOST PIN MODAL
+       ========================================================================= -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-sm rounded-3xl bg-[#110F0C] border border-[#DFB974]/45 p-6 shadow-2xl relative">
+      <button
+        id="close-pin-modal"
+        type="button"
+        class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white"
+        aria-label="Close PIN Modal"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-2.5 text-[#F7E0AE] mb-2.5">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <h3 class="text-lg font-bold text-white">Host Control Access</h3>
+      </div>
+      <p class="text-xs text-slate-400 mb-4">
+        Votes, winners, categories, speakers aur backdrop control karne ke liye PIN daalo (<span class="text-[#F7E0AE] font-mono">1234</span>).
+      </p>
+
+      <form id="pin-form" class="space-y-3">
+        <input
+          id="host-pin-input"
+          type="password"
+          placeholder="Enter PIN (1234)"
+          class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-center text-lg tracking-widest font-mono text-white focus:outline-none focus:border-[#DFB974]"
+        />
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B58C45] text-slate-950 font-black text-sm hover:brightness-110 transition-all"
+        >
+          Unlock Control Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       TOP HEADER, MAIN CONTENT SHELL & OFFICIAL IIT DELHI FOOTER
+       ========================================================================= -->
+  <header class="relative z-10 border-b border-[#DFB974]/20 bg-[#080706]/90 backdrop-blur-xl sticky top-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <button
+        id="brand-logo-btn"
+        type="button"
+        class="flex items-center gap-3 text-left group focus:outline-none select-none"
+        title="IIT Delhi Creator Awards 2026"
+      >
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#F7E0AE] via-[#DFB974] to-[#8C682B] p-[1.5px] shadow-lg shadow-[#DFB974]/15 group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-[#090806] rounded-[10px] flex items-center justify-center font-display font-extrabold text-sm text-[#F7E0AE]">
+            IITD
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-base sm:text-xl font-bold tracking-wider uppercase bg-gradient-to-r from-[#FFF0C2] via-[#DFB974] to-[#B78E46] bg-clip-text text-transparent">
+              Creator Awards
+            </span>
+            <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-[#DFB974]/15 text-[#F7E0AE] border border-[#DFB974]/40">
+              2026
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">
+            IIT Delhi • Indian Creator Honours
+          </p>
+        </div>
+      </button>
+
+      <div id="header-right-slot" class="flex items-center gap-3 sm:gap-4"></div>
+    </div>
+  </header>
+
+  <main id="app-main" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"></main>
+
+  <footer class="relative z-10 border-t border-[#DFB974]/25 bg-[#080706]/95 backdrop-blur-xl mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div class="space-y-2.5">
+        <p class="font-display text-lg font-bold tracking-wider text-[#F7E0AE]">
+          IIT DELHI CREATOR AWARDS 2026
+        </p>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Celebrating Indian streamers, gaming voices, storytellers, and digital creators across Bharat at IIT Delhi.
+        </p>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#DFB974]">
+          IIT Delhi Official Socials
+        </h3>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="https://www.instagram.com/iitdelhi/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#DFB974]/15 border border-[#DFB974]/25 text-xs text-[#F7E0AE] transition-colors">
+            Instagram • @iitdelhi
+          </a>
+          <a href="https://x.com/iitdelhi" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#DFB974]/15 border border-[#DFB974]/25 text-xs text-[#F7E0AE] transition-colors">
+            X • @iitdelhi
+          </a>
+          <a href="https://www.youtube.com/@iitdelhi" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#DFB974]/15 border border-[#DFB974]/25 text-xs text-[#F7E0AE] transition-colors">
+            YouTube • @iitdelhi
+          </a>
+          <a href="https://www.linkedin.com/school/iitdelhi/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#DFB974]/15 border border-[#DFB974]/25 text-xs text-[#F7E0AE] transition-colors">
+            LinkedIn • IIT Delhi
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#DFB974]">
+          Contact Us
+        </h3>
+        <p class="text-xs text-slate-300">
+          Indian Institute of Technology Delhi, Hauz Khas, New Delhi - 110016, India
+        </p>
+        <p class="text-xs">
+          <a href="mailto:contact@iitd.ac.in" class="text-[#F7E0AE] hover:underline font-semibold">
+            contact@iitd.ac.in
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>© 2026 IIT Delhi Creator Awards. All rights reserved.</p>
+        <button
+          id="footer-host-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#F7E0AE] transition-colors"
+          title="Host Control Access"
+        >
+          <span>🔒</span>
+          <span>Host</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       COMPLETE CLIENT-SIDE ENGINE (16 CATEGORIES, 128 STREAMERS, SPEAKERS, 9-SLOT GALLERY)
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'iitd_creator_awards_2026_full_v1';
+
+      const ACCENT_PALETTES = {
+        gold: {
+          border: 'border-[#DFB974]/80 group-hover:border-[#FFF0C2]',
+          hoverBg: 'group-hover:bg-[#DFB974]/[0.08]',
+          glow: 'group-hover:shadow-[0_0_34px_rgba(223,185,116,0.24)]',
+          text: 'text-[#E8C582] group-hover:text-[#FFF3D1]',
+          stroke: '#E8C582'
+        },
+        amber: {
+          border: 'border-amber-400/65 group-hover:border-amber-200',
+          hoverBg: 'group-hover:bg-amber-500/[0.08]',
+          glow: 'group-hover:shadow-[0_0_34px_rgba(245,158,11,0.22)]',
+          text: 'text-[#E8C582] group-hover:text-amber-200',
+          stroke: '#FCD34D'
+        },
+        emerald: {
+          border: 'border-emerald-400/55 group-hover:border-emerald-300',
+          hoverBg: 'group-hover:bg-emerald-500/[0.08]',
+          glow: 'group-hover:shadow-[0_0_34px_rgba(16,185,129,0.20)]',
+          text: 'text-[#E8C582] group-hover:text-emerald-200',
+          stroke: '#5EEAD4'
+        },
+        crimson: {
+          border: 'border-rose-400/55 group-hover:border-rose-300',
+          hoverBg: 'group-hover:bg-rose-500/[0.08]',
+          glow: 'group-hover:shadow-[0_0_34px_rgba(244,63,94,0.20)]',
+          text: 'text-[#E8C582] group-hover:text-rose-200',
+          stroke: '#FDA4AF'
+        },
+        violet: {
+          border: 'border-violet-400/55 group-hover:border-violet-300',
+          hoverBg: 'group-hover:bg-violet-500/[0.08]',
+          glow: 'group-hover:shadow-[0_0_34px_rgba(139,92,246,0.22)]',
+          text: 'text-[#E8C582] group-hover:text-violet-200',
+          stroke: '#C4B5FD'
+        },
+        cyan: {
+          border: 'border-cyan-400/55 group-hover:border-cyan-300',
+          hoverBg: 'group-hover:bg-cyan-500/[0.08]',
+          glow: 'group-hover:shadow-[0_0_34px_rgba(34,211,238,0.20)]',
+          text: 'text-[#E8C582] group-hover:text-cyan-200',
+          stroke: '#67E8F9'
+        }
+      };
+
+      const AVATAR_GRADIENTS = [
+        'from-purple-600 via-indigo-800 to-slate-950',
+        'from-rose-600 via-red-900 to-slate-950',
+        'from-emerald-500 via-teal-900 to-slate-950',
+        'from-amber-500 via-orange-800 to-slate-950',
+        'from-sky-500 via-blue-900 to-slate-950',
+        'from-pink-600 via-fuchsia-900 to-slate-950',
+        'from-lime-500 via-emerald-900 to-slate-950',
+        'from-violet-600 via-purple-950 to-slate-950'
+      ];
+
+      // All 16 Categories (India-focused copy, zero 'project' or 'global')
+      const INITIAL_CATEGORIES = [
+        {
+          id: 'cat-gaming-streamer-2026',
+          title: 'Best Gaming Streamer of the Year',
+          subtitle: 'Celebrating Indian gaming streamers for clutch tournament runs, mechanical skill, and high-energy live lobbies.',
+          icon: 'gaming',
+          accent: 'gold'
+        },
+        {
+          id: 'cat-irl-streamer-2026',
+          title: 'Best IRL Streamer of the Year',
+          subtitle: 'Honouring real-life broadcasts across Indian streets, campus fests, and spontaneous city adventures.',
+          icon: 'irl',
+          accent: 'emerald'
+        },
+        {
+          id: 'cat-reaction-streamer-2026',
+          title: 'Best Reaction Streamer of the Year',
+          subtitle: 'Recognizing sharp commentary, desi watch-parties, and electric live chat moments.',
+          icon: 'reaction',
+          accent: 'crimson'
+        },
+        {
+          id: 'cat-female-streamer-2026',
+          title: 'Best Female Streamer of the Year',
+          subtitle: 'Celebrating trailblazing women leading live entertainment, variety shows, and Indian creator communities.',
+          icon: 'female',
+          accent: 'violet'
+        },
+        {
+          id: 'cat-female-gaming-2026',
+          title: 'Best Female Gaming Streamer of the Year',
+          subtitle: 'Honouring top Indian female competitive grinders, tactical shooters, and live gaming creators.',
+          icon: 'female-gaming',
+          accent: 'amber'
+        },
+        {
+          id: 'cat-just-chatting-2026',
+          title: 'Best Just Chatting Streamer of the Year',
+          subtitle: 'Rewarding late-night talk shows, unfiltered conversations, and lively community banter.',
+          icon: 'just-chatting',
+          accent: 'cyan'
+        },
+        {
+          id: 'cat-lifestyle-2026',
+          title: 'Best Lifestyle Creator',
+          subtitle: 'Spotlighting daily routines, aesthetic creator spaces, and modern Indian lifestyle storytelling.',
+          icon: 'lifestyle',
+          accent: 'emerald'
+        },
+        {
+          id: 'cat-comedy-2026',
+          title: 'Best Comedy Streamer',
+          subtitle: 'Celebrating hilarious sketches, witty roasts, crowd work, and non-stop live comedy.',
+          icon: 'comedy',
+          accent: 'amber'
+        },
+        {
+          id: 'cat-music-2026',
+          title: 'Best Music & Beats Creator',
+          subtitle: 'Honouring live DJ sets, independent beat-making, vocal sessions, and sonic nights.',
+          icon: 'music',
+          accent: 'violet'
+        },
+        {
+          id: 'cat-esports-2026',
+          title: 'Best Esports Pro',
+          subtitle: 'Recognizing Indian esports champions, tactical IGLs, and arena-level competitive excellence.',
+          icon: 'esports',
+          accent: 'crimson'
+        },
+        {
+          id: 'cat-rising-star-2026',
+          title: 'Rising Star Creator',
+          subtitle: 'Highlighting breakout Indian streamers surging across Twitch, YouTube, and Kick.',
+          icon: 'rising-star',
+          accent: 'gold'
+        },
+        {
+          id: 'cat-tech-ai-2026',
+          title: 'Tech & AI Creator',
+          subtitle: 'Spotlighting builders, AI innovators, and hardware reviewers inspiring India&apos;s tech generation.',
+          icon: 'tech',
+          accent: 'cyan'
+        },
+        {
+          id: 'cat-travel-vlogging-2026',
+          title: 'Vlogging & Travel',
+          subtitle: 'Celebrating journeys through the Himalayas, coastal trails, and cultural heartlands of Bharat.',
+          icon: 'travel',
+          accent: 'emerald'
+        },
+        {
+          id: 'cat-podcast-storytelling-2026',
+          title: 'Podcast & Storytelling',
+          subtitle: 'Honouring deep conversations, founder journeys, and compelling Indian narrative voices.',
+          icon: 'podcast',
+          accent: 'gold'
+        },
+        {
+          id: 'cat-education-edtech-2026',
+          title: 'Education & EdTech',
+          subtitle: 'Recognizing educators, coding mentors, and clear explainers empowering students across India.',
+          icon: 'education',
+          accent: 'violet'
+        },
+        {
+          id: 'cat-fitness-wellness-2026',
+          title: 'Fitness & Wellness',
+          subtitle: 'Celebrating strength training, discipline, yoga, and sustainable wellness habits.',
+          icon: 'fitness',
+          accent: 'crimson'
+        }
+      ];
+
+      // 8 Streamers per category (128 total) across Twitch, YouTube, and Kick
+      function buildInitialNominees() {
+        const map = {
+          'cat-gaming-streamer-2026': [
+            ['Graphylive', '@graphylive', 'Twitch', 15420],
+            ['ShadowViper', '@ShadowViperLive', 'YouTube', 13680],
+            ['KairoPlays', '@KairoKick', 'Kick', 12490],
+            ['NovaStrike', '@NovaStrikeFPS', 'YouTube', 10820],
+            ['ZexyClutch', '@ZexyClutch', 'Twitch', 9540],
+            ['VexxLIVE', '@VexxKickGG', 'Kick', 8810],
+            ['BlazeFrag', '@BlazeFragTV', 'Twitch', 7950],
+            ['VortexAce', '@VortexAceLive', 'YouTube', 7020]
+          ],
+          'cat-irl-streamer-2026': [
+            ['Rohan Roams', '@RohanIRL', 'YouTube', 12840],
+            ['StreetPulse', '@StreetPulseKick', 'Kick', 11520],
+            ['Kabir On Wheels', '@KabirMotoIRL', 'YouTube', 10190],
+            ['DesiNomadLive', '@DesiNomad', 'Kick', 9140],
+            ['NightWalksTV', '@NightWalksIRL', 'Twitch', 7890],
+            ['MetroVibes', '@MetroVibesLive', 'Twitch', 6940],
+            ['BackpackYash', '@BackpackYash', 'YouTube', 6120],
+            ['UrbanDrift', '@UrbanDriftKick', 'Kick', 5310]
+          ],
+          'cat-reaction-streamer-2026': [
+            ['ReactKingDev', '@ReactKingDev', 'YouTube', 14120],
+            ['ClipMasterZ', '@ClipMasterKick', 'Kick', 12390],
+            ['AaravReacts', '@AaravReactsLive', 'YouTube', 11080],
+            ['MemeBunker', '@MemeBunkerTV', 'Twitch', 9640],
+            ['HypeWatch', '@HypeWatchKick', 'Kick', 8520],
+            ['NoFilterSid', '@NoFilterSid', 'YouTube', 7690],
+            ['StreamRadar', '@StreamRadar', 'Twitch', 6740],
+            ['KaranTakes', '@KaranTakesYT', 'YouTube', 5980]
+          ],
+          'cat-female-streamer-2026': [
+            ['Zara Uncut', '@ZaraStreams', 'Twitch', 14560],
+            ['AnanyaLive', '@AnanyaStreams', 'YouTube', 13120],
+            ['KiaraVibes', '@KiaraKickTV', 'Kick', 11640],
+            ['MeeraOnAir', '@MeeraOnAir', 'YouTube', 10230],
+            ['SanaStarlight', '@SanaStarlight', 'Twitch', 8910],
+            ['RiyaGlow', '@RiyaGlowKick', 'Kick', 7840],
+            ['TaraBuzz', '@TaraBuzzTV', 'Twitch', 7020],
+            ['NishaWave', '@NishaWave', 'YouTube', 6290]
+          ],
+          'cat-female-gaming-2026': [
+            ['ValkyrieRia', '@ValkyrieRiaFPS', 'Twitch', 13920],
+            ['NyxQueen', '@NyxQueenGaming', 'YouTube', 12680],
+            ['KavyaClutch', '@KavyaKickFPS', 'Kick', 11140],
+            ['LunaSniper', '@LunaSniperTV', 'Twitch', 9840],
+            ['MiraFrag', '@MiraFragKick', 'Kick', 8620],
+            ['SimranPlays', '@SimranPlaysYT', 'YouTube', 7750],
+            ['AriaPixel', '@AriaPixelGG', 'Twitch', 6910],
+            ['DiyaRush', '@DiyaRushGaming', 'YouTube', 6140]
+          ],
+          'cat-just-chatting-2026': [
+            ['MidnightSam', '@MidnightSamLive', 'Twitch', 13450],
+            ['ChaiWithVikram', '@ChaiWithVikram', 'YouTube', 12180],
+            ['TalksWithNeha', '@TalksWithNeha', 'Kick', 10720],
+            ['LoungeBoyAdi', '@LoungeBoyAdi', 'YouTube', 9480],
+            ['LateNightKunal', '@LateNightKick', 'Kick', 8390],
+            ['BanterClub', '@BanterClubLive', 'YouTube', 7540],
+            ['RheaUnplugged', '@RheaUnplugged', 'Twitch', 6720],
+            ['VibeCheckDev', '@VibeCheckDev', 'Twitch', 5910]
+          ],
+          'cat-lifestyle-2026': [
+            ['AryanFitLife', '@AryanFitLife', 'YouTube', 13190],
+            ['SiaAesthetics', '@SiaAesthetics', 'YouTube', 11840],
+            ['KabirHustle', '@KabirKickLife', 'Kick', 10450],
+            ['MayaDaily', '@MayaDailyVlogs', 'Twitch', 9310],
+            ['ZenWithDev', '@ZenWithDev', 'YouTube', 8420],
+            ['FitNikhil', '@FitNikhilLive', 'Kick', 7590],
+            ['TaraLuxe', '@TaraLuxeTV', 'Twitch', 6740],
+            ['RohanStudio', '@RohanStudioYT', 'YouTube', 6020]
+          ],
+          'cat-comedy-2026': [
+            ['BakchodBilla', '@BakchodBillaLive', 'YouTube', 14380],
+            ['RoastMasterJay', '@RoastMasterKick', 'Kick', 12990],
+            ['ComedyKaran', '@ComedyKaran', 'Twitch', 11620],
+            ['HasyaClub', '@HasyaClubYT', 'YouTube', 10110],
+            ['PranksterAdi', '@PranksterKick', 'Kick', 8870],
+            ['LolWithAnkit', '@LolWithAnkit', 'Twitch', 7920],
+            ['SkitQueenRia', '@SkitQueenRia', 'YouTube', 7110],
+            ['TrollKingOP', '@TrollKingKick', 'Kick', 6240]
+          ],
+          'cat-music-2026': [
+            ['DJ NeonPulse', '@DJNeonPulse', 'Twitch', 13720],
+            ['AaravBeats', '@AaravBeatsKick', 'Kick', 12410],
+            ['RiyaVocals', '@RiyaVocalsLive', 'YouTube', 11090],
+            ['BassDropSid', '@BassDropSid', 'Twitch', 9740],
+            ['LoFiKabir', '@LoFiKabirYT', 'YouTube', 8610],
+            ['FreestyleZed', '@FreestyleKick', 'Kick', 7820],
+            ['SynthWaveTara', '@SynthWaveTara', 'Twitch', 6980],
+            ['DesiDropz', '@DesiDropzLive', 'YouTube', 6110]
+          ],
+          'cat-esports-2026': [
+            ['ClutchKingIN', '@ClutchKingPro', 'YouTube', 14920],
+            ['ReaperIGL', '@ReaperKickPro', 'Kick', 13480],
+            ['PhantomAim', '@PhantomAimGG', 'Twitch', 12150],
+            ['SnipeGodYash', '@SnipeGodYash', 'YouTube', 10690],
+            ['ViperEntry', '@ViperKickGG', 'Kick', 9480],
+            ['ZeroLatency', '@ZeroLatencyTV', 'Twitch', 8520],
+            ['AceTactician', '@AceTactician', 'YouTube', 7690],
+            ['TitanSlayer', '@TitanSlayerGG', 'Twitch', 6840]
+          ],
+          'cat-rising-star-2026': [
+            ['DesiVibeKick', '@DesiVibeKick', 'Kick', 14050],
+            ['RohanXLive', '@RohanXLive', 'Twitch', 12590],
+            ['ZoyaNextUp', '@ZoyaNextUp', 'YouTube', 11280],
+            ['KaranBlitz', '@KaranBlitzKick', 'Kick', 9960],
+            ['PixelAarav', '@PixelAarav', 'Twitch', 8840],
+            ['NehaSpark', '@NehaSparkYT', 'YouTube', 7790],
+            ['TurboDev', '@TurboDevKick', 'Kick', 6920],
+            ['SkylineAdi', '@SkylineAdi', 'YouTube', 6090]
+          ],
+          'cat-tech-ai-2026': [
+            ['NeuralRaghav', '@NeuralRaghav', 'YouTube', 14210],
+            ['PromptCraftIN', '@PromptCraftKick', 'Kick', 12640],
+            ['KernelVani', '@KernelVaniLive', 'Twitch', 11320],
+            ['BuildWithSamar', '@BuildWithSamar', 'YouTube', 9980],
+            ['AgenticDev', '@AgenticKick', 'Kick', 8790],
+            ['SiliconDiaries', '@SiliconDiaries', 'YouTube', 7840],
+            ['CloudPulseTV', '@CloudPulseTV', 'Twitch', 6950],
+            ['ByteCraftSam', '@ByteCraftSam', 'YouTube', 6180]
+          ],
+          'cat-travel-vlogging-2026': [
+            ['HimalayaDiaries', '@HimalayaDiaries', 'YouTube', 13680],
+            ['RoadTripKick', '@RoadTripKick', 'Kick', 12140],
+            ['NainaAcrossMaps', '@NainaMapsLive', 'Twitch', 10890],
+            ['SpitiVlogs', '@SpitiVlogsYT', 'YouTube', 9540],
+            ['CoastalTrail', '@CoastalKick', 'Kick', 8410],
+            ['WanderlustMeera', '@WanderlustMeera', 'YouTube', 7520],
+            ['AltitudeLive', '@AltitudeLiveTV', 'Twitch', 6690],
+            ['CompassKabir', '@CompassKabir', 'YouTube', 5940]
+          ],
+          'cat-podcast-storytelling-2026': [
+            ['FoundersDeskIN', '@FoundersDeskYT', 'YouTube', 13840],
+            ['MidnightLore', '@MidnightLoreKick', 'Kick', 12290],
+            ['EchoesOfDelhi', '@EchoesOfDelhi', 'Twitch', 10940],
+            ['ChronicleRohan', '@ChronicleRohan', 'YouTube', 9620],
+            ['DeepDiveKick', '@DeepDiveKick', 'Kick', 8490],
+            ['StoryVaultAnanya', '@StoryVaultYT', 'YouTube', 7610],
+            ['VoicesAfterDark', '@VoicesAfterDark', 'Twitch', 6780],
+            ['NarrativeLab', '@NarrativeLab', 'YouTube', 6010]
+          ],
+          'cat-education-edtech-2026': [
+            ['ConceptForge', '@ConceptForgeYT', 'YouTube', 14490],
+            ['AlgoSprintLive', '@AlgoSprintKick', 'Kick', 12870],
+            ['MathCraftRiya', '@MathCraftRiya', 'YouTube', 11540],
+            ['CodeArenaDev', '@CodeArenaTwitch', 'Twitch', 10120],
+            ['ExamPulseKick', '@ExamPulseKick', 'Kick', 8940],
+            ['ScholarGrid', '@ScholarGridYT', 'YouTube', 7980],
+            ['LogicLounge', '@LogicLoungeTV', 'Twitch', 7120],
+            ['EduStreamIN', '@EduStreamIN', 'YouTube', 6340]
+          ],
+          'cat-fitness-wellness-2026': [
+            ['IronFormVikram', '@IronFormVikram', 'YouTube', 13560],
+            ['CalisthenicsKick', '@CalisthenicsKick', 'Kick', 12080],
+            ['PranaFlowTara', '@PranaFlowTara', 'Twitch', 10760],
+            ['StrengthLabIN', '@StrengthLabYT', 'YouTube', 9420],
+            ['EnduranceKick', '@EnduranceKick', 'Kick', 8310],
+            ['MindsetMatRhea', '@MindsetMatYT', 'YouTube', 7450],
+            ['MobilityPulse', '@MobilityPulseTV', 'Twitch', 6610],
+            ['PeakCondition', '@PeakCondition', 'YouTube', 5870]
+          ]
+        };
+
+        const list = [];
+        Object.entries(map).forEach(([catId, entries]) => {
+          entries.forEach(([name, handle, platform, votes], idx) => {
+            list.push({
+              id: `${catId}__nom-${idx + 1}`,
+              categoryId: catId,
+              name,
+              handle,
+              platform,
+              avatar: '',
+              votes,
+              forcedWinner: false
+            });
+          });
+        });
+        return list;
+      }
+
+      // Past Speakers associated with IIT Delhi events & conclaves
+      const INITIAL_SPEAKERS = [
+        {
+          id: 'spk-1',
+          name: 'Nandan Nilekani',
+          role: 'IIT Delhi Alumnus • Co-founder, Infosys',
+          event: 'IIT Delhi Leadership & Innovation Conclave',
+          initials: 'NN',
+          photo: ''
+        },
+        {
+          id: 'spk-2',
+          name: 'Jayant Sinha',
+          role: 'IIT Delhi Alumnus • Policy & Tech Leader',
+          event: 'IIT Delhi Summit Keynote Address',
+          initials: 'JS',
+          photo: ''
+        },
+        {
+          id: 'spk-3',
+          name: 'Alok Goyal',
+          role: 'IIT Delhi Alumnus • Partner, Stellaris Venture Partners',
+          event: 'IIT Delhi Founders & Creators Forum',
+          initials: 'AG',
+          photo: ''
+        },
+        {
+          id: 'spk-4',
+          name: 'Pankaj Vermani',
+          role: 'IIT Delhi Alumnus • Founder & CEO, Clovia',
+          event: 'IIT Delhi Campus Conclave',
+          initials: 'PV',
+          photo: ''
+        },
+        {
+          id: 'spk-5',
+          name: 'Vikram Gupta',
+          role: 'IIT Delhi Alumnus • Founder, IvyCap Ventures',
+          event: 'IIT Delhi Youth & Digital Summit',
+          initials: 'VG',
+          photo: ''
+        }
+      ];
+
+      // 9 Gallery slots for IIT Delhi events, programs & celebrity/creator moments
+      function buildInitialGallery() {
+        const titles = [
+          'IIT Delhi Main Stage & Creator Showcase',
+          'Celebrity Guest Fireside at Dogra Hall',
+          'Live Gaming & Streamer Arena Highlights',
+          'Rendezvous Cultural Night & Crowd Energy',
+          'Tryst Tech & Digital Media Conclave',
+          'Creator Meet & Greet with IIT Delhi Students',
+          'Late-Night Stage Lights & Live Broadcast',
+          'Campus Auditorium Keynote & Panel Talk',
+          'Awards Night Trophy & Creator Celebration'
+        ];
+        return titles.map((caption, idx) => ({
+          slot: idx + 1,
+          caption,
+          image: ''
+        }));
+      }
+
+      // Real companies that sponsor IIT Delhi events/fests
+      const IITD_SPONSORS = [
+        { name: 'COCA-COLA', tag: 'Beverage Partner' },
+        { name: 'UNSTOP', tag: 'Fest & Talent Partner' },
+        { name: 'JIOSAAVN', tag: 'Audio & Music Partner' },
+        { name: 'RED BULL', tag: 'Energy Partner' },
+        { name: 'YOUSTA', tag: 'Youth Style Partner' },
+        { name: 'KRAFTON INDIA', tag: 'Gaming Partner' },
+        { name: 'SPINNY', tag: 'Mobility Partner' },
+        { name: 'HAVELLS', tag: 'Campus Tech Partner' }
+      ];
+
+      function createDefaultState() {
+        return {
+          currentView: 'categories',
+          activeCategoryId: INITIAL_CATEGORIES[0].id,
+          votingOpen: true,
+          backdropPreset: 'iitd-gold',
+          backdropVideoUrl: '',
+          voterProfile: null,
+          registeredUsers: [],
+          userVotes: {},
+          categories: INITIAL_CATEGORIES,
+          nominees: buildInitialNominees(),
+          speakers: INITIAL_SPEAKERS,
+          activeSpeakerIndex: 2, // Center spotlight speaker
+          gallery: buildInitialGallery()
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const fresh = createDefaultState();
+          return {
+            ...fresh,
+            ...parsed,
+            registeredUsers: Array.isArray(parsed.registeredUsers) ? parsed.registeredUsers : [],
+            categories:
+              Array.isArray(parsed.categories) && parsed.categories.length > 0
+                ? parsed.categories
+                : fresh.categories,
+            nominees:
+              Array.isArray(parsed.nominees) && parsed.nominees.length > 0
+                ? parsed.nominees
+                : fresh.nominees,
+            speakers:
+              Array.isArray(parsed.speakers) && parsed.speakers.length > 0
+                ? parsed.speakers
+                : fresh.speakers,
+            gallery:
+              Array.isArray(parsed.gallery) && parsed.gallery.length === 9
+                ? parsed.gallery
+                : fresh.gallery
+          };
+        } catch (_e) {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let pendingVoteNomineeId = null;
+      let logoClicks = 0;
+      let adminActiveTab = 'votes';
+      let editingCategoryId = null;
+      let editingNomineeId = null;
+      let speakerAutoTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_e) {
+          // Safe fallback if localStorage quota is full
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        const cls =
+          type === 'success'
+            ? 'bg-emerald-950/95 border-emerald-400/50 text-emerald-200'
+            : type === 'error'
+            ? 'bg-rose-950/95 border-rose-400/50 text-rose-200'
+            : 'bg-[#17130C]/95 border-[#DFB974]/50 text-[#F7E0AE]';
+        el.className = `pointer-events-auto px-4 py-3 rounded-xl border backdrop-blur-xl shadow-2xl text-sm font-medium transition-all ${cls}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 250);
+        }, 3000);
+      }
+
+      // =========================================================================
+      // ARCHITECTURAL WIREFRAME SVG ICONS FOR CATEGORIES
+      // =========================================================================
+      function renderCategoryWireframeSvg(iconType, strokeHex = '#E8C582', sizeClass = 'w-20 h-20') {
+        const s = strokeHex;
+        switch (iconType) {
+          case 'gaming':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="12" y="14" width="64" height="60" rx="3" stroke-opacity="0.25" stroke-dasharray="3 3" />
+              <path d="M24 31 H64 L72 55 C73.5 60 69.5 64 65 62 L52 52 H36 L23 62 C18.5 64 14.5 60 16 55 L24 31 Z" />
+              <path d="M29 38 V48 M24 43 H34" />
+              <circle cx="57" cy="39" r="2" />
+              <circle cx="62" cy="43" r="2" />
+              <circle cx="52" cy="43" r="2" />
+              <circle cx="57" cy="47" r="2" />
+              <path d="M40 23 L44 18 L48 23" />
+            </svg>`;
+          case 'irl':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="44" cy="44" r="25" stroke-opacity="0.22" stroke-dasharray="4 4" />
+              <polygon points="44,34 52,39 52,49 44,54 36,49 36,39" />
+              <circle cx="44" cy="44" r="3" />
+              <path d="M28 31 Q22 44 28 57" />
+              <path d="M60 31 Q66 44 60 57" />
+              <path d="M21 24 Q13 44 21 64" />
+              <path d="M67 24 Q75 44 67 64" />
+            </svg>`;
+          case 'reaction':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="17" y="22" width="54" height="36" rx="4" />
+              <rect x="22" y="27" width="44" height="26" rx="2" stroke-opacity="0.35" />
+              <polygon points="39,34 52,40 39,46" />
+              <path d="M31 66 H57 M44 58 V66" />
+            </svg>`;
+          case 'female':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="44,15 50,31 67,31 53,41 58,57 44,47 30,57 35,41 21,31 38,31" />
+              <path d="M24 65 Q44 56 64 65" />
+            </svg>`;
+          case 'female-gaming':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 46 V37 C22 24 32 16 44 16 C56 16 66 24 66 37 V46" />
+              <rect x="17" y="42" width="8" height="16" rx="2.5" />
+              <rect x="63" y="42" width="8" height="16" rx="2.5" />
+              <path d="M65 58 C65 66 56 69 47 69" />
+              <polygon points="44,32 51,41 44,50 37,41" />
+            </svg>`;
+          case 'just-chatting':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 22 H52 V45 H34 L25 53 V45 H16 Z" />
+              <path d="M38 49 H72 V66 H61 L55 72 V66 H38 Z" />
+              <line x1="24" y1="30" x2="44" y2="30" />
+              <line x1="24" y1="37" x2="37" y2="37" />
+            </svg>`;
+          case 'lifestyle':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M31 27 C24 27 20 33 21 40 C22 46 27 48 31 47 C35 48 40 46 41 40 C42 33 38 27 31 27 Z" />
+              <path d="M31 27 C31 22 35 19 38 19" />
+              <path d="M51 43 V24 L65 20 V39" />
+              <circle cx="48" cy="43" r="3" />
+              <circle cx="62" cy="39" r="3" />
+              <rect x="23" y="56" width="6" height="12" rx="1.5" />
+              <rect x="59" y="56" width="6" height="12" rx="1.5" />
+              <line x1="29" y1="62" x2="59" y2="62" />
+            </svg>`;
+          case 'comedy':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 21 C36 25 52 25 64 21 L61 47 C59 59 51 66 44 68 C37 66 29 59 27 47 L24 21 Z" />
+              <path d="M31 35 Q35 31 39 35" />
+              <path d="M49 35 Q53 31 57 35" />
+              <path d="M33 47 H55 C54 55 49 59 44 59 C39 59 34 55 33 47 Z" />
+            </svg>`;
+          case 'music':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="44" cy="44" r="24" />
+              <circle cx="44" cy="44" r="14" stroke-opacity="0.35" />
+              <circle cx="44" cy="44" r="5" />
+              <path d="M28 30 A20 20 0 0 1 56 26" />
+              <path d="M60 58 A20 20 0 0 1 32 62" />
+            </svg>`;
+          case 'esports':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 20 H64 L59 49 L44 67 L29 49 L24 20 Z" />
+              <circle cx="44" cy="41" r="8" />
+              <line x1="44" y1="28" x2="44" y2="33" />
+              <line x1="44" y1="49" x2="44" y2="54" />
+              <line x1="31" y1="41" x2="36" y2="41" />
+              <line x1="52" y1="41" x2="57" y2="41" />
+            </svg>`;
+          case 'rising-star':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="44,14 51,31 69,31 54,42 60,60 44,49 28,60 34,42 19,31 37,31" />
+              <path d="M24 68 L44 56 L64 68" />
+            </svg>`;
+          case 'tech':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="26" y="26" width="36" height="36" rx="5" />
+              <rect x="34" y="34" width="20" height="20" rx="2" stroke-opacity="0.45" />
+              <path d="M35 16 V26 M44 16 V26 M53 16 V26 M35 62 V72 M44 62 V72 M53 62 V72" />
+              <path d="M16 35 H26 M16 44 H26 M16 53 H26 M62 35 H72 M62 44 H72 M62 53 H72" />
+            </svg>`;
+          case 'travel':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="44" cy="44" r="24" />
+              <polygon points="44,25 50,44 44,63 38,44" />
+              <circle cx="44" cy="44" r="3" />
+            </svg>`;
+          case 'podcast':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="35" y="18" width="18" height="32" rx="9" />
+              <path d="M26 42 A18 18 0 0 0 62 42" />
+              <line x1="44" y1="60" x2="44" y2="70" />
+              <line x1="33" y1="70" x2="55" y2="70" />
+            </svg>`;
+          case 'education':
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="44,20 72,34 44,48 16,34" />
+              <path d="M26 40 V55 C26 60 34 65 44 65 C54 65 62 60 62 55 V40" />
+              <line x1="72" y1="34" x2="72" y2="54" />
+            </svg>`;
+          case 'fitness':
+          default:
+            return `<svg viewBox="0 0 88 88" fill="none" class="${sizeClass}" stroke="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="15" y="33" width="7" height="22" rx="2" />
+              <rect x="22" y="28" width="6" height="32" rx="2" />
+              <rect x="66" y="33" width="7" height="22" rx="2" />
+              <rect x="60" y="28" width="6" height="32" rx="2" />
+              <line x1="28" y1="44" x2="60" y2="44" stroke-width="2" />
+            </svg>`;
+        }
+      }
+
+      function renderAvatarHtml(nominee, sizeClass = 'w-16 h-16') {
+        const hasImage =
+          nominee.avatar &&
+          typeof nominee.avatar === 'string' &&
+          (nominee.avatar.startsWith('http') || nominee.avatar.startsWith('data:image'));
+
+        if (hasImage) {
+          return `<img src="${escapeHtml(nominee.avatar)}" alt="${escapeHtml(nominee.name)}" class="${sizeClass} rounded-2xl object-cover bg-slate-900 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="${sizeClass} rounded-2xl bg-gradient-to-br from-amber-700 to-slate-950 items-center justify-center font-black text-white text-lg shrink-0" style="display:none;">${escapeHtml((nominee.name || 'CR').slice(0, 2).toUpperCase())}</div>`;
+        }
+
+        if (nominee.id === 'cat-gaming-streamer-2026__nom-1' || (nominee.name || '').toLowerCase() === 'graphylive') {
+          return `<div class="${sizeClass} rounded-2xl bg-gradient-to-br from-[#9146FF] via-[#4C1D95] to-[#0B0716] flex flex-col items-center justify-center relative overflow-hidden shrink-0 select-none">
+            <span class="absolute top-1 right-1 px-1 py-0.2 bg-rose-600 text-[7px] font-black text-white rounded">LIVE</span>
+            <span class="text-xl sm:text-2xl font-black tracking-tighter text-white leading-none">G</span>
+            <span class="text-[7px] font-bold tracking-widest text-purple-200 uppercase mt-0.5">TWITCH</span>
+          </div>`;
+        }
+
+        const initials = (nominee.name || 'CR')
+          .split(/\s+/)
+          .map((p) => p[0])
+          .join('')
+          .slice(0, 2)
+          .toUpperCase();
+        const colorIdx =
+          (nominee.name || '').split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0) %
+          AVATAR_GRADIENTS.length;
+
+        return `<div class="${sizeClass} rounded-2xl bg-gradient-to-br ${AVATAR_GRADIENTS[colorIdx]} flex items-center justify-center relative overflow-hidden shrink-0 select-none">
+          <div class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white/10"></div>
+          <span class="text-base sm:text-lg font-black tracking-wider text-white">${escapeHtml(initials)}</span>
+        </div>`;
+      }
+
+      function getPlatformBadgeHtml(platform) {
+        const p = (platform || 'Twitch').toLowerCase();
+        if (p === 'twitch') {
+          return `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-[#9146FF]/20 text-[#C9A3FF] border border-[#9146FF]/40">TWITCH</span>`;
+        }
+        if (p === 'kick') {
+          return `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-[#53FC18]/15 text-[#53FC18] border border-[#53FC18]/40">KICK</span>`;
+        }
+        return `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/40">YOUTUBE</span>`;
+      }
+
+      // =========================================================================
+      // BACKGROUND VIDEO & IIT DELHI CAMPUS / AUDITORIUM MOTION CANVAS
+      // =========================================================================
+      function syncBackdropVideo() {
+        const videoEl = document.getElementById('bg-summit-video');
+        if (!videoEl) return;
+        const url = (state.backdropVideoUrl || '').trim();
+        if (url) {
+          if (videoEl.src !== url) {
+            videoEl.src = url;
+            videoEl.load();
+            videoEl.play().catch(() => {});
+          }
+          videoEl.style.opacity = '0.3';
+        } else {
+          videoEl.removeAttribute('src');
+          videoEl.style.opacity = '0';
+        }
+      }
+
+      function initCampusMotionCanvas() {
+        const canvas = document.getElementById('campus-motion-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        window.addEventListener('resize', () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        const sparks = Array.from({ length: 44 }, (_, i) => ({
+          x: ((i * 173) % 1000) / 1000,
+          y: ((i * 293) % 1000) / 1000,
+          r: 1 + (i % 3) * 0.7,
+          vx: ((i % 7) - 3) * 0.00007,
+          vy: -0.00012 - (i % 5) * 0.00004,
+          phase: i * 0.65
+        }));
+
+        let tick = 0;
+        function renderFrame() {
+          tick += 0.012;
+          ctx.clearRect(0, 0, width, height);
+
+          const grad = ctx.createRadialGradient(
+            width * (0.5 + Math.sin(tick * 0.35) * 0.1),
+            height * 0.22,
+            24,
+            width * 0.5,
+            height * 0.45,
+            Math.max(width, height) * 0.8
+          );
+
+          if (state.backdropPreset === 'dogra-stage') {
+            grad.addColorStop(0, 'rgba(247, 224, 174, 0.16)');
+            grad.addColorStop(0.5, 'rgba(180, 125, 45, 0.08)');
+            grad.addColorStop(1, 'rgba(7, 7, 9, 0.08)');
+          } else if (state.backdropPreset === 'campus-emerald') {
+            grad.addColorStop(0, 'rgba(52, 211, 153, 0.11)');
+            grad.addColorStop(0.5, 'rgba(223, 185, 116, 0.08)');
+            grad.addColorStop(1, 'rgba(7, 7, 9, 0.08)');
+          } else {
+            grad.addColorStop(0, 'rgba(223, 185, 116, 0.14)');
+            grad.addColorStop(0.55, 'rgba(36, 28, 16, 0.14)');
+            grad.addColorStop(1, 'rgba(7, 7, 9, 0.08)');
+          }
+
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, width, height);
+
+          // IIT Delhi architectural colonnade arches along lower horizon
+          const horizonY = height * 0.88;
+          const cols = Math.max(5, Math.floor(width / 195));
+          const colW = width / cols;
+
+          ctx.save();
+          for (let i = 0; i < cols; i++) {
+            const cx = colW * (i + 0.5);
+            const w = colW * 0.56;
+            const h = Math.min(125, height * 0.15);
+            const alpha = 0.07 + 0.03 * Math.sin(tick + i * 0.75);
+            ctx.strokeStyle = `rgba(223, 185, 116, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1.2;
+
+            ctx.beginPath();
+            ctx.moveTo(cx - w / 2, horizonY);
+            ctx.lineTo(cx - w / 2, horizonY - h * 0.55);
+            ctx.arc(cx, horizonY - h * 0.55, w / 2, Math.PI, 0, false);
+            ctx.lineTo(cx + w / 2, horizonY);
+            ctx.stroke();
+          }
+
+          // Sweeping gold stage beams
+          for (let b = -1; b <= 1; b++) {
+            ctx.save();
+            ctx.translate(width * 0.5 + b * (width * 0.16), -30);
+            ctx.rotate(Math.sin(tick * 0.5 + b) * 0.14 + b * 0.2);
+            const beamGrad = ctx.createLinearGradient(0, 0, 0, height * 0.8);
+            beamGrad.addColorStop(0, 'rgba(247, 224, 174, 0.08)');
+            beamGrad.addColorStop(1, 'rgba(247, 224, 174, 0)');
+            ctx.fillStyle = beamGrad;
+            ctx.beginPath();
+            ctx.moveTo(-22, 0);
+            ctx.lineTo(22, 0);
+            ctx.lineTo(135, height * 0.8);
+            ctx.lineTo(-135, height * 0.8);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Floating gold embers
+          sparks.forEach((sp) => {
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+            if (sp.y < 0.05) sp.y = 0.92;
+            if (sp.x < 0) sp.x = 1;
+            if (sp.x > 1) sp.x = 0;
+            const a = 0.2 + 0.24 * Math.sin(tick * 2 + sp.phase);
+            ctx.fillStyle = `rgba(247, 224, 174, ${a.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(sp.x * width, sp.y * height, sp.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          ctx.restore();
+          requestAnimationFrame(renderFrame);
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      // =========================================================================
+      // SCROLL OBSERVER FOR ANIMATED SECTIONS
+      // =========================================================================
+      function observeScrollSections() {
+        const els = document.querySelectorAll('.reveal-section');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        els.forEach((el) => observer.observe(el));
+      }
+
+      // =========================================================================
+      // RENDER HEADER, HOMEPAGE & CATEGORY NOMINEES PAGE
+      // =========================================================================
+      function renderHeader() {
+        const slot = document.getElementById('header-right-slot');
+        if (!slot) return;
+
+        const statusBadge = `<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#DFB974]/10 border border-[#DFB974]/30 text-xs font-medium text-[#F7E0AE]">
+          <span class="w-2 h-2 rounded-full ${state.votingOpen ? 'bg-emerald-400 animate-pulse' : 'bg-rose-500'}"></span>
+          <span>${state.votingOpen ? 'LIVE POLLS OPEN' : 'POLLS PAUSED'}</span>
+        </div>`;
+
+        if (state.voterProfile) {
+          const initial = (state.voterProfile.displayName || 'V')[0].toUpperCase();
+          slot.innerHTML = `${statusBadge}
+            <div class="flex items-center gap-2.5 bg-white/[0.05] border border-[#DFB974]/35 pl-2 pr-3 py-1.5 rounded-full">
+              <div class="w-8 h-8 rounded-full bg-[#DFB974]/20 border border-[#DFB974]/50 flex items-center justify-center text-xs font-black text-[#F7E0AE]">
+                ${escapeHtml(initial)}
+              </div>
+              <div class="hidden sm:block text-left">
+                <p class="text-xs font-semibold text-white leading-tight">${escapeHtml(state.voterProfile.displayName)}</p>
+                <p class="text-[11px] text-slate-400 leading-tight truncate max-w-[130px]">${escapeHtml(state.voterProfile.email)}</p>
+              </div>
+              <button id="sign-out-voter-btn" type="button" class="p-1.5 rounded-full text-slate-400 hover:text-rose-400 hover:bg-white/10 transition-colors" title="Sign Out">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+              </button>
+            </div>`;
+
+          document.getElementById('sign-out-voter-btn')?.addEventListener('click', () => {
+            state.voterProfile = null;
+            state.userVotes = {};
+            saveState();
+            renderAll();
+            showToast('Voter account signed out.', 'info');
+          });
+        } else {
+          slot.innerHTML = `${statusBadge}
+            <button id="open-voter-auth-btn" type="button" class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-[#DFB974]/20 hover:brightness-110 active:scale-95 transition-all">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" y1="8" x2="19" y2="14" />
+                <line x1="22" y1="11" x2="16" y2="11" />
+              </svg>
+              <span>Register / Sign In</span>
+            </button>`;
+
+          document.getElementById('open-voter-auth-btn')?.addEventListener('click', () => {
+            openAuthModal(null, 'signin');
+          });
+        }
+      }
+
+      function renderPastSpeakersCarouselHtml() {
+        const speakers = state.speakers || INITIAL_SPEAKERS;
+        const activeIdx = Math.max(0, Math.min(state.activeSpeakerIndex || 0, speakers.length - 1));
+
+        // Build ordered spotlight cards so the active speaker sits prominently in the center
+        const cardItems = speakers.map((spk, idx) => {
+          const offset = idx - activeIdx;
+          const isCenter = idx === activeIdx;
+          const hasPhoto =
+            spk.photo &&
+            typeof spk.photo === 'string' &&
+            (spk.photo.startsWith('http') || spk.photo.startsWith('data:image'));
+
+          const visualBlock = hasPhoto
+            ? `<img src="${escapeHtml(spk.photo)}" alt="${escapeHtml(spk.name)}" class="w-full h-full object-cover" />`
+            : `<div class="w-full h-full bg-gradient-to-b from-[#2A2215] via-[#14110C] to-[#080706] flex flex-col items-center justify-center p-4 text-center relative">
+                <div class="w-20 h-20 rounded-full border-2 border-[#DFB974]/60 bg-[#DFB974]/10 flex items-center justify-center font-display text-2xl font-extrabold text-[#F7E0AE] mb-3">
+                  ${escapeHtml(spk.initials || (spk.name || 'SP').slice(0, 2).toUpperCase())}
+                </div>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-[#DFB974]/80">IIT Delhi Conclave</span>
+              </div>`;
+
+          return `<button
+            type="button"
+            data-select-speaker="${idx}"
+            class="speaker-card-btn group relative rounded-2xl overflow-hidden border transition-all duration-500 text-left focus:outline-none ${
+              isCenter
+                ? 'w-64 sm:w-72 h-80 sm:h-96 border-[#F7E0AE] scale-100 opacity-100 z-20 gold-glow-card'
+                : Math.abs(offset) === 1
+                ? 'w-48 sm:w-56 h-72 sm:h-80 border-[#DFB974]/35 scale-95 opacity-80 hover:opacity-100 z-10'
+                : 'hidden md:block w-44 h-64 border-white/10 scale-90 opacity-50 hover:opacity-80 z-0'
+            }"
+          >
+            <div class="w-full h-full ${isCenter ? '' : 'grayscale contrast-125'} transition-all duration-500">
+              ${visualBlock}
+            </div>
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black via-black/85 to-transparent">
+              <p class="font-extrabold text-white ${isCenter ? 'text-lg sm:text-xl' : 'text-sm'} leading-tight">
+                ${escapeHtml(spk.name)}
+              </p>
+              <p class="text-[11px] text-[#F7E0AE] mt-1 line-clamp-1">${escapeHtml(spk.role)}</p>
+              ${
+                isCenter
+                  ? `<p class="text-[10px] text-slate-300 mt-1 line-clamp-1">${escapeHtml(spk.event)}</p>`
+                  : ''
+              }
+            </div>
+          </button>`;
+        });
+
+        return `<div class="relative flex items-center justify-center gap-3 sm:gap-5 py-4 min-h-[360px]">
+          <button
+            id="prev-speaker-btn"
+            type="button"
+            class="p-2.5 rounded-full bg-black/75 hover:bg-[#DFB974]/20 border border-[#DFB974]/40 text-[#F7E0AE] transition-colors z-30 shrink-0"
+            aria-label="Previous Speaker"
+          >
+            ←
+          </button>
+
+          <div class="flex items-center justify-center gap-3 sm:gap-4 overflow-hidden px-1">
+            ${cardItems.join('')}
+          </div>
+
+          <button
+            id="next-speaker-btn"
+            type="button"
+            class="p-2.5 rounded-full bg-black/75 hover:bg-[#DFB974]/20 border border-[#DFB974]/40 text-[#F7E0AE] transition-colors z-30 shrink-0"
+            aria-label="Next Speaker"
+          >
+            →
+          </button>
+        </div>
+
+        <div class="flex items-center justify-center gap-2 mt-2">
+          ${speakers
+            .map(
+              (spk, idx) => `<button
+                type="button"
+                data-select-speaker="${idx}"
+                class="speaker-card-btn h-2 rounded-full transition-all ${
+                  idx === activeIdx ? 'w-7 bg-[#F7E0AE]' : 'w-2 bg-[#DFB974]/30 hover:bg-[#DFB974]/60'
+                }"
+                aria-label="Select ${escapeHtml(spk.name)}"
+              ></button>`
+            )
+            .join('')}
+        </div>`;
+      }
+
+      function bindSpeakerCarouselEvents() {
+        const total = (state.speakers || INITIAL_SPEAKERS).length;
+        if (total === 0) return;
+
+        document.getElementById('prev-speaker-btn')?.addEventListener('click', () => {
+          state.activeSpeakerIndex = ((state.activeSpeakerIndex || 0) - 1 + total) % total;
+          saveState();
+          refreshSpeakerSpotOnly();
+        });
+
+        document.getElementById('next-speaker-btn')?.addEventListener('click', () => {
+          state.activeSpeakerIndex = ((state.activeSpeakerIndex || 0) + 1) % total;
+          saveState();
+          refreshSpeakerSpotOnly();
+        });
+
+        document.querySelectorAll('.speaker-card-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-select-speaker'), 10);
+            if (!Number.isNaN(idx)) {
+              state.activeSpeakerIndex = idx;
+              saveState();
+              refreshSpeakerSpotOnly();
+            }
+          });
+        });
+      }
+
+      function refreshSpeakerSpotOnly() {
+        const container = document.getElementById('past-speakers-stage');
+        if (!container) return;
+        container.innerHTML = renderPastSpeakersCarouselHtml();
+        bindSpeakerCarouselEvents();
+      }
+
+      function renderGallerySlotsHtml() {
+        const slots = state.gallery || buildInitialGallery();
+        return slots
+          .map((item, idx) => {
+            const hasImg =
+              item.image &&
+              typeof item.image === 'string' &&
+              (item.image.startsWith('http') || item.image.startsWith('data:image'));
+
+            const previewArea = hasImg
+              ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" />`
+              : `<div class="w-full h-full bg-gradient-to-br from-[#1C160C] via-[#110E09] to-[#080706] flex flex-col items-center justify-center p-4 text-center">
+                  <div class="w-11 h-11 rounded-xl border border-[#DFB974]/40 bg-[#DFB974]/10 flex items-center justify-center font-mono text-xs font-bold text-[#F7E0AE] mb-2.5">
+                    0${item.slot}
+                  </div>
+                  <p class="text-[11px] uppercase tracking-widest text-[#DFB974]/80 font-semibold">
+                    IIT Delhi Event Frame
+                  </p>
+                  <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">
+                    ${escapeHtml(item.caption)}
+                  </p>
+                </div>`;
+
+            return `<div class="rounded-2xl bg-[#110E0A]/90 border border-[#DFB974]/30 hover:border-[#F7E0AE]/70 overflow-hidden flex flex-col justify-between transition-all group">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-black">
+                ${previewArea}
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/75 border border-[#DFB974]/35 text-[10px] font-mono font-bold text-[#F7E0AE]">
+                  SLOT #0${item.slot}
+                </span>
+              </div>
+
+              <div class="p-3.5 space-y-2.5">
+                <p class="text-xs font-semibold text-slate-200 line-clamp-1" title="${escapeHtml(item.caption)}">
+                  ${escapeHtml(item.caption)}
+                </p>
+                <div class="flex items-center gap-2">
+                  <label class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 font-extrabold text-[11px] text-center cursor-pointer hover:brightness-110 transition-all">
+                    Browse Photo
+                    <input
+                      type="file"
+                      accept="image/*"
+                      data-gallery-slot-idx="${idx}"
+                      class="gallery-browse-input hidden"
+                    />
+                  </label>
+                  ${
+                    hasImg
+                      ? `<button
+                          type="button"
+                          data-clear-gallery-idx="${idx}"
+                          class="gallery-clear-btn py-2 px-2.5 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 text-[11px] font-bold text-slate-300 hover:text-rose-300 transition-colors"
+                          title="Clear Photo"
+                        >
+                          Clear
+                        </button>`
+                      : ''
+                  }
+                </div>
+              </div>
+            </div>`;
+          })
+          .join('');
+      }
+
+      function bindGalleryEvents() {
+        document.querySelectorAll('.gallery-browse-input').forEach((input) => {
+          input.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            const idx = parseInt(input.getAttribute('data-gallery-slot-idx'), 10);
+            if (!file || Number.isNaN(idx)) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+              state.gallery[idx] = {
+                ...state.gallery[idx],
+                image: reader.result
+              };
+              saveState();
+              const grid = document.getElementById('photo-gallery-grid');
+              if (grid) {
+                grid.innerHTML = renderGallerySlotsHtml();
+                bindGalleryEvents();
+              }
+              showToast(`Gallery Slot #0${idx + 1} photo update ho gayi!`, 'success');
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+
+        document.querySelectorAll('.gallery-clear-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-clear-gallery-idx'), 10);
+            if (Number.isNaN(idx)) return;
+            state.gallery[idx] = {
+              ...state.gallery[idx],
+              image: ''
+            };
+            saveState();
+            const grid = document.getElementById('photo-gallery-grid');
+            if (grid) {
+              grid.innerHTML = renderGallerySlotsHtml();
+              bindGalleryEvents();
+            }
+            showToast(`Slot #0${idx + 1} reset ho gaya.`, 'info');
+          });
+        });
+      }
+
+      function renderHomepage() {
+        const main = document.getElementById('app-main');
+        const totalVotes = state.nominees.reduce((sum, n) => sum + (Number(n.votes) || 0), 0);
+        const votedCount = Object.keys(state.userVotes || {}).length;
+
+        const categoryCards = state.categories
+          .map((cat) => {
+            const pal = ACCENT_PALETTES[cat.accent] || ACCENT_PALETTES.gold;
+            const hasVoted = Boolean(state.userVotes && state.userVotes[cat.id]);
+            const count = state.nominees.filter((n) => n.categoryId === cat.id).length;
+
+            return `<button
+              type="button"
+              data-open-category="${escapeHtml(cat.id)}"
+              class="category-card-btn group flex flex-col items-center text-center w-full max-w-[265px] focus:outline-none"
+            >
+              <div class="relative w-full aspect-[4/3] bg-[#090806]/90 border ${pal.border} ${pal.hoverBg} ${pal.glow} transition-all duration-300 flex items-center justify-center group-hover:-translate-y-1">
+                <div class="transform group-hover:scale-110 transition-transform duration-300">
+                  ${renderCategoryWireframeSvg(cat.icon, pal.stroke, 'w-20 h-20 sm:w-24 sm:h-24')}
+                </div>
+                ${
+                  hasVoted
+                    ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-950/90 text-emerald-300 border border-emerald-400/40">
+                        ✓ Voted
+                      </span>`
+                    : ''
+                }
+                <span class="absolute bottom-2 right-2.5 text-[10px] tracking-widest uppercase text-[#DFB974]/65 group-hover:text-[#F7E0AE] transition-colors">
+                  ${count} Nominees →
+                </span>
+              </div>
+              <span class="mt-4 text-base sm:text-lg font-normal tracking-wide ${pal.text} transition-colors leading-snug">
+                ${escapeHtml(cat.title)}
+              </span>
+            </button>`;
+          })
+          .join('');
+
+        const sponsorsHtml = IITD_SPONSORS.map(
+          (sp) => `<div class="rounded-2xl bg-[#110E0A]/85 border border-[#DFB974]/25 hover:border-[#F7E0AE]/70 px-5 py-6 flex flex-col items-center justify-center text-center transition-all hover:-translate-y-0.5">
+            <span class="font-display text-base sm:text-lg font-extrabold tracking-[0.14em] text-[#F7E0AE]">
+              ${escapeHtml(sp.name)}
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-slate-400 mt-1.5">
+              ${escapeHtml(sp.tag)}
+            </span>
+          </div>`
+        ).join('');
+
+        main.innerHTML = `
+          <!-- 1. CHOOSE A CATEGORY GRID -->
+          <section class="max-w-6xl mx-auto pt-2 pb-16">
+            <div class="text-center mb-12 sm:mb-16">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#DFB974]/10 border border-[#DFB974]/35 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F7E0AE] mb-4">
+                <span>IIT Delhi • Indian Creator Honours 2026</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl md:text-6xl font-normal tracking-[0.14em] uppercase text-[#DFB974] mb-3">
+                CHOOSE A CATEGORY
+              </h1>
+              <p class="text-sm sm:text-lg text-white/90 font-normal tracking-wide">
+                You have the right to vote once in each category
+              </p>
+
+              <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 px-5 py-2 rounded-full bg-[#DFB974]/[0.06] border border-[#DFB974]/30 text-xs">
+                <span class="text-slate-300">
+                  Total Votes Cast: <strong class="text-[#F7E0AE] font-bold">${totalVotes.toLocaleString()}</strong>
+                </span>
+                <span class="text-[#DFB974]/30">•</span>
+                <span class="text-slate-300">
+                  Your Votes: <strong class="text-emerald-400 font-bold">${votedCount} / ${state.categories.length}</strong>
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 sm:gap-x-10 sm:gap-y-14 justify-items-center">
+              ${categoryCards}
+            </div>
+          </section>
+
+          <!-- 2. SCROLL-ANIMATED "WHO WE ARE" SECTION (INDIA / BHARAT FOCUS) -->
+          <section id="who-we-are-section" class="reveal-section max-w-5xl mx-auto py-16 border-t border-[#DFB974]/20">
+            <div class="rounded-3xl bg-gradient-to-br from-[#16120B]/90 via-[#0E0C08]/95 to-[#1A140A]/90 border border-[#DFB974]/35 p-7 sm:p-12 shadow-2xl">
+              <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-[#DFB974] mb-3">
+                Who We Are
+              </p>
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#F7E0AE] leading-snug mb-6">
+                We are Creator Awards at IIT Delhi, an Indian, prestige-driven awards showcase celebrating the cultural impact of creators across Bharat.
+              </h2>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-[#DFB974]/15 text-sm text-slate-300 leading-relaxed">
+                <div class="space-y-1.5">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F7E0AE]">
+                    Indian Streamer Ecosystem
+                  </h3>
+                  <p class="text-xs text-slate-400">
+                    From gaming lobbies and IRL streets to comedy, music, and tech across Indian cities, we spotlight creators shaping digital culture in Bharat.
+                  </p>
+                </div>
+                <div class="space-y-1.5">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F7E0AE]">
+                    IIT Delhi Campus Spirit
+                  </h3>
+                  <p class="text-xs text-slate-400">
+                    Hosted in the spirit of IIT Delhi&apos;s flagship festivals and conclaves, uniting student energy with India&apos;s top digital storytellers.
+                  </p>
+                </div>
+                <div class="space-y-1.5">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F7E0AE]">
+                    Community-Driven Choice
+                  </h3>
+                  <p class="text-xs text-slate-400">
+                    Every category features transparent live vote tallies and verified Google sign-in so fans across India can back their favourite creators.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. ANIMATED PAST SPEAKERS SPOTLIGHT CAROUSEL -->
+          <section id="past-speakers-section" class="reveal-section max-w-6xl mx-auto py-16 border-t border-[#DFB974]/20">
+            <div class="text-center mb-8">
+              <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-[#DFB974] mb-2">
+                IIT Delhi Conclaves &amp; Keynotes
+              </p>
+              <h2 class="font-display text-3xl sm:text-5xl font-bold bg-gradient-to-r from-[#FFF0C2] via-[#DFB974] to-[#B78E46] bg-clip-text text-transparent">
+                Past Speakers
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl mx-auto">
+                Visionaries, founders, and leaders who have addressed audiences at IIT Delhi summits and campus forums.
+              </p>
+            </div>
+
+            <div id="past-speakers-stage">
+              ${renderPastSpeakersCarouselHtml()}
+            </div>
+          </section>
+
+          <!-- 4. 9-SLOT PHOTO GALLERY WITH BROWSE UPLOAD -->
+          <section id="photo-gallery-section" class="reveal-section max-w-6xl mx-auto py-16 border-t border-[#DFB974]/20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-[#DFB974] mb-2">
+                  IIT Delhi Events, Programs &amp; Celebrities
+                </p>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#F7E0AE]">
+                  Photo Gallery
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
+                  9 dedicated frames for IIT Delhi events, celebrity appearances, and creator moments — click <strong class="text-[#F7E0AE]">Browse Photo</strong> on any slot to upload your picture.
+                </p>
+              </div>
+            </div>
+
+            <div id="photo-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${renderGallerySlotsHtml()}
+            </div>
+          </section>
+
+          <!-- 5. OFFICIAL IIT DELHI EVENT SPONSORS -->
+          <section id="sponsors-section" class="reveal-section max-w-6xl mx-auto py-14 border-t border-[#DFB974]/20">
+            <div class="text-center mb-10">
+              <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-[#DFB974] mb-2">
+                Campus &amp; Fest Ecosystem
+              </p>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#F7E0AE]">
+                IIT Delhi Event Sponsors
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              ${sponsorsHtml}
+            </div>
+          </section>
+        `;
+
+        document.querySelectorAll('.category-card-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeCategoryId = btn.getAttribute('data-open-category');
+            state.currentView = 'nominees';
+            saveState();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        bindSpeakerCarouselEvents();
+        bindGalleryEvents();
+        observeScrollSections();
+      }
+
+      function renderCategoryNomineesPage() {
+        const main = document.getElementById('app-main');
+        const category =
+          state.categories.find((c) => c.id === state.activeCategoryId) || state.categories[0];
+
+        if (!category) {
+          state.currentView = 'categories';
+          renderHomepage();
+          return;
+        }
+
+        const pal = ACCENT_PALETTES[category.accent] || ACCENT_PALETTES.gold;
+        const nomineesInCat = state.nominees
+          .filter((n) => n.categoryId === category.id)
+          .sort((a, b) => {
+            if (a.forcedWinner && !b.forcedWinner) return -1;
+            if (!a.forcedWinner && b.forcedWinner) return 1;
+            return (Number(b.votes) || 0) - (Number(a.votes) || 0);
+          });
+
+        const totalCatVotes = nomineesInCat.reduce((sum, n) => sum + (Number(n.votes) || 0), 0);
+        const myVoteId = state.userVotes ? state.userVotes[category.id] : null;
+        const hasVotedInCat = Boolean(myVoteId);
+
+        const cardsHtml = nomineesInCat
+          .map((nominee, idx) => {
+            const votes = Number(nominee.votes) || 0;
+            const pct = totalCatVotes > 0 ? Math.round((votes / totalCatVotes) * 100) : 0;
+            const isLeader = idx === 0 && votes > 0;
+            const isMyVote = myVoteId === nominee.id;
+
+            let btnClass =
+              'bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 hover:brightness-110 shadow-lg shadow-[#DFB974]/15 active:scale-[0.98]';
+            let btnText = state.voterProfile
+              ? `Vote for ${escapeHtml(nominee.name)}`
+              : 'Register / Sign In to Vote';
+            let disabled = '';
+
+            if (isMyVote) {
+              btnClass =
+                'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 cursor-default';
+              btnText = '✓ Your Vote Cast';
+              disabled = 'disabled';
+            } else if (hasVotedInCat) {
+              btnClass = 'bg-white/5 text-slate-500 border border-white/10 cursor-not-allowed';
+              btnText = 'Voted in Category';
+              disabled = 'disabled';
+            } else if (!state.votingOpen) {
+              btnClass = 'bg-rose-500/15 text-rose-300 border border-rose-500/30 cursor-not-allowed';
+              btnText = 'Voting Paused';
+              disabled = 'disabled';
+            }
+
+            return `<div class="relative rounded-3xl p-6 transition-all duration-300 backdrop-blur-xl border flex flex-col justify-between ${
+              isLeader
+                ? 'bg-gradient-to-b from-[#DFB974]/15 via-[#14100A]/95 to-[#0B0907]/95 border-[#F7E0AE]/65 shadow-2xl shadow-[#DFB974]/10'
+                : 'bg-[#100D09]/85 border-white/10 hover:border-[#DFB974]/45'
+            }">
+              ${
+                isLeader
+                  ? `<div class="absolute -top-3.5 right-6 flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#F7E0AE] to-[#DFB974] text-slate-950 font-black text-[11px] uppercase tracking-wider shadow-lg">
+                      <span>👑 #1 Leading</span>
+                    </div>`
+                  : ''
+              }
+
+              <div>
+                <div class="flex items-center gap-4 mb-6">
+                  <div class="p-[2px] rounded-2xl ${
+                    isLeader
+                      ? 'bg-gradient-to-tr from-[#F7E0AE] to-amber-600'
+                      : 'bg-[#DFB974]/30'
+                  } shrink-0">
+                    ${renderAvatarHtml(nominee, 'w-16 h-16')}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="text-xl font-bold text-white truncate">${escapeHtml(nominee.name)}</h3>
+                      ${getPlatformBadgeHtml(nominee.platform)}
+                    </div>
+                    <p class="text-sm text-[#E8C582]/80 font-medium truncate mt-0.5">${escapeHtml(nominee.handle)}</p>
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <div class="flex items-baseline justify-between mb-2">
+                    <span class="text-2xl font-black text-white">
+                      ${votes.toLocaleString()}
+                      <span class="text-xs font-semibold text-slate-400 ml-1.5 uppercase">votes</span>
+                    </span>
+                    <span class="text-sm font-extrabold ${isLeader ? 'text-[#F7E0AE]' : 'text-slate-300'}">${pct}%</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-black/80 overflow-hidden p-0.5 border border-white/10">
+                    <div
+                      class="h-full rounded-full transition-all duration-500 ${
+                        isLeader
+                          ? 'bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-amber-300'
+                          : 'bg-gradient-to-r from-[#9A7638] via-[#DFB974] to-[#F7E0AE]'
+                      }"
+                      style="width: ${Math.max(pct, votes > 0 ? 4 : 0)}%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                ${disabled}
+                data-vote-nominee="${escapeHtml(nominee.id)}"
+                class="vote-action-btn w-full py-3.5 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${btnClass}"
+              >
+                <span>${btnText}</span>
+              </button>
+            </div>`;
+          })
+          .join('');
+
+        // Clean single "Back to Categories" button only
+        main.innerHTML = `<section>
+          <div class="mb-8">
+            <button
+              id="back-to-categories-btn"
+              type="button"
+              class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#DFB974]/10 hover:bg-[#DFB974]/20 border border-[#DFB974]/40 text-[#F7E0AE] font-semibold text-sm transition-all group"
+            >
+              <span class="group-hover:-translate-x-1 transition-transform">←</span>
+              <span>Back to Categories</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 pb-8 border-b border-[#DFB974]/25">
+            <div class="flex items-center gap-5">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 bg-[#090806] border ${pal.border} flex items-center justify-center">
+                ${renderCategoryWireframeSvg(category.icon, pal.stroke, 'w-14 h-14 sm:w-16 sm:h-16')}
+              </div>
+              <div>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#DFB974] mb-1">
+                  IIT Delhi Creator Awards 2026 • Official Nominees
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                  ${escapeHtml(category.title)}
+                </h2>
+                <p class="text-slate-400 text-sm mt-1.5 max-w-2xl">
+                  ${escapeHtml(category.subtitle)}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 bg-[#090806] border border-[#DFB974]/40 px-5 py-3 rounded-2xl self-start md:self-auto">
+              <div>
+                <p class="text-[10px] uppercase tracking-widest text-slate-400">Category Votes</p>
+                <p class="text-xl font-black text-[#F7E0AE]">${totalCatVotes.toLocaleString()}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${cardsHtml}
+          </div>
+        </section>`;
+
+        document.getElementById('back-to-categories-btn')?.addEventListener('click', () => {
+          state.currentView = 'categories';
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.querySelectorAll('.vote-action-btn').forEach((btn) => {
+          if (btn.disabled) return;
+          btn.addEventListener('click', () => {
+            const nomId = btn.getAttribute('data-vote-nominee');
+            const nominee = state.nominees.find((n) => n.id === nomId);
+            if (!nominee) return;
+            if (!state.votingOpen) {
+              showToast('Voting abhi pause hai.', 'error');
+              return;
+            }
+            if (!state.voterProfile) {
+              openAuthModal(nominee.id);
+              return;
+            }
+            castVote(nominee);
+          });
+        });
+      }
+
+      function renderAll() {
+        renderHeader();
+        if (state.currentView === 'nominees') {
+          renderCategoryNomineesPage();
+        } else {
+          renderHomepage();
+        }
+      }
+
+      // =========================================================================
+      // MODALS & VOTING LOGIC
+      // =========================================================================
+      function switchAuthModalTab(tab) {
+        const signInTab = document.getElementById('auth-tab-signin');
+        const registerTab = document.getElementById('auth-tab-register');
+        const signInForm = document.getElementById('signin-email-form');
+        const registerForm = document.getElementById('register-email-form');
+        const activeCls =
+          'py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 shadow';
+        const inactiveCls =
+          'py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all text-slate-400 hover:text-[#F7E0AE]';
+
+        if (tab === 'register') {
+          if (registerTab) registerTab.className = activeCls;
+          if (signInTab) signInTab.className = inactiveCls;
+          registerForm?.classList.remove('hidden');
+          signInForm?.classList.add('hidden');
+        } else {
+          if (signInTab) signInTab.className = activeCls;
+          if (registerTab) registerTab.className = inactiveCls;
+          signInForm?.classList.remove('hidden');
+          registerForm?.classList.add('hidden');
+        }
+      }
+
+      function openAuthModal(nomineeId, defaultTab = 'signin') {
+        pendingVoteNomineeId = nomineeId;
+        switchAuthModalTab(defaultTab);
+        document.getElementById('google-quick-pass-form')?.classList.add('hidden');
+        const m = document.getElementById('auth-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeAuthModal() {
+        const m = document.getElementById('auth-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      function completeVoterLogin(profile, welcomeMsg) {
+        state.voterProfile = profile;
+        saveState();
+        closeAuthModal();
+        renderAll();
+        showToast(welcomeMsg, 'success');
+
+        if (pendingVoteNomineeId) {
+          const target = state.nominees.find((n) => n.id === pendingVoteNomineeId);
+          pendingVoteNomineeId = null;
+          if (target) castVote(target);
+        }
+      }
+
+      // Cast 1 verified vote per category for the logged-in voter
+      function castVote(nominee) {
+        if (!nominee) return;
+        if (!state.votingOpen) {
+          showToast('Voting abhi pause hai.', 'error');
+          return;
+        }
+        if (!state.voterProfile) {
+          openAuthModal(nominee.id);
+          return;
+        }
+        if (state.userVotes && state.userVotes[nominee.categoryId]) {
+          showToast('Is category mein aap pehle hi vote de chuke ho!', 'error');
+          return;
+        }
+
+        state.userVotes = {
+          ...(state.userVotes || {}),
+          [nominee.categoryId]: nominee.id
+        };
+        state.nominees = state.nominees.map((n) =>
+          n.id === nominee.id ? { ...n, votes: (Number(n.votes) || 0) + 1 } : n
+        );
+        saveState();
+        renderAll();
+        showToast(`${nominee.name} ko aapka vote lock ho gaya!`, 'success');
+      }
+
+      // Host PIN & Admin Modal helpers
+      function openPinModal() {
+        const m = document.getElementById('pin-modal');
+        if (!m) return;
+        const input = document.getElementById('host-pin-input');
+        if (input) input.value = '';
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        input?.focus();
+      }
+
+      function closePinModal() {
+        const m = document.getElementById('pin-modal');
+        if (!m) return;
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      function openAdminModal() {
+        const m = document.getElementById('admin-modal');
+        if (!m) return;
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        renderAdminTabs();
+        renderAdminBody();
+      }
+
+      function closeAdminModal() {
+        const m = document.getElementById('admin-modal');
+        if (!m) return;
+        editingCategoryId = null;
+        editingNomineeId = null;
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      function renderAdminTabs() {
+        const labels = {
+          votes: 'Votes & Winner Lock',
+          nominees: 'Manage Nominees',
+          categories: 'Categories',
+          speakers: 'Past Speakers',
+          backdrop: 'Backdrop & Reset'
+        };
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          const tabId = btn.getAttribute('data-admin-tab');
+          btn.textContent = labels[tabId] || tabId;
+          if (tabId === adminActiveTab) {
+            btn.className =
+              'admin-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 shadow';
+          } else {
+            btn.className =
+              'admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all text-slate-400 hover:text-white hover:bg-white/5';
+          }
+        });
+      }
+
+      function renderAdminBody() {
+        const body = document.getElementById('admin-body');
+        if (!body) return;
+
+        if (adminActiveTab === 'votes') {
+          body.innerHTML = state.categories
+            .map((cat) => {
+              const catNoms = state.nominees.filter((n) => n.categoryId === cat.id);
+              return `<div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-3">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#F7E0AE]">${escapeHtml(cat.title)}</h3>
+                ${catNoms
+                  .map(
+                    (nom) => `<div class="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3.5 rounded-xl bg-black/65 border ${
+                      nom.forcedWinner ? 'border-[#F7E0AE]' : 'border-white/10'
+                    }">
+                    <div class="flex items-center gap-3">
+                      ${renderAvatarHtml(nom, 'w-11 h-11')}
+                      <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span class="font-bold text-white text-sm">${escapeHtml(nom.name)}</span>
+                          ${getPlatformBadgeHtml(nom.platform)}
+                          ${
+                            nom.forcedWinner
+                              ? `<span class="px-2 py-0.5 text-[10px] font-black uppercase rounded bg-[#F7E0AE] text-slate-950">Winner Locked</span>`
+                              : ''
+                          }
+                        </div>
+                        <span class="text-xs text-slate-400">${escapeHtml(nom.handle)}</span>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <input
+                        type="number"
+                        min="0"
+                        value="${Number(nom.votes) || 0}"
+                        data-vote-input-id="${escapeHtml(nom.id)}"
+                        class="admin-vote-input w-28 px-3 py-1.5 rounded-lg bg-[#110E0A] border border-white/15 text-sm font-mono text-white"
+                      />
+                      <button
+                        type="button"
+                        data-set-vote-id="${escapeHtml(nom.id)}"
+                        class="admin-set-vote-btn px-3 py-1.5 rounded-lg bg-[#DFB974] text-slate-950 text-xs font-extrabold"
+                      >
+                        Set
+                      </button>
+                      <button
+                        type="button"
+                        data-boost-id="${escapeHtml(nom.id)}"
+                        data-boost-amt="100"
+                        class="admin-boost-btn px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold"
+                      >
+                        +100
+                      </button>
+                      <button
+                        type="button"
+                        data-boost-id="${escapeHtml(nom.id)}"
+                        data-boost-amt="500"
+                        class="admin-boost-btn px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold"
+                      >
+                        +500
+                      </button>
+                      <button
+                        type="button"
+                        data-lock-winner-id="${escapeHtml(nom.id)}"
+                        class="admin-lock-winner-btn px-3 py-1.5 rounded-lg text-xs font-extrabold border ${
+                          nom.forcedWinner
+                            ? 'bg-[#F7E0AE] text-slate-950 border-[#F7E0AE]'
+                            : 'bg-white/5 text-[#F7E0AE] border-[#DFB974]/35'
+                        }"
+                      >
+                        ${nom.forcedWinner ? 'Winner Locked' : 'Lock Winner'}
+                      </button>
+                    </div>
+                  </div>`
+                  )
+                  .join('')}
+              </div>`;
+            })
+            .join('');
+
+          body.querySelectorAll('.admin-set-vote-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-set-vote-id');
+              const inp = body.querySelector(`.admin-vote-input[data-vote-input-id="${id}"]`);
+              const val = Math.max(0, parseInt(inp?.value, 10) || 0);
+              state.nominees = state.nominees.map((n) => (n.id === id ? { ...n, votes: val } : n));
+              saveState();
+              renderAll();
+              renderAdminBody();
+              showToast(`Votes set to ${val.toLocaleString()}!`, 'success');
+            });
+          });
+
+          body.querySelectorAll('.admin-boost-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-boost-id');
+              const amt = parseInt(btn.getAttribute('data-boost-amt'), 10) || 100;
+              state.nominees = state.nominees.map((n) =>
+                n.id === id ? { ...n, votes: (Number(n.votes) || 0) + amt } : n
+              );
+              saveState();
+              renderAll();
+              renderAdminBody();
+              showToast(`+${amt} votes boosted!`, 'success');
+            });
+          });
+
+          body.querySelectorAll('.admin-lock-winner-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-lock-winner-id');
+              const target = state.nominees.find((n) => n.id === id);
+              if (!target) return;
+              const peers = state.nominees.filter((n) => n.categoryId === target.categoryId);
+              const maxVotes = Math.max(...peers.map((p) => Number(p.votes) || 0));
+              const nextLock = !target.forcedWinner;
+
+              state.nominees = state.nominees.map((n) => {
+                if (n.categoryId !== target.categoryId) return n;
+                if (n.id === id) {
+                  const boosted =
+                    nextLock && (Number(n.votes) || 0) <= maxVotes
+                      ? maxVotes + 250
+                      : Number(n.votes) || 0;
+                  return { ...n, forcedWinner: nextLock, votes: boosted };
+                }
+                return { ...n, forcedWinner: false };
+              });
+              saveState();
+              renderAll();
+              renderAdminBody();
+              showToast(
+                nextLock ? `${target.name} ko #1 Winner lock kar diya!` : 'Winner lock hata diya.',
+                'success'
+              );
+            });
+          });
+          return;
+        }
+
+        if (adminActiveTab === 'nominees') {
+          const editingNom = editingNomineeId
+            ? state.nominees.find((n) => n.id === editingNomineeId)
+            : null;
+
+          body.innerHTML = `
+            <form id="admin-add-nominee-form" class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-3">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#F7E0AE]">Add New Creator Nominee</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <select id="new-nom-cat" class="px-3 py-2.5 rounded-xl bg-black/75 border border-white/15 text-sm text-white">
+                  ${state.categories
+                    .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`)
+                    .join('')}
+                </select>
+                <input id="new-nom-name" type="text" required placeholder="Creator Name" class="px-3 py-2.5 rounded-xl bg-black/75 border border-white/15 text-sm text-white" />
+                <input id="new-nom-handle" type="text" placeholder="@handle" class="px-3 py-2.5 rounded-xl bg-black/75 border border-white/15 text-sm text-white" />
+                <select id="new-nom-platform" class="px-3 py-2.5 rounded-xl bg-black/75 border border-white/15 text-sm text-white">
+                  <option value="Kick">Kick</option>
+                  <option value="Twitch">Twitch</option>
+                  <option value="YouTube">YouTube</option>
+                </select>
+                <button type="submit" class="py-2.5 px-4 rounded-xl bg-[#DFB974] text-slate-950 font-extrabold text-sm">Add Nominee</button>
+              </div>
+            </form>
+
+            ${
+              editingNom
+                ? `<form id="admin-edit-nominee-form" class="rounded-2xl bg-[#1C160B] border border-[#F7E0AE]/50 p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-[#F7E0AE]">Editing: ${escapeHtml(editingNom.name)}</span>
+                      <button type="button" id="cancel-edit-nom-btn" class="text-xs text-slate-400 hover:text-white">Cancel</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                      <input id="edit-nom-name" type="text" value="${escapeHtml(editingNom.name)}" class="px-3 py-2 rounded-xl bg-black/80 border border-white/15 text-sm text-white" />
+                      <input id="edit-nom-handle" type="text" value="${escapeHtml(editingNom.handle)}" class="px-3 py-2 rounded-xl bg-black/80 border border-white/15 text-sm text-white" />
+                      <select id="edit-nom-platform" class="px-3 py-2 rounded-xl bg-black/80 border border-white/15 text-sm text-white">
+                        <option value="Kick" ${editingNom.platform === 'Kick' ? 'selected' : ''}>Kick</option>
+                        <option value="Twitch" ${editingNom.platform === 'Twitch' ? 'selected' : ''}>Twitch</option>
+                        <option value="YouTube" ${editingNom.platform === 'YouTube' ? 'selected' : ''}>YouTube</option>
+                      </select>
+                      <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-400 text-slate-950 font-extrabold text-sm">Save Nominee</button>
+                    </div>
+                  </form>`
+                : ''
+            }
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[380px] overflow-y-auto pr-1">
+              ${state.nominees
+                .map((nom) => {
+                  const catTitle =
+                    state.categories.find((c) => c.id === nom.categoryId)?.title || '';
+                  return `<div class="flex items-center justify-between p-3 rounded-xl bg-black/65 border border-white/10">
+                    <div class="flex items-center gap-3 min-w-0">
+                      ${renderAvatarHtml(nom, 'w-10 h-10')}
+                      <div class="min-w-0">
+                        <p class="text-sm font-bold text-white truncate">${escapeHtml(nom.name)}</p>
+                        <p class="text-[11px] text-slate-400 truncate">${escapeHtml(nom.platform)} • ${escapeHtml(catTitle)}</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" data-edit-nom-id="${escapeHtml(nom.id)}" class="admin-edit-nom-btn px-2.5 py-1.5 rounded-lg bg-white/10 text-xs font-bold text-white">Edit</button>
+                      <button type="button" data-del-nom-id="${escapeHtml(nom.id)}" class="admin-del-nom-btn px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-xs font-bold text-rose-300">Delete</button>
+                    </div>
+                  </div>`;
+                })
+                .join('')}
+            </div>`;
+
+          document.getElementById('admin-add-nominee-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const catId = document.getElementById('new-nom-cat')?.value || state.categories[0].id;
+            const name = (document.getElementById('new-nom-name')?.value || '').trim();
+            const rawHandle = (document.getElementById('new-nom-handle')?.value || '').trim();
+            const platform = document.getElementById('new-nom-platform')?.value || 'Kick';
+            if (!name) return;
+            const handle = rawHandle
+              ? rawHandle.startsWith('@')
+                ? rawHandle
+                : `@${rawHandle}`
+              : `@${name.replace(/\s+/g, '')}`;
+
+            state.nominees.unshift({
+              id: `nom-${Date.now()}`,
+              categoryId: catId,
+              name,
+              handle,
+              platform,
+              avatar: '',
+              votes: 1000,
+              forcedWinner: false
+            });
+            saveState();
+            renderAll();
+            renderAdminBody();
+            showToast(`${name} add ho gaya!`, 'success');
+          });
+
+          body.querySelectorAll('.admin-edit-nom-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              editingNomineeId = btn.getAttribute('data-edit-nom-id');
+              renderAdminBody();
+            });
+          });
+
+          document.getElementById('cancel-edit-nom-btn')?.addEventListener('click', () => {
+            editingNomineeId = null;
+            renderAdminBody();
+          });
+
+          document.getElementById('admin-edit-nominee-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = (document.getElementById('edit-nom-name')?.value || '').trim();
+            const handle = (document.getElementById('edit-nom-handle')?.value || '').trim();
+            const platform = document.getElementById('edit-nom-platform')?.value || 'Twitch';
+            if (!editingNomineeId || !name) return;
+            state.nominees = state.nominees.map((n) =>
+              n.id === editingNomineeId ? { ...n, name, handle: handle || n.handle, platform } : n
+            );
+            editingNomineeId = null;
+            saveState();
+            renderAll();
+            renderAdminBody();
+            showToast('Nominee update ho gaya!', 'success');
+          });
+
+          body.querySelectorAll('.admin-del-nom-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-del-nom-id');
+              state.nominees = state.nominees.filter((n) => n.id !== id);
+              saveState();
+              renderAll();
+              renderAdminBody();
+              showToast('Nominee delete ho gaya.', 'info');
+            });
+          });
+          return;
+        }
+
+        if (adminActiveTab === 'categories') {
+          const editingCat = editingCategoryId
+            ? state.categories.find((c) => c.id === editingCategoryId)
+            : null;
+
+          body.innerHTML = `
+            ${
+              editingCat
+                ? `<form id="admin-edit-cat-form" class="rounded-2xl bg-[#1C160B] border border-[#F7E0AE]/50 p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-[#F7E0AE]">Edit Category</span>
+                      <button type="button" id="cancel-edit-cat-btn" class="text-xs text-slate-400 hover:text-white">Cancel</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <input id="edit-cat-title" type="text" value="${escapeHtml(editingCat.title)}" class="px-3 py-2 rounded-xl bg-black/80 border border-white/15 text-sm text-white" />
+                      <input id="edit-cat-sub" type="text" value="${escapeHtml(editingCat.subtitle)}" class="px-3 py-2 rounded-xl bg-black/80 border border-white/15 text-sm text-white" />
+                      <button type="submit" class="py-2 px-4 rounded-xl bg-[#DFB974] text-slate-950 font-extrabold text-sm">Save Category</button>
+                    </div>
+                  </form>`
+                : ''
+            }
+
+            <div class="space-y-2.5">
+              ${state.categories
+                .map(
+                  (c) => `<div class="flex items-center justify-between p-3.5 rounded-xl bg-black/65 border border-white/10">
+                    <div>
+                      <p class="text-sm font-bold text-white">${escapeHtml(c.title)}</p>
+                      <p class="text-xs text-slate-400">${escapeHtml(c.subtitle)}</p>
+                    </div>
+                    <button type="button" data-edit-cat-id="${escapeHtml(c.id)}" class="admin-edit-cat-btn px-3 py-1.5 rounded-lg bg-white/10 text-xs font-bold text-[#F7E0AE]">Edit</button>
+                  </div>`
+                )
+                .join('')}
+            </div>`;
+
+          body.querySelectorAll('.admin-edit-cat-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              editingCategoryId = btn.getAttribute('data-edit-cat-id');
+              renderAdminBody();
+            });
+          });
+
+          document.getElementById('cancel-edit-cat-btn')?.addEventListener('click', () => {
+            editingCategoryId = null;
+            renderAdminBody();
+          });
+
+          document.getElementById('admin-edit-cat-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = (document.getElementById('edit-cat-title')?.value || '').trim();
+            const subtitle = (document.getElementById('edit-cat-sub')?.value || '').trim();
+            if (!editingCategoryId || !title) return;
+            state.categories = state.categories.map((c) =>
+              c.id === editingCategoryId ? { ...c, title, subtitle: subtitle || c.subtitle } : c
+            );
+            editingCategoryId = null;
+            saveState();
+            renderAll();
+            renderAdminBody();
+            showToast('Category update ho gayi!', 'success');
+          });
+          return;
+        }
+
+        if (adminActiveTab === 'speakers') {
+          body.innerHTML = `<div class="space-y-3">
+            ${(state.speakers || [])
+              .map(
+                (spk, idx) => `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-black/65 border border-white/10">
+                  <div>
+                    <p class="font-bold text-white text-sm">${escapeHtml(spk.name)}</p>
+                    <p class="text-xs text-[#F7E0AE]">${escapeHtml(spk.role)}</p>
+                    <p class="text-xs text-slate-400">${escapeHtml(spk.event)}</p>
+                  </div>
+                  <label class="px-3.5 py-2 rounded-xl bg-[#DFB974] text-slate-950 text-xs font-extrabold cursor-pointer text-center">
+                    Upload Photo
+                    <input type="file" accept="image/*" data-spk-upload-idx="${idx}" class="spk-photo-input hidden" />
+                  </label>
+                </div>`
+              )
+              .join('')}
+          </div>`;
+
+          body.querySelectorAll('.spk-photo-input').forEach((inp) => {
+            inp.addEventListener('change', () => {
+              const file = inp.files?.[0];
+              const idx = parseInt(inp.getAttribute('data-spk-upload-idx'), 10);
+              if (!file || Number.isNaN(idx)) return;
+              const reader = new FileReader();
+              reader.onload = () => {
+                state.speakers[idx] = { ...state.speakers[idx], photo: reader.result };
+                saveState();
+                refreshSpeakerSpotOnly();
+                showToast('Speaker photo update ho gayi!', 'success');
+              };
+              reader.readAsDataURL(file);
+            });
+          });
+          return;
+        }
+
+        // Default: 'backdrop' tab
+        body.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-4">
+            <h4 class="text-sm font-extrabold uppercase tracking-wider text-[#F7E0AE]">IIT Delhi Backdrop &amp; Video</h4>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1.5">Lighting Theme Preset</label>
+              <select id="admin-backdrop-preset" class="w-full px-3.5 py-2.5 rounded-xl bg-black/80 border border-white/15 text-sm text-white">
+                <option value="iitd-gold" ${state.backdropPreset === 'iitd-gold' ? 'selected' : ''}>IIT Delhi Gold &amp; Colonnade</option>
+                <option value="dogra-stage" ${state.backdropPreset === 'dogra-stage' ? 'selected' : ''}>Dogra Hall Stage Spotlights</option>
+                <option value="campus-emerald" ${state.backdropPreset === 'campus-emerald' ? 'selected' : ''}>Campus Emerald &amp; Gold</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1.5">Custom Event Video URL (.mp4)</label>
+              <input id="admin-backdrop-video" type="text" value="${escapeHtml(state.backdropVideoUrl || '')}" placeholder="https://example.com/iit-delhi-event.mp4" class="w-full px-3.5 py-2.5 rounded-xl bg-black/80 border border-white/15 text-sm text-white" />
+            </div>
+            <button id="save-backdrop-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#DFB974] text-slate-950 text-xs font-extrabold">Save Backdrop</button>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <h4 class="text-sm font-extrabold uppercase tracking-wider text-rose-300">Reset All Event Data</h4>
+              <p class="text-xs text-slate-400 mt-1">Default 16 categories, votes, gallery aur speakers restore karo.</p>
+            </div>
+            <button id="reset-all-default-btn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-xs font-extrabold">Restore Default Event State</button>
+          </div>
+        </div>`;
+
+        document.getElementById('save-backdrop-btn')?.addEventListener('click', () => {
+          state.backdropPreset =
+            document.getElementById('admin-backdrop-preset')?.value || 'iitd-gold';
+          state.backdropVideoUrl = (
+            document.getElementById('admin-backdrop-video')?.value || ''
+          ).trim();
+          saveState();
+          syncBackdropVideo();
+          showToast('Backdrop settings save ho gayi!', 'success');
+        });
+
+        document.getElementById('reset-all-default-btn')?.addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_KEY);
+          state = createDefaultState();
+          saveState();
+          syncBackdropVideo();
+          renderAll();
+          renderAdminBody();
+          showToast('Default IIT Delhi Creator Awards state restore ho gaya!', 'success');
+        });
+      }
+
+      // =========================================================================
+      // BIND EVENTS & BOOTSTRAP
+      // =========================================================================
+      function bindEvents() {
+        document.getElementById('brand-logo-btn')?.addEventListener('click', () => {
+          logoClicks += 1;
+          if (logoClicks >= 5) {
+            logoClicks = 0;
+            openPinModal();
+          }
+        });
+
+        document.getElementById('footer-host-btn')?.addEventListener('click', openPinModal);
+
+        document.getElementById('close-auth-modal')?.addEventListener('click', () => {
+          pendingVoteNomineeId = null;
+          closeAuthModal();
+        });
+
+        document.getElementById('auth-tab-signin')?.addEventListener('click', () => {
+          switchAuthModalTab('signin');
+        });
+
+        document.getElementById('auth-tab-register')?.addEventListener('click', () => {
+          switchAuthModalTab('register');
+        });
+
+        document.getElementById('toggle-signin-pwd')?.addEventListener('click', (e) => {
+          const inp = document.getElementById('signin-password-input');
+          if (!inp) return;
+          const isPwd = inp.type === 'password';
+          inp.type = isPwd ? 'text' : 'password';
+          e.currentTarget.textContent = isPwd ? 'Hide' : 'Show';
+        });
+
+        document.getElementById('toggle-register-pwd')?.addEventListener('click', (e) => {
+          const inp = document.getElementById('register-password-input');
+          if (!inp) return;
+          const isPwd = inp.type === 'password';
+          inp.type = isPwd ? 'text' : 'password';
+          e.currentTarget.textContent = isPwd ? 'Hide' : 'Show';
+        });
+
+        document.getElementById('signin-email-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = (document.getElementById('signin-email-input')?.value || '').trim().toLowerCase();
+          const password = (document.getElementById('signin-password-input')?.value || '').trim();
+          if (!email || !email.includes('@')) {
+            showToast('Valid email address daalo.', 'error');
+            return;
+          }
+          if (!password) {
+            showToast('Password enter karo.', 'error');
+            return;
+          }
+          const users = state.registeredUsers || [];
+          const existing = users.find((u) => u.email === email);
+          if (existing && existing.password !== password) {
+            showToast('Password match nahi hua — dobara try karo.', 'error');
+            return;
+          }
+          const displayName = existing ? existing.displayName : email.split('@')[0] || 'Voter';
+          completeVoterLogin({ displayName, email }, `Welcome back, ${displayName}!`);
+        });
+
+        document.getElementById('register-email-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const displayName = (document.getElementById('register-name-input')?.value || '').trim();
+          const email = (document.getElementById('register-email-input')?.value || '').trim().toLowerCase();
+          const password = (document.getElementById('register-password-input')?.value || '').trim();
+          if (!displayName) {
+            showToast('Apna Full Name enter karo.', 'error');
+            return;
+          }
+          if (!email || !email.includes('@')) {
+            showToast('Valid email address daalo.', 'error');
+            return;
+          }
+          if (password.length < 4) {
+            showToast('Kam se kam 4 characters ka password rakho.', 'error');
+            return;
+          }
+          const users = state.registeredUsers || [];
+          const filtered = users.filter((u) => u.email !== email);
+          filtered.push({ displayName, email, password });
+          state.registeredUsers = filtered;
+          completeVoterLogin({ displayName, email }, `Account created! Welcome ${displayName}.`);
+        });
+
+        document.getElementById('google-continue-btn')?.addEventListener('click', () => {
+          const quickBox = document.getElementById('google-quick-pass-form');
+          if (quickBox) {
+            quickBox.classList.remove('hidden');
+            document.getElementById('google-quick-email')?.focus();
+          }
+        });
+
+        document.getElementById('google-quick-pass-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = (document.getElementById('google-quick-email')?.value || '').trim().toLowerCase();
+          if (!email || !email.includes('@')) {
+            showToast('Valid Google / Gmail address daalo.', 'error');
+            return;
+          }
+          const displayName = email.split('@')[0] || 'Google Voter';
+          completeVoterLogin({ displayName, email }, `Google Account verified (${email})!`);
+        });
+
+        document.getElementById('close-pin-modal')?.addEventListener('click', closePinModal);
+        document.getElementById('pin-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const pin = (document.getElementById('host-pin-input')?.value || '').trim();
+          if (pin === '1234' || pin === '2026') {
+            closePinModal();
+            openAdminModal();
+            showToast('Host Control Panel unlock ho gaya!', 'success');
+          } else {
+            showToast('Galat PIN! Try 1234.', 'error');
+          }
+        });
+
+        document.getElementById('close-admin-modal')?.addEventListener('click', closeAdminModal);
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            adminActiveTab = btn.getAttribute('data-admin-tab');
+            renderAdminTabs();
+            renderAdminBody();
+          });
+        });
+
+        // Auto-advance Past Speakers spotlight smoothly every 4.5 seconds
+        if (speakerAutoTimer) clearInterval(speakerAutoTimer);
+        speakerAutoTimer = setInterval(() => {
+          if (state.currentView !== 'categories') return;
+          const total = (state.speakers || []).length;
+          if (total > 1) {
+            state.activeSpeakerIndex = ((state.activeSpeakerIndex || 0) + 1) % total;
+            refreshSpeakerSpotOnly();
+          }
+        }, 4500);
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        syncBackdropVideo();
+        initCampusMotionCanvas();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
