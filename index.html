@@ -707,7 +707,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'iitd_creator_awards_2026_ghpages_v2';
+      const STORAGE_KEY = 'iitd_creator_awards_2026_ghpages_v3';
 
       // =========================================================================
       // PROFESSIONAL UI SOUND EFFECTS ENGINE (CHIMES & VOTE AUDIO ONLY — NO MUSIC)
@@ -1133,54 +1133,60 @@
         return list;
       }
 
-      // 6 Real Wikipedia / Wikimedia Commons Photographs of Notable Indian Leaders & IIT Speakers
+      // 6 Real Wikipedia / Wikimedia Commons Portraits of Notable Indian Leaders & IIT Speakers
       const INITIAL_SPEAKERS = [
         {
           id: 'spk-1',
           name: 'Nandan Nilekani',
+          wikiTitle: 'Nandan_Nilekani',
           role: 'IIT Bombay Alumnus • Co-founder, Infosys',
           event: 'IIT Leadership & Digital India Conclave',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nandan_Nilekani_2012.jpg?width=600',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nandan_Nilekani_2012.jpg',
           fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/12/Nandan_Nilekani_2012.jpg'
         },
         {
           id: 'spk-2',
           name: 'Sundar Pichai',
+          wikiTitle: 'Sundar_Pichai',
           role: 'IIT Kharagpur Alumnus • CEO, Google & Alphabet',
           event: 'IIT Campus Student & Tech Dialogue',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sundar_Pichai_(2023)_cropped.jpg?width=600',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sundar_Pichai_(2023)_cropped.jpg',
           fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d6/Sundar_Pichai_%282023%29_cropped.jpg'
         },
         {
           id: 'spk-3',
           name: 'N. R. Narayana Murthy',
+          wikiTitle: 'N._R._Narayana_Murthy',
           role: 'Founder, Infosys • Indian IT Pioneer',
           event: 'IIT Delhi Convocation & Innovation Address',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Narayana_Murthy_CIF_(cropped).JPG?width=600',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Narayana_Murthy_CIF_(cropped).JPG',
           fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/11/Narayana_Murthy_CIF_%28cropped%29.JPG'
         },
         {
           id: 'spk-4',
           name: 'Raghuram Rajan',
+          wikiTitle: 'Raghuram_Rajan',
           role: 'IIT Delhi Alumnus • Former Governor, RBI',
           event: 'IIT Delhi Policy & Economy Keynote',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Raghuram_Rajan,_IMF_2014.jpg?width=600',
-          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/7/75/Raghuram_Rajan%2C_IMF_2014.jpg'
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Raghuram_Rajan.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Raghuram_Rajan_at_WEF_2013.jpg'
         },
         {
           id: 'spk-5',
           name: 'Kiran Mazumdar-Shaw',
+          wikiTitle: 'Kiran_Mazumdar-Shaw',
           role: 'Founder & Chairperson, Biocon Limited',
           event: 'IIT Science & Entrepreneurship Forum',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kiran_Mazumdar-Shaw_HD2014_crop.jpg?width=600',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kiran_Mazumdar-Shaw_HD2014_crop.jpg',
           fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Kiran_Mazumdar-Shaw_HD2014_crop.jpg'
         },
         {
           id: 'spk-6',
           name: 'Vinod Khosla',
+          wikiTitle: 'Vinod_Khosla',
           role: 'IIT Delhi Alumnus • Co-founder, Sun Microsystems',
           event: 'IIT Delhi Founders & Venture Summit',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vinod_Khosla_2011.jpg?width=600',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vinod_Khosla_2011.jpg',
           fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/64/Vinod_Khosla_2011.jpg'
         }
       ];
@@ -1191,15 +1197,17 @@
           slot: 1,
           caption: 'IIT Delhi Main Building & Iconic Tower',
           tag: 'IIT DELHI CAMPUS',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Main_Building.jpg?width=900',
-          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/fd/IIT_Delhi_Main_Building.jpg',
+          commonsQuery: 'IIT Delhi main building',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Main_Building.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Entrance.jpg',
           customImage: ''
         },
         {
           slot: 2,
           caption: 'IIT Delhi Entrance & Academic Complex',
           tag: 'HAUZ KHAS CAMPUS',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Entrance.jpg?width=900',
+          commonsQuery: 'IIT Delhi Entrance',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Entrance.jpg',
           fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/9/9f/IIT_Delhi_Entrance.jpg',
           customImage: ''
         },
@@ -1207,56 +1215,63 @@
           slot: 3,
           caption: 'Pro-Show Esports & Gaming Championship Arena',
           tag: 'GAMING ARENA',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Intel_Extreme_Masters_Katowice_2019_-_Spodek_Arena.jpg?width=900',
-          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Intel_Extreme_Masters_Katowice_2019_-_Spodek_Arena.jpg',
+          commonsQuery: 'Intel Extreme Masters esports arena stage',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Intel_Extreme_Masters_Katowice_2019_-_Spodek_Arena.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/The_International_2018.jpg',
           customImage: ''
         },
         {
           slot: 4,
           caption: 'Rendezvous Cultural Fest & Live Stage Night',
           tag: 'RENDEZVOUS',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rendezvous_IIT_Delhi.jpg?width=900',
-          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Main_Building.jpg?width=900',
+          commonsQuery: 'Indian college festival live concert stage',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mood_Indigo_IIT_Bombay_concert.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rock_concert_stage_lights.jpg',
           customImage: ''
         },
         {
           slot: 5,
-          caption: 'IIT Delhi Convocation & Keynote Auditorium',
+          caption: 'IIT Delhi Academic & Keynote Auditorium',
           tag: 'DOGRA HALL',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Convocation.jpg?width=900',
-          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Main_Building.jpg?width=900',
+          commonsQuery: 'Indian Institute of Technology Delhi campus',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Academic_Block.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Entrance.jpg',
           customImage: ''
         },
         {
           slot: 6,
-          caption: 'India Mobile Congress & Digital Creator Summit',
+          caption: 'Digital India & Tech Summit Conclave',
           tag: 'TECH CONCLAVE',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/India_Mobile_Congress_2023.jpg?width=900',
-          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/e5/India_Mobile_Congress_2023.jpg',
+          commonsQuery: 'India tech summit conference stage',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Web_Summit_2018_-_Centre_Stage.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/TechCrunch_Disrupt_stage.jpg',
           customImage: ''
         },
         {
           slot: 7,
-          caption: 'Live Streamer & Creator Production Studio',
+          caption: 'Live Streamer & Creator Convention Stage',
           tag: 'LIVE BROADCAST',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/TwitchCon_2019_Opening_Ceremony.jpg?width=900',
-          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/41/TwitchCon_2019_Opening_Ceremony.jpg',
+          commonsQuery: 'TwitchCon stage gaming convention',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/TwitchCon_2019_Opening_Ceremony.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gamescom_2019_stage.jpg',
           customImage: ''
         },
         {
           slot: 8,
-          caption: 'National Youth & Student Conclave Stage',
+          caption: 'National Youth & TEDx Keynote Speaker Stage',
           tag: 'KEYNOTE PANEL',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/TEDx_Stage.jpg?width=900',
-          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/2/23/TEDx_Stage.jpg',
+          commonsQuery: 'TEDx conference stage auditorium',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/TEDx_Stage.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/TED_conference_stage.jpg',
           customImage: ''
         },
         {
           slot: 9,
           caption: 'Grand Finale Festival Lights & Concert Crowd',
           tag: 'AWARDS NIGHT',
-          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sunburn_Festival_Goa_stage.jpg?width=900',
-          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/Sunburn_Festival_Goa_stage.jpg',
+          commonsQuery: 'Music festival stage lights crowd India',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sunburn_Festival_stage.jpg',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Concert_stage_lighting.jpg',
           customImage: ''
         }
       ];
@@ -2751,10 +2766,90 @@
         }, 4500);
       }
 
+
+      // =========================================================================
+      // LIVE WIKIPEDIA & WIKIMEDIA COMMONS PHOTO RESOLVER (ZERO BROKEN IMAGES)
+      // =========================================================================
+      async function hydrateRealWikipediaPhotos() {
+        // 1. Resolve exact official Wikipedia lead portraits for every Past Speaker
+        await Promise.all(
+          INITIAL_SPEAKERS.map(async (spk) => {
+            if (!spk.wikiTitle) return;
+            try {
+              const res = await fetch(
+                `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(spk.wikiTitle)}`
+              );
+              if (!res.ok) return;
+              const data = await res.json();
+              const bestImg = data?.thumbnail?.source || data?.originalimage?.source;
+              if (bestImg) {
+                // Request a crisp 600px version if it's a standard Wikimedia thumb URL
+                const crispImg = bestImg.replace(/\/\d+px-/, '/600px-');
+                spk.photoUrl = crispImg;
+                spk.fallbackUrl = bestImg;
+              }
+            } catch (_e) {}
+          })
+        );
+
+        if (state.currentView === 'categories') {
+          refreshSpeakerSpotOnly();
+        }
+
+        // 2. Resolve real Wikimedia Commons photographs for every Gallery slot
+        let galleryUpdated = false;
+        await Promise.all(
+          (state.gallery || INITIAL_GALLERY).map(async (item, idx) => {
+            if (!item.commonsQuery) return;
+            try {
+              const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype:bitmap+${encodeURIComponent(
+                item.commonsQuery
+              )}&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|size&iiurlwidth=800&format=json&origin=*`;
+              const res = await fetch(apiUrl);
+              if (!res.ok) return;
+              const data = await res.json();
+              const pages = Object.values(data?.query?.pages || {});
+              // Pick the first landscape/wide real photo (width >= height, reasonable aspect ratio)
+              const valid = pages.find((p) => {
+                const ii = p?.imageinfo?.[0];
+                if (!ii?.thumburl) return false;
+                const w = ii.width || 0;
+                const h = ii.height || 0;
+                const title = (p.title || '').toLowerCase();
+                if (title.includes('logo') || title.includes('icon') || title.includes('map') || title.includes('chart')) {
+                  return false;
+                }
+                return w >= 600 && w >= h * 1.1;
+              }) || pages[0];
+
+              const thumbUrl = valid?.imageinfo?.[0]?.thumburl;
+              const fullUrl = valid?.imageinfo?.[0]?.url;
+              if (thumbUrl) {
+                state.gallery[idx] = {
+                  ...state.gallery[idx],
+                  photoUrl: thumbUrl,
+                  fallbackUrl: fullUrl || thumbUrl
+                };
+                galleryUpdated = true;
+              }
+            } catch (_e) {}
+          })
+        );
+
+        if (galleryUpdated && state.currentView === 'categories') {
+          const grid = document.getElementById('photo-gallery-grid');
+          if (grid) {
+            grid.innerHTML = renderGallerySlotsHtml();
+            bindGalleryEvents();
+          }
+        }
+      }
+
       window.addEventListener('DOMContentLoaded', () => {
         bindEvents();
         initCampusMotionCanvas();
         renderAll(true);
+        hydrateRealWikipediaPhotos();
       });
     })();
   </script>
