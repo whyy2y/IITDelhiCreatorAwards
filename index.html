@@ -96,13 +96,99 @@
     .reveal-section {
       opacity: 0;
       transform: translateY(28px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal-section.is-visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Staggered choreography inside animated editorial sections */
+    .reveal-section .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible .stagger-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-section.is-visible .stagger-item:nth-child(1) { transition-delay: 0.08s; }
+    .reveal-section.is-visible .stagger-item:nth-child(2) { transition-delay: 0.18s; }
+    .reveal-section.is-visible .stagger-item:nth-child(3) { transition-delay: 0.28s; }
+
+    /* Live scroll-driven text shadow & gold shimmer */
+    #who-we-are-headline {
+      --scroll-shadow-spread: 14px;
+      --scroll-shadow-alpha: 0.16;
+      --scroll-glide-y: 0px;
+      transform: translate3d(0, var(--scroll-glide-y), 0);
+      text-shadow:
+        0 2px var(--scroll-shadow-spread) rgba(223, 185, 116, var(--scroll-shadow-alpha)),
+        0 0 calc(var(--scroll-shadow-spread) * 2.2) rgba(247, 224, 174, calc(var(--scroll-shadow-alpha) * 0.72));
+      transition: transform 0.14s ease-out, text-shadow 0.18s ease-out;
+      will-change: transform, text-shadow;
+    }
+
+    @keyframes wordRiseIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+        filter: blur(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .who-word {
+      display: inline-block;
+      opacity: 0;
+      margin-right: 0.28em;
+    }
+
+    .reveal-section.is-visible .who-word {
+      animation: wordRiseIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--word-idx, 0) * 42ms);
+    }
+
+    @keyframes goldShimmerSweep {
+      0% {
+        background-position: -220% 0;
+      }
+      100% {
+        background-position: 220% 0;
+      }
+    }
+
+    .gold-shimmer-line {
+      background: linear-gradient(
+        90deg,
+        rgba(223, 185, 116, 0.2) 0%,
+        rgba(255, 240, 194, 0.95) 50%,
+        rgba(223, 185, 116, 0.2) 100%
+      );
+      background-size: 220% 100%;
+      animation: goldShimmerSweep 4.2s linear infinite;
+    }
+
+    .pillar-motion-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  background-color 0.35s ease;
+    }
+
+    .pillar-motion-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(247, 224, 174, 0.55);
+      background-color: rgba(223, 185, 116, 0.05);
     }
 
     @keyframes goldGlowPulse {
@@ -489,14 +575,14 @@
         </div>
       </button>
 
-      <!-- Right Controls: Sound Toggle + Voter Status -->
+      <!-- Right Controls: Sound Effects Toggle + Voter Status -->
       <div class="flex items-center gap-2 sm:gap-3">
         <button
           id="sound-toggle-btn"
           type="button"
-          class="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#DFB974]/15 border border-[#DFB974]/30 text-[#F7E0AE] transition-all"
-          title="Toggle Ambient UI Sound"
-          aria-label="Toggle Sound Effects"
+          class="px-2.5 sm:px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-[#DFB974]/15 border border-[#DFB974]/30 text-[#F7E0AE] transition-all flex items-center gap-1.5 text-xs font-semibold"
+          title="Toggle UI Sound Effects"
+          aria-label="Toggle UI Sound Effects"
         >
           <!-- Sound Icon injected by JS -->
         </button>
@@ -621,20 +707,26 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'iitd_creator_awards_2026_ghpages_v1';
+      const STORAGE_KEY = 'iitd_creator_awards_2026_ghpages_v2';
 
       // =========================================================================
-      // SUBTLE PROFESSIONAL WEB AUDIO SYNTHESIZER (ZERO EXTERNAL SOUND FILES)
+      // PROFESSIONAL UI SOUND EFFECTS ENGINE (CHIMES & VOTE AUDIO ONLY — NO MUSIC)
       // =========================================================================
       const SoundFX = {
         enabled: true,
         ctx: null,
+        masterGain: null,
 
         ensureContext() {
           if (!this.enabled) return null;
           if (!this.ctx) {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx) this.ctx = new AudioCtx();
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+              this.masterGain = this.ctx.createGain();
+              this.masterGain.gain.setValueAtTime(0.85, this.ctx.currentTime);
+              this.masterGain.connect(this.ctx.destination);
+            }
           }
           if (this.ctx && this.ctx.state === 'suspended') {
             this.ctx.resume().catch(() => {});
@@ -642,10 +734,14 @@
           return this.ctx;
         },
 
-        playTone(freq, duration = 0.22, type = 'sine', volume = 0.045, delay = 0) {
+        setEnabled(nextEnabled) {
+          this.enabled = Boolean(nextEnabled);
+        },
+
+        playTone(freq, duration = 0.24, type = 'sine', volume = 0.032, delay = 0) {
           try {
             const ctx = this.ensureContext();
-            if (!ctx) return;
+            if (!ctx || !this.masterGain) return;
             const now = ctx.currentTime + delay;
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
@@ -653,33 +749,33 @@
             osc.frequency.setValueAtTime(freq, now);
 
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.exponentialRampToValueAtTime(volume, now + 0.018);
+            gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
             osc.connect(gain);
-            gain.connect(ctx.destination);
+            gain.connect(this.masterGain);
             osc.start(now);
-            osc.stop(now + duration + 0.02);
+            osc.stop(now + duration + 0.03);
           } catch (_e) {}
         },
 
         // Soft luxury glass chime on page transitions
         playTransition() {
-          this.playTone(587.33, 0.24, 'sine', 0.038, 0);      // D5
-          this.playTone(880.00, 0.32, 'triangle', 0.03, 0.055); // A5
+          this.playTone(587.33, 0.28, 'sine', 0.028, 0);
+          this.playTone(880.00, 0.36, 'triangle', 0.022, 0.06);
         },
 
         // Warm royal harmonic chord when casting a vote
         playVoteSuccess() {
-          this.playTone(523.25, 0.28, 'sine', 0.042, 0);      // C5
-          this.playTone(659.25, 0.30, 'sine', 0.038, 0.06);   // E5
-          this.playTone(783.99, 0.38, 'triangle', 0.036, 0.12); // G5
-          this.playTone(1046.5, 0.45, 'sine', 0.028, 0.18);   // C6
+          this.playTone(523.25, 0.30, 'sine', 0.032, 0);
+          this.playTone(659.25, 0.34, 'sine', 0.028, 0.07);
+          this.playTone(783.99, 0.40, 'triangle', 0.026, 0.14);
+          this.playTone(1046.5, 0.48, 'sine', 0.020, 0.21);
         },
 
         // Delicate tactile click for buttons & modals
         playSoftTap() {
-          this.playTone(740, 0.09, 'sine', 0.025, 0);
+          this.playTone(740, 0.10, 'sine', 0.018, 0);
         }
       };
 
@@ -1037,146 +1133,146 @@
         return list;
       }
 
-      // 6 Real Photographic Portraits of Notable Indian Leaders & IIT Speakers
+      // 6 Real Wikipedia / Wikimedia Commons Photographs of Notable Indian Leaders & IIT Speakers
       const INITIAL_SPEAKERS = [
         {
           id: 'spk-1',
           name: 'Nandan Nilekani',
-          role: 'IIT Bombay Alumnus • Co-founder, Infosys & Aadhaar Architect',
+          role: 'IIT Bombay Alumnus • Co-founder, Infosys',
           event: 'IIT Leadership & Digital India Conclave',
-          photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Nandan_Nilekani_2012.jpg/440px-Nandan_Nilekani_2012.jpg',
-          fallbackUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80'
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nandan_Nilekani_2012.jpg?width=600',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/12/Nandan_Nilekani_2012.jpg'
         },
         {
           id: 'spk-2',
           name: 'Sundar Pichai',
           role: 'IIT Kharagpur Alumnus • CEO, Google & Alphabet',
           event: 'IIT Campus Student & Tech Dialogue',
-          photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Sundar_Pichai_%282023%29_cropped.jpg/440px-Sundar_Pichai_%282023%29_cropped.jpg',
-          fallbackUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80'
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sundar_Pichai_(2023)_cropped.jpg?width=600',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d6/Sundar_Pichai_%282023%29_cropped.jpg'
         },
         {
           id: 'spk-3',
           name: 'N. R. Narayana Murthy',
           role: 'Founder, Infosys • Indian IT Pioneer',
           event: 'IIT Delhi Convocation & Innovation Address',
-          photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Narayana_Murthy_CIF_%28cropped%29.JPG/440px-Narayana_Murthy_CIF_%28cropped%29.JPG',
-          fallbackUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80'
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Narayana_Murthy_CIF_(cropped).JPG?width=600',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/11/Narayana_Murthy_CIF_%28cropped%29.JPG'
         },
         {
           id: 'spk-4',
           name: 'Raghuram Rajan',
-          role: 'IIT Delhi Alumnus • Former Governor, RBI & Economist',
+          role: 'IIT Delhi Alumnus • Former Governor, RBI',
           event: 'IIT Delhi Policy & Economy Keynote',
-          photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Raghuram_Rajan%2C_IMF_2014.jpg/440px-Raghuram_Rajan%2C_IMF_2014.jpg',
-          fallbackUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80'
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Raghuram_Rajan,_IMF_2014.jpg?width=600',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/7/75/Raghuram_Rajan%2C_IMF_2014.jpg'
         },
         {
           id: 'spk-5',
           name: 'Kiran Mazumdar-Shaw',
           role: 'Founder & Chairperson, Biocon Limited',
-          event: 'IIT Science, Entrepreneurship & Leadership Forum',
-          photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Kiran_Mazumdar-Shaw_HD2014_crop.jpg/440px-Kiran_Mazumdar-Shaw_HD2014_crop.jpg',
-          fallbackUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80'
+          event: 'IIT Science & Entrepreneurship Forum',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kiran_Mazumdar-Shaw_HD2014_crop.jpg?width=600',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/5/50/Kiran_Mazumdar-Shaw_HD2014_crop.jpg'
         },
         {
           id: 'spk-6',
           name: 'Vinod Khosla',
           role: 'IIT Delhi Alumnus • Co-founder, Sun Microsystems',
           event: 'IIT Delhi Founders & Venture Summit',
-          photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Vinod_Khosla_2011.jpg/440px-Vinod_Khosla_2011.jpg',
-          fallbackUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80'
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vinod_Khosla_2011.jpg?width=600',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/64/Vinod_Khosla_2011.jpg'
         }
       ];
 
-      // 9 Real Photographs of IIT Delhi Main Building, Stage Events, Concerts & Creator Nights
+      // 9 Real Photographs from Wikipedia / Wikimedia Commons (IIT Delhi Campus, Stages, Concerts & Esports Arenas)
       const INITIAL_GALLERY = [
         {
           slot: 1,
-          caption: 'IIT Delhi Main Building & Convocation Dome',
+          caption: 'IIT Delhi Main Building & Iconic Tower',
           tag: 'IIT DELHI CAMPUS',
-          photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/IIT_Delhi_Main_Building.jpg/800px-IIT_Delhi_Main_Building.jpg',
-          fallbackUrl: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Main_Building.jpg?width=900',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/f/fd/IIT_Delhi_Main_Building.jpg',
           customImage: ''
         },
         {
           slot: 2,
-          caption: 'Dogra Hall Celebrity Keynote & Fireside',
-          tag: 'DOGRA HALL',
-          photoUrl: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80',
-          fallbackUrl: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80',
+          caption: 'IIT Delhi Entrance & Academic Complex',
+          tag: 'HAUZ KHAS CAMPUS',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Entrance.jpg?width=900',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/9/9f/IIT_Delhi_Entrance.jpg',
           customImage: ''
         },
         {
           slot: 3,
-          caption: 'Pro-Show Gaming & Streamer Arena',
+          caption: 'Pro-Show Esports & Gaming Championship Arena',
           tag: 'GAMING ARENA',
-          photoUrl: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80',
-          fallbackUrl: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Intel_Extreme_Masters_Katowice_2019_-_Spodek_Arena.jpg?width=900',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/a2/Intel_Extreme_Masters_Katowice_2019_-_Spodek_Arena.jpg',
           customImage: ''
         },
         {
           slot: 4,
-          caption: 'Rendezvous Cultural Night & Main Stage',
+          caption: 'Rendezvous Cultural Fest & Live Stage Night',
           tag: 'RENDEZVOUS',
-          photoUrl: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80',
-          fallbackUrl: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Rendezvous_IIT_Delhi.jpg?width=900',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Main_Building.jpg?width=900',
           customImage: ''
         },
         {
           slot: 5,
-          caption: 'Tryst Tech & Digital Creator Conclave',
-          tag: 'TRYST CONCLAVE',
-          photoUrl: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=800&q=80',
-          fallbackUrl: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80',
+          caption: 'IIT Delhi Convocation & Keynote Auditorium',
+          tag: 'DOGRA HALL',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Convocation.jpg?width=900',
+          fallbackUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/IIT_Delhi_Main_Building.jpg?width=900',
           customImage: ''
         },
         {
           slot: 6,
-          caption: 'Campus Creator Meet & Red Carpet',
-          tag: 'CAMPUS MEET',
-          photoUrl: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80',
-          fallbackUrl: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80',
+          caption: 'India Mobile Congress & Digital Creator Summit',
+          tag: 'TECH CONCLAVE',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/India_Mobile_Congress_2023.jpg?width=900',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/e/e5/India_Mobile_Congress_2023.jpg',
           customImage: ''
         },
         {
           slot: 7,
-          caption: 'Live Broadcast Studio & Stage Lights',
+          caption: 'Live Streamer & Creator Production Studio',
           tag: 'LIVE BROADCAST',
-          photoUrl: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80',
-          fallbackUrl: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/TwitchCon_2019_Opening_Ceremony.jpg?width=900',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/41/TwitchCon_2019_Opening_Ceremony.jpg',
           customImage: ''
         },
         {
           slot: 8,
-          caption: 'Spotlight Panel with India’s Top Voices',
+          caption: 'National Youth & Student Conclave Stage',
           tag: 'KEYNOTE PANEL',
-          photoUrl: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80',
-          fallbackUrl: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/TEDx_Stage.jpg?width=900',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/2/23/TEDx_Stage.jpg',
           customImage: ''
         },
         {
           slot: 9,
-          caption: 'Grand Finale Awards Night & Trophy Ceremony',
+          caption: 'Grand Finale Festival Lights & Concert Crowd',
           tag: 'AWARDS NIGHT',
-          photoUrl: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80',
-          fallbackUrl: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80',
+          photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sunburn_Festival_Goa_stage.jpg?width=900',
+          fallbackUrl: 'https://upload.wikimedia.org/wikipedia/commons/5/5e/Sunburn_Festival_Goa_stage.jpg',
           customImage: ''
         }
       ];
 
       // 12 Real Companies Sponsoring IIT Delhi Events, Fests & Gaming/Creator Nights
       const IITD_SPONSORS = [
-        { id: 'coca-cola', name: 'Coca-Cola', tag: 'Official Beverage Partner', accent: '#F43F5E' },
+        { id: 'coca-cola', name: 'Coca-Cola', tag: 'Official Beverage Partner', accent: '#FB7185' },
         { id: 'unstop', name: 'Unstop', tag: 'Campus & Fest Partner', accent: '#38BDF8' },
         { id: 'jiosaavn', name: 'JioSaavn', tag: 'Official Music Partner', accent: '#2DD4BF' },
         { id: 'red-bull', name: 'Red Bull', tag: 'Official Energy Partner', accent: '#FBBF24' },
+        { id: 'yousta', name: 'Yousta', tag: 'Youth Fashion Partner', accent: '#C084FC' },
         { id: 'krafton', name: 'KRAFTON India', tag: 'Gaming & Esports Partner', accent: '#F7E0AE' },
-        { id: 'yousta', name: 'Yousta', tag: 'Youth Fashion Partner', accent: '#A78BFA' },
         { id: 'spinny', name: 'Spinny', tag: 'Mobility Partner', accent: '#F472B6' },
-        { id: 'havells', name: 'Havells', tag: 'Campus Tech Partner', accent: '#FB7185' },
+        { id: 'havells', name: 'Havells', tag: 'Campus Tech Partner', accent: '#F87171' },
         { id: 'boat', name: 'boAt', tag: 'Official Audio Partner', accent: '#EF4444' },
-        { id: 'zomato', name: 'Zomato', tag: 'Festival Food Partner', accent: '#F87171' },
+        { id: 'zomato', name: 'Zomato', tag: 'Festival Food Partner', accent: '#FB923C' },
         { id: 'intel', name: 'Intel', tag: 'Creator Hardware Partner', accent: '#60A5FA' },
         { id: 'asus-rog', name: 'ASUS ROG', tag: 'Pro Arena Partner', accent: '#E879F9' }
       ];
@@ -1390,8 +1486,7 @@
             src="${escapeHtml(spk.photoUrl)}"
             alt="${escapeHtml(spk.name)}"
             loading="lazy"
-            referrerpolicy="no-referrer"
-            onerror="if(this.src!=='${escapeHtml(spk.fallbackUrl)}'){this.src='${escapeHtml(spk.fallbackUrl)}';}"
+            onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='${escapeHtml(spk.fallbackUrl)}';}"
             class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 ${
               isCenter ? 'brightness-105 contrast-105' : 'grayscale brightness-75 contrast-125'
             }"
@@ -1410,76 +1505,79 @@
         const c = sp.accent || '#F7E0AE';
         switch (sp.id) {
           case 'coca-cola':
-            return `<svg viewBox="0 0 160 44" class="h-8 sm:h-9 w-auto" fill="none">
-              <circle cx="22" cy="22" r="16" stroke="${c}" stroke-width="1.8" fill="rgba(244,63,94,0.12)" />
-              <path d="M12 24 C17 16, 27 28, 32 20" stroke="${c}" stroke-width="2.2" stroke-linecap="round" />
-              <text x="46" y="27" fill="#FFF3D1" font-family="Cinzel, Georgia, serif" font-style="italic" font-weight="800" font-size="16" letter-spacing="0.5">Coca-Cola</text>
+            return `<svg viewBox="0 0 176 46" class="h-8 sm:h-9 w-auto" fill="none">
+              <circle cx="23" cy="23" r="16.5" fill="rgba(251,113,133,0.14)" stroke="${c}" stroke-width="1.8" />
+              <path d="M12 24 C17.5 15.5, 28 29, 34 20" stroke="#FFF1F2" stroke-width="2.3" stroke-linecap="round" />
+              <text x="48" y="28" fill="#FFF1F2" font-family="Cinzel, Georgia, serif" font-style="italic" font-weight="800" font-size="16.5" letter-spacing="0.4">Coca-Cola</text>
             </svg>`;
           case 'unstop':
-            return `<svg viewBox="0 0 150 44" class="h-8 sm:h-9 w-auto" fill="none">
-              <rect x="6" y="8" width="28" height="28" rx="8" fill="rgba(56,189,248,0.16)" stroke="${c}" stroke-width="1.8" />
-              <path d="M14 16 V24 C14 27.5 16.5 30 20 30 C23.5 30 26 27.5 26 24 V16" stroke="${c}" stroke-width="2.4" stroke-linecap="round" />
-              <text x="42" y="28" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="900" font-size="17" letter-spacing="0.5">un<tspan fill="${c}">stop</tspan></text>
+            return `<svg viewBox="0 0 164 46" class="h-8 sm:h-9 w-auto" fill="none">
+              <rect x="7" y="8" width="30" height="30" rx="9" fill="rgba(56,189,248,0.16)" stroke="${c}" stroke-width="1.8" />
+              <path d="M16 16 V25 C16 28.5 18.7 31 22 31 C25.3 31 28 28.5 28 25 V16" stroke="#F0F9FF" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="28" cy="15" r="2.2" fill="${c}" />
+              <text x="45" y="29" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="17.5" letter-spacing="-0.3">un<tspan fill="${c}">stop</tspan></text>
             </svg>`;
           case 'jiosaavn':
-            return `<svg viewBox="0 0 160 44" class="h-8 sm:h-9 w-auto" fill="none">
-              <circle cx="22" cy="22" r="15" fill="rgba(45,212,191,0.15)" stroke="${c}" stroke-width="1.8" />
-              <path d="M16 26 V18 M22 28 V15 M28 25 V19" stroke="${c}" stroke-width="2.4" stroke-linecap="round" />
-              <text x="44" y="27" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="800" font-size="15.5">Jio<tspan fill="${c}">Saavn</tspan></text>
+            return `<svg viewBox="0 0 172 46" class="h-8 sm:h-9 w-auto" fill="none">
+              <circle cx="23" cy="23" r="16" fill="rgba(45,212,191,0.15)" stroke="${c}" stroke-width="1.8" />
+              <path d="M16.5 27.5 V18.5 M23 29.5 V15.5 M29.5 26.5 V19.5" stroke="#F0FDFA" stroke-width="2.5" stroke-linecap="round" />
+              <text x="46" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="16">Jio<tspan fill="${c}">Saavn</tspan></text>
             </svg>`;
           case 'red-bull':
-            return `<svg viewBox="0 0 155 44" class="h-8 sm:h-9 w-auto" fill="none">
-              <circle cx="22" cy="22" r="14" fill="rgba(251,191,36,0.16)" stroke="${c}" stroke-width="1.6" />
-              <path d="M11 23 L20 19 L22 23 L13 26 Z M33 23 L24 19 L22 23 L31 26 Z" fill="${c}" />
-              <text x="43" y="27" fill="#FFF3D1" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="0.6">Red Bull</text>
-            </svg>`;
-          case 'krafton':
-            return `<svg viewBox="0 0 175 44" class="h-8 sm:h-9 w-auto" fill="none">
-              <polygon points="20,7 33,14.5 33,29.5 20,37 7,29.5 7,14.5" stroke="${c}" stroke-width="1.8" fill="rgba(247,224,174,0.12)" />
-              <path d="M16 15 V29 M16 22 L25 15 M19 20 L25 29" stroke="${c}" stroke-width="2.1" stroke-linecap="round" />
-              <text x="41" y="27" fill="#F7E0AE" font-family="Inter, sans-serif" font-weight="900" font-size="14.5" letter-spacing="1.8">KRAFTON</text>
+            return `<svg viewBox="0 0 168 46" class="h-8 sm:h-9 w-auto" fill="none">
+              <circle cx="23" cy="23" r="15.5" fill="rgba(251,191,36,0.16)" stroke="${c}" stroke-width="1.7" />
+              <path d="M11.5 24 L20.5 19.5 L23 23.5 L14 27 Z M34.5 24 L25.5 19.5 L23 23.5 L32 27 Z" fill="${c}" />
+              <circle cx="23" cy="18.5" r="2" fill="#FFFBEB" />
+              <text x="45" y="28" fill="#FFFBEB" font-family="Inter, sans-serif" font-weight="900" font-size="16.5" letter-spacing="0.5">Red Bull</text>
             </svg>`;
           case 'yousta':
-            return `<svg viewBox="0 0 150 44" class="h-8 sm:h-9 w-auto" fill="none">
-              <polygon points="22,8 26,18 36,18 28,24 31,34 22,28 13,34 16,24 8,18 18,18" stroke="${c}" stroke-width="1.7" fill="rgba(167,139,250,0.15)" />
-              <text x="43" y="27" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="1.4">YOUSTA</text>
+            return `<svg viewBox="0 0 164 46" class="h-8 sm:h-9 w-auto" fill="none">
+              <rect x="7" y="8" width="30" height="30" rx="8" fill="rgba(192,132,252,0.15)" stroke="${c}" stroke-width="1.7" />
+              <polygon points="22,12 25,19.5 32.5,19.5 26.5,24 28.8,31.5 22,27 15.2,31.5 17.5,24 11.5,19.5 19,19.5" fill="${c}" />
+              <text x="45" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="1.6">YOUSTA</text>
+            </svg>`;
+          case 'krafton':
+            return `<svg viewBox="0 0 184 46" class="h-8 sm:h-9 w-auto" fill="none">
+              <polygon points="22,7 35.5,15 35.5,31 22,39 8.5,31 8.5,15" stroke="${c}" stroke-width="1.8" fill="rgba(247,224,174,0.14)" />
+              <path d="M17.5 15.5 V30.5 M17.5 23 L27.5 15.5 M21 20.5 L27.5 30.5" stroke="#FFF3D1" stroke-width="2.2" stroke-linecap="round" />
+              <text x="44" y="28" fill="#F7E0AE" font-family="Inter, sans-serif" font-weight="900" font-size="15" letter-spacing="1.6">KRAFTON</text>
             </svg>`;
           case 'spinny':
-            return `<svg viewBox="0 0 150 44" class="h-8 sm:h-9 w-auto" fill="none">
-              <circle cx="22" cy="22" r="14" stroke="${c}" stroke-width="2" stroke-dasharray="22 8" />
-              <circle cx="22" cy="22" r="5" fill="${c}" />
-              <text x="44" y="27" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="800" font-size="16.5">Spinny</text>
+            return `<svg viewBox="0 0 160 46" class="h-8 sm:h-9 w-auto" fill="none">
+              <circle cx="23" cy="23" r="15" stroke="${c}" stroke-width="2.2" stroke-dasharray="23 8" />
+              <circle cx="23" cy="23" r="5.5" fill="#FDF2F8" />
+              <text x="46" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="17">Spinny</text>
             </svg>`;
           case 'havells':
-            return `<svg viewBox="0 0 155 44" class="h-8 sm:h-9 w-auto" fill="none">
-              <rect x="8" y="9" width="26" height="26" rx="4" stroke="${c}" stroke-width="1.8" fill="rgba(251,113,133,0.14)" />
-              <path d="M15 15 V29 M27 15 V29 M15 22 H27" stroke="${c}" stroke-width="2.4" stroke-linecap="round" />
-              <text x="42" y="27" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="900" font-size="15.5" letter-spacing="1.4">HAVELLS</text>
+            return `<svg viewBox="0 0 166 46" class="h-8 sm:h-9 w-auto" fill="none">
+              <rect x="8" y="8.5" width="29" height="29" rx="5" stroke="${c}" stroke-width="1.8" fill="rgba(248,113,113,0.15)" />
+              <path d="M15.5 15.5 V30.5 M29.5 15.5 V30.5 M15.5 23 H29.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+              <text x="45" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="1.4">HAVELLS</text>
             </svg>`;
           case 'boat':
-            return `<svg viewBox="0 0 140 44" class="h-8 sm:h-9 w-auto" fill="none">
-              <polygon points="22,8 34,32 22,27 10,32" stroke="${c}" stroke-width="1.8" fill="rgba(239,68,68,0.18)" />
-              <text x="42" y="28" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="900" font-size="18">bo<tspan fill="${c}">A</tspan>t</text>
+            return `<svg viewBox="0 0 150 46" class="h-8 sm:h-9 w-auto" fill="none">
+              <polygon points="23,8 36,34 23,28.5 10,34" stroke="${c}" stroke-width="1.8" fill="rgba(239,68,68,0.2)" />
+              <text x="44" y="29" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="18.5">bo<tspan fill="${c}">A</tspan>t</text>
             </svg>`;
           case 'zomato':
-            return `<svg viewBox="0 0 150 44" class="h-8 sm:h-9 w-auto" fill="none">
-              <rect x="8" y="9" width="26" height="26" rx="7" fill="rgba(248,113,113,0.18)" stroke="${c}" stroke-width="1.8" />
-              <path d="M14 16 H28 L14 28 H28" stroke="${c}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-              <text x="42" y="27" fill="#F8FAFC" font-family="Inter, sans-serif" font-style="italic" font-weight="900" font-size="17">zomato</text>
+            return `<svg viewBox="0 0 160 46" class="h-8 sm:h-9 w-auto" fill="none">
+              <rect x="8" y="8.5" width="29" height="29" rx="8" fill="rgba(251,146,60,0.18)" stroke="${c}" stroke-width="1.8" />
+              <path d="M14.5 16.5 H30.5 L14.5 29.5 H30.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="45" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-style="italic" font-weight="900" font-size="17.5">zomato</text>
             </svg>`;
           case 'intel':
-            return `<svg viewBox="0 0 140 44" class="h-8 sm:h-9 w-auto" fill="none">
-              <rect x="8" y="9" width="26" height="26" rx="5" stroke="${c}" stroke-width="1.8" fill="rgba(96,165,250,0.15)" />
-              <circle cx="21" cy="15" r="2" fill="${c}" />
-              <line x1="21" y1="20" x2="21" y2="29" stroke="${c}" stroke-width="2.4" stroke-linecap="round" />
-              <text x="42" y="27" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="800" font-size="18" letter-spacing="0.5">intel<tspan fill="${c}">.</tspan></text>
+            return `<svg viewBox="0 0 150 46" class="h-8 sm:h-9 w-auto" fill="none">
+              <rect x="8" y="8.5" width="29" height="29" rx="6" stroke="${c}" stroke-width="1.8" fill="rgba(96,165,250,0.16)" />
+              <circle cx="22.5" cy="15.5" r="2.2" fill="${c}" />
+              <line x1="22.5" y1="20.5" x2="22.5" y2="30.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+              <text x="45" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="18.5" letter-spacing="0.4">intel<tspan fill="${c}">.</tspan></text>
             </svg>`;
           case 'asus-rog':
           default:
-            return `<svg viewBox="0 0 165 44" class="h-8 sm:h-9 w-auto" fill="none">
-              <path d="M8 25 C14 14, 28 14, 35 23 C27 28, 16 28, 8 25 Z" stroke="${c}" stroke-width="1.8" fill="rgba(232,121,249,0.15)" />
-              <circle cx="22" cy="21" r="2.5" fill="${c}" />
-              <text x="43" y="27" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="900" font-size="15" letter-spacing="1.2">ASUS <tspan fill="${c}">ROG</tspan></text>
+            return `<svg viewBox="0 0 176 46" class="h-8 sm:h-9 w-auto" fill="none">
+              <path d="M8 26 C14.5 14, 30 14, 37.5 23.5 C28.5 29, 16.5 29, 8 26 Z" stroke="${c}" stroke-width="1.8" fill="rgba(232,121,249,0.16)" />
+              <circle cx="23.5" cy="21.5" r="2.6" fill="#FFFFFF" />
+              <text x="45" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="15.5" letter-spacing="1.2">ASUS <tspan fill="${c}">ROG</tspan></text>
             </svg>`;
         }
       }
@@ -1521,68 +1619,111 @@
       }
 
       // =========================================================================
-      // IIT DELHI CAMPUS & AUDITORIUM MOTION CANVAS
+      // SCROLL OBSERVER FOR ANIMATED SECTIONS + SCROLL-DRIVEN TEXT SHADOW
+      // =========================================================================
+      function updateWhoWeAreScrollShadow() {
+        const headline = document.getElementById('who-we-are-headline');
+        const section = document.getElementById('who-we-are-section');
+        if (!headline || !section) return;
+
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height * 0.55)));
+
+        const spread = (10 + progress * 24).toFixed(1);
+        const alpha = (0.14 + progress * 0.34).toFixed(3);
+        const glideY = ((0.5 - progress) * 14).toFixed(1);
+
+        headline.style.setProperty('--scroll-shadow-spread', `${spread}px`);
+        headline.style.setProperty('--scroll-shadow-alpha', alpha);
+        headline.style.setProperty('--scroll-glide-y', `${glideY}px`);
+      }
+
+      function observeScrollSections() {
+        const els = document.querySelectorAll('.reveal-section');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-visible'));
+        } else {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                } else {
+                  entry.target.classList.remove('is-visible');
+                }
+              });
+            },
+            { threshold: 0.12 }
+          );
+          els.forEach((el) => observer.observe(el));
+        }
+
+        updateWhoWeAreScrollShadow();
+      }
+
+      window.addEventListener('scroll', updateWhoWeAreScrollShadow, { passive: true });
+
+      // =========================================================================
+      // RENDER HEADER & SOUND TOGGLE
+      // =========================================================================
+      function renderSoundButton() {
+        const btn = document.getElementById('sound-toggle-btn');
+        if (!btn) return;
+        btn.innerHTML = SoundFX.enabled
+          ? `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <span class="hidden md:inline text-[11px] uppercase tracking-wider">Sound On</span>`
+          : `<svg class="w-4 h-4 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <span class="hidden md:inline text-[11px] uppercase tracking-wider text-slate-400">Muted</span>`;
+      }
+
+      // =========================================================================
+      // AMBIENT IIT DELHI STAGE SPOTLIGHTS & FLOATING GOLD EMBERS CANVAS
       // =========================================================================
       function initCampusMotionCanvas() {
         const canvas = document.getElementById('campus-motion-canvas');
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
-        let width = (canvas.width = window.innerWidth);
-        let height = (canvas.height = window.innerHeight);
+        if (!ctx) return;
 
-        window.addEventListener('resize', () => {
-          width = canvas.width = window.innerWidth;
-          height = canvas.height = window.innerHeight;
-        });
+        let width = 0;
+        let height = 0;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let tick = 0;
 
-        const sparks = Array.from({ length: 42 }, (_, i) => ({
-          x: ((i * 173) % 1000) / 1000,
-          y: ((i * 293) % 1000) / 1000,
-          r: 1 + (i % 3) * 0.7,
-          vx: ((i % 7) - 3) * 0.00007,
-          vy: -0.00012 - (i % 5) * 0.00004,
-          phase: i * 0.65
+        const sparks = Array.from({ length: 42 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 0.9 + Math.random() * 1.8,
+          vx: (Math.random() - 0.5) * 0.0004,
+          vy: -(0.0003 + Math.random() * 0.0006),
+          phase: Math.random() * Math.PI * 2
         }));
 
-        let tick = 0;
+        function resizeCanvas() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+
         function renderFrame() {
-          tick += 0.012;
-          ctx.clearRect(0, 0, width, height);
-
-          const grad = ctx.createRadialGradient(
-            width * (0.5 + Math.sin(tick * 0.35) * 0.1),
-            height * 0.22,
-            24,
-            width * 0.5,
-            height * 0.45,
-            Math.max(width, height) * 0.8
-          );
-          grad.addColorStop(0, 'rgba(223, 185, 116, 0.14)');
-          grad.addColorStop(0.55, 'rgba(36, 28, 16, 0.14)');
-          grad.addColorStop(1, 'rgba(7, 7, 9, 0.08)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, width, height);
-
-          const horizonY = height * 0.88;
-          const cols = Math.max(4, Math.floor(width / 195));
-          const colW = width / cols;
-
+          tick += 0.014;
           ctx.save();
-          for (let i = 0; i < cols; i++) {
-            const cx = colW * (i + 0.5);
-            const w = colW * 0.56;
-            const h = Math.min(125, height * 0.15);
-            const alpha = 0.07 + 0.03 * Math.sin(tick + i * 0.75);
-            ctx.strokeStyle = `rgba(223, 185, 116, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1.2;
-
-            ctx.beginPath();
-            ctx.moveTo(cx - w / 2, horizonY);
-            ctx.lineTo(cx - w / 2, horizonY - h * 0.55);
-            ctx.arc(cx, horizonY - h * 0.55, w / 2, Math.PI, 0, false);
-            ctx.lineTo(cx + w / 2, horizonY);
-            ctx.stroke();
-          }
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, width, height);
 
           for (let b = -1; b <= 1; b++) {
             ctx.save();
@@ -1620,48 +1761,6 @@
         }
 
         requestAnimationFrame(renderFrame);
-      }
-
-      // =========================================================================
-      // SCROLL OBSERVER FOR ANIMATED SECTIONS
-      // =========================================================================
-      function observeScrollSections() {
-        const els = document.querySelectorAll('.reveal-section');
-        if (!('IntersectionObserver' in window)) {
-          els.forEach((el) => el.classList.add('is-visible'));
-          return;
-        }
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1 }
-        );
-        els.forEach((el) => observer.observe(el));
-      }
-
-      // =========================================================================
-      // RENDER HEADER & SOUND TOGGLE
-      // =========================================================================
-      function renderSoundButton() {
-        const btn = document.getElementById('sound-toggle-btn');
-        if (!btn) return;
-        btn.innerHTML = SoundFX.enabled
-          ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-            </svg>`
-          : `<svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <line x1="23" y1="9" x2="17" y2="15" />
-              <line x1="17" y1="9" x2="23" y2="15" />
-            </svg>`;
       }
 
       function renderHeader() {
@@ -2110,15 +2209,25 @@
 
           <!-- 2. SCROLL-ANIMATED "WHO WE ARE" SECTION (INDIA / BHARAT FOCUS) -->
           <section id="who-we-are-section" class="reveal-section max-w-5xl mx-auto py-12 sm:py-16 border-t border-[#DFB974]/20">
-            <div class="rounded-3xl bg-gradient-to-br from-[#16120B]/90 via-[#0E0C08]/95 to-[#1A140A]/90 border border-[#DFB974]/35 p-6 sm:p-12 shadow-2xl">
-              <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-[#DFB974] mb-3">
+            <div class="rounded-3xl bg-gradient-to-br from-[#16120B]/90 via-[#0E0C08]/95 to-[#1A140A]/90 border border-[#DFB974]/35 p-6 sm:p-12 shadow-2xl relative overflow-hidden">
+              <div class="gold-shimmer-line h-[2px] w-44 rounded-full mb-5"></div>
+              <p class="stagger-item text-xs font-extrabold uppercase tracking-[0.25em] text-[#DFB974] mb-3">
                 Who We Are
               </p>
-              <h2 class="font-display text-xl sm:text-4xl font-bold text-[#F7E0AE] leading-snug mb-6">
-                We are Creator Awards at IIT Delhi, an Indian, prestige-driven awards showcase celebrating the cultural impact of creators across Bharat.
+              <h2 id="who-we-are-headline" class="font-display text-2xl sm:text-4xl font-bold text-[#F7E0AE] leading-snug mb-6">
+                ${'We are Creator Awards at IIT Delhi, an Indian, prestige-driven awards showcase celebrating the cultural impact of creators across Bharat.'
+                  .split(' ')
+                  .map(
+                    (word, idx) =>
+                      `<span class="who-word" style="--word-idx:${idx}">${escapeHtml(word)}</span>`
+                  )
+                  .join('')}
               </h2>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-5 border-t border-[#DFB974]/15 text-sm text-slate-300 leading-relaxed">
-                <div class="space-y-1.5">
+              <p class="stagger-item text-xs sm:text-sm text-slate-300/90 max-w-3xl mb-7 leading-relaxed">
+                Built to honour authentic Indian voices across gaming arenas, live broadcasts, regional humour, independent soundscapes, and everyday campus storytelling.
+              </p>
+              <div class="stagger-item grid grid-cols-1 md:grid-cols-3 gap-5 pt-6 border-t border-[#DFB974]/15 text-sm text-slate-300 leading-relaxed">
+                <div class="pillar-motion-card rounded-2xl p-4 bg-white/[0.015] border border-[#DFB974]/15 space-y-1.5">
                   <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F7E0AE]">
                     Indian Streamer Ecosystem
                   </h3>
@@ -2126,7 +2235,7 @@
                     From gaming lobbies and IRL streets to comedy, music, and tech across Indian cities, we spotlight creators shaping digital culture in Bharat.
                   </p>
                 </div>
-                <div class="space-y-1.5">
+                <div class="pillar-motion-card rounded-2xl p-4 bg-white/[0.015] border border-[#DFB974]/15 space-y-1.5">
                   <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F7E0AE]">
                     IIT Delhi Campus Spirit
                   </h3>
@@ -2134,7 +2243,7 @@
                     Hosted in the spirit of IIT Delhi&apos;s flagship festivals and conclaves, uniting student energy with India&apos;s top digital storytellers.
                   </p>
                 </div>
-                <div class="space-y-1.5">
+                <div class="pillar-motion-card rounded-2xl p-4 bg-white/[0.015] border border-[#DFB974]/15 space-y-1.5">
                   <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#F7E0AE]">
                     Community-Driven Choice
                   </h3>
@@ -2474,9 +2583,12 @@
           return;
         }
         if (state.userVotes && state.userVotes[nominee.categoryId]) {
-          showToast('Is category mein aap pehle hi vote de chuke ho!', 'error');
+          showToast('You have already submitted your vote in this category.', 'error');
           return;
         }
+
+        const categoryTitle =
+          state.categories.find((c) => c.id === nominee.categoryId)?.title || 'this category';
 
         state.userVotes = {
           ...(state.userVotes || {}),
@@ -2488,7 +2600,7 @@
         saveState();
         SoundFX.playVoteSuccess();
         renderAll();
-        showToast(`${nominee.name} ko aapka vote lock ho gaya!`, 'success');
+        showToast(`Official vote recorded for ${nominee.name} in ${categoryTitle}.`, 'success');
       }
 
       // =========================================================================
@@ -2507,21 +2619,21 @@
 
         // Sound Effects Toggle Button
         document.getElementById('sound-toggle-btn')?.addEventListener('click', () => {
-          SoundFX.enabled = !SoundFX.enabled;
-          state.soundEnabled = SoundFX.enabled;
+          const nextState = !SoundFX.enabled;
+          state.soundEnabled = nextState;
           saveState();
+          SoundFX.setEnabled(nextState);
           renderSoundButton();
-          if (SoundFX.enabled) {
+          if (nextState) {
             SoundFX.playSoftTap();
-            showToast('Sound effects enabled', 'info');
+            showToast('UI sound effects enabled.', 'info');
           } else {
-            showToast('Sound effects muted', 'info');
+            showToast('UI sound effects muted.', 'info');
           }
         });
 
         document.getElementById('close-auth-modal')?.addEventListener('click', () => {
           SoundFX.playSoftTap();
-          pendingVoteNomineeId = null;
           closeAuthModal();
         });
 
@@ -2531,7 +2643,7 @@
         });
 
         document.getElementById('gallery-lightbox-modal')?.addEventListener('click', (e) => {
-          if (e.target && e.target.id === 'gallery-lightbox-modal') {
+          if (e.target.id === 'gallery-lightbox-modal') {
             closeGalleryLightbox();
           }
         });
@@ -2567,21 +2679,21 @@
           const email = (document.getElementById('signin-email-input')?.value || '').trim().toLowerCase();
           const password = (document.getElementById('signin-password-input')?.value || '').trim();
           if (!email || !email.includes('@')) {
-            showToast('Valid email address daalo.', 'error');
+            showToast('Please enter a valid email address.', 'error');
             return;
           }
           if (!password) {
-            showToast('Password enter karo.', 'error');
+            showToast('Please enter your password.', 'error');
             return;
           }
           const users = state.registeredUsers || [];
           const existing = users.find((u) => u.email === email);
           if (existing && existing.password !== password) {
-            showToast('Password match nahi hua — dobara try karo.', 'error');
+            showToast('Incorrect password. Please try again.', 'error');
             return;
           }
           const displayName = existing ? existing.displayName : email.split('@')[0] || 'Voter';
-          completeVoterLogin({ displayName, email }, `Welcome back, ${displayName}!`);
+          completeVoterLogin({ displayName, email }, `Welcome back, ${displayName}.`);
         });
 
         document.getElementById('register-email-form')?.addEventListener('submit', (e) => {
@@ -2590,25 +2702,26 @@
           const email = (document.getElementById('register-email-input')?.value || '').trim().toLowerCase();
           const password = (document.getElementById('register-password-input')?.value || '').trim();
           if (!displayName) {
-            showToast('Apna Full Name enter karo.', 'error');
+            showToast('Please enter your full name.', 'error');
             return;
           }
           if (!email || !email.includes('@')) {
-            showToast('Valid email address daalo.', 'error');
+            showToast('Please enter a valid email address.', 'error');
             return;
           }
           if (password.length < 4) {
-            showToast('Kam se kam 4 characters ka password rakho.', 'error');
+            showToast('Password must be at least 4 characters long.', 'error');
             return;
           }
           const users = state.registeredUsers || [];
           const filtered = users.filter((u) => u.email !== email);
           filtered.push({ displayName, email, password });
           state.registeredUsers = filtered;
-          completeVoterLogin({ displayName, email }, `Account created! Welcome ${displayName}.`);
+          completeVoterLogin({ displayName, email }, `Voter account registered. Welcome, ${displayName}.`);
         });
 
         document.getElementById('google-continue-btn')?.addEventListener('click', () => {
+          SoundFX.setEnabled(SoundFX.enabled);
           SoundFX.playSoftTap();
           const quickBox = document.getElementById('google-quick-pass-form');
           if (quickBox) {
@@ -2621,11 +2734,11 @@
           e.preventDefault();
           const email = (document.getElementById('google-quick-email')?.value || '').trim().toLowerCase();
           if (!email || !email.includes('@')) {
-            showToast('Valid Google / Gmail address daalo.', 'error');
+            showToast('Please enter a valid Google or Gmail address.', 'error');
             return;
           }
           const displayName = email.split('@')[0] || 'Google Voter';
-          completeVoterLogin({ displayName, email }, `Google Account verified (${email})!`);
+          completeVoterLogin({ displayName, email }, `Google Account verified (${email}).`);
         });
 
         // Auto-advance Past Speakers spotlight smoothly every 4.5 seconds
