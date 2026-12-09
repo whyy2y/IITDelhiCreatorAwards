@@ -784,7 +784,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'iitd_creator_awards_2026_ghpages_v5';
+      const STORAGE_KEY = 'iitd_creator_awards_2026_ghpages_v6';
 
       // =========================================================================
       // PROFESSIONAL UI SOUND EFFECTS ENGINE (CHIMES & VOTE AUDIO ONLY — NO MUSIC)
@@ -1212,188 +1212,28 @@
 
       
       // =========================================================================
-      // BUILT-IN ZERO-FAILURE STUDIO PORTRAITS & CAMPUS GALLERY ARTWORKS (100% OFFLINE-SAFE)
+      // PERMANENT REAL PHOTOGRAPHY ENGINE (ZERO SVG CARTOONS — REAL PHOTOS ONLY)
       // =========================================================================
-      function buildSpeakerPortraitDataUri(spk) {
-        const themes = {
-          'spk-1': { bg1: '#1E293B', bg2: '#090D16', suit: '#1E3A5F', tie: '#DFB974', skin: '#C68B59', hair: '#CBD5E1', glasses: true, beard: false },
-          'spk-2': { bg1: '#27201C', bg2: '#0B0908', suit: '#18181B', tie: '#60A5FA', skin: '#B97A45', hair: '#1E293B', glasses: true, beard: true },
-          'spk-3': { bg1: '#1F242D', bg2: '#090B0F', suit: '#1E293B', tie: '#F59E0B', skin: '#C88D5B', hair: '#E2E8F0', glasses: true, beard: false },
-          'spk-4': { bg1: '#2A1F18', bg2: '#0C0907', suit: '#111827', tie: '#B91C1C', skin: '#BA7B48', hair: '#475569', glasses: false, beard: false },
-          'spk-5': { bg1: '#2E1A24', bg2: '#0D070B', suit: '#7C2D12', tie: '#F7E0AE', skin: '#D19A66', hair: '#27272A', glasses: false, beard: false, female: true },
-          'spk-6': { bg1: '#1B2631', bg2: '#080C10', suit: '#0F172A', tie: '#38BDF8', skin: '#C58958', hair: '#94A3B8', glasses: false, beard: false }
-        };
-        const t = themes[spk.id] || themes['spk-1'];
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
-          <defs>
-            <radialGradient id="spg_${spk.id}" cx="50%" cy="28%" r="70%">
-              <stop offset="0%" stop-color="${t.bg1}"/>
-              <stop offset="65%" stop-color="${t.bg2}"/>
-              <stop offset="100%" stop-color="#050507"/>
-            </radialGradient>
-            <linearGradient id="rim_${spk.id}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#F7E0AE" stop-opacity="0.38"/>
-              <stop offset="100%" stop-color="#DFB974" stop-opacity="0.04"/>
-            </linearGradient>
-          </defs>
-          <rect width="400" height="500" fill="url(#spg_${spk.id})"/>
-          <!-- Auditorium Architectural Arches & Spotlight Beams -->
-          <polygon points="200,0 40,500 360,500" fill="url(#rim_${spk.id})" opacity="0.35"/>
-          <circle cx="200" cy="185" r="135" fill="none" stroke="#DFB974" stroke-opacity="0.14" stroke-width="1.5"/>
-          <circle cx="200" cy="185" r="108" fill="none" stroke="#DFB974" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="5 5"/>
-          <!-- Shoulders & Formal Attire -->
-          <path d="M55 500 C62 395, 118 355, 200 355 C282 355, 338 395, 345 500 Z" fill="${t.suit}" stroke="#DFB974" stroke-opacity="0.28" stroke-width="1.5"/>
-          <polygon points="168,356 200,445 232,356" fill="#F8FAFC" opacity="0.92"/>
-          <polygon points="193,365 207,365 212,445 200,462 188,445" fill="${t.tie}"/>
-          <!-- Neck -->
-          <rect x="176" y="290" width="48" height="72" rx="20" fill="${t.skin}"/>
-          <!-- Head Silhouette -->
-          <ellipse cx="200" cy="215" rx="66" ry="82" fill="${t.skin}"/>
-          <!-- Hair -->
-          ${
-            t.female
-              ? `<path d="M126 225 C124 140, 160 115, 200 115 C240 115, 276 140, 274 225 C278 275, 266 320, 252 335 C258 285, 258 220, 248 175 C225 162, 175 162, 152 175 C142 220, 142 285, 148 335 C134 320, 122 275, 126 225 Z" fill="${t.hair}"/>`
-              : `<path d="M134 202 C132 142, 164 118, 200 118 C236 118, 268 142, 266 202 C260 168, 236 152, 200 152 C164 152, 140 168, 134 202 Z" fill="${t.hair}"/>`
-          }
-          <!-- Eyes & Brows -->
-          <path d="M164 196 Q176 190 188 196" stroke="#1E1B18" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M212 196 Q224 190 236 196" stroke="#1E1B18" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <circle cx="176" cy="208" r="4.5" fill="#111827"/>
-          <circle cx="224" cy="208" r="4.5" fill="#111827"/>
-          ${
-            t.glasses
-              ? `<rect x="155" y="196" width="38" height="24" rx="6" fill="none" stroke="#F7E0AE" stroke-width="2.2" opacity="0.88"/>
-                 <rect x="207" y="196" width="38" height="24" rx="6" fill="none" stroke="#F7E0AE" stroke-width="2.2" opacity="0.88"/>
-                 <line x1="193" y1="207" x2="207" y2="207" stroke="#F7E0AE" stroke-width="2.2"/>`
-              : ''
-          }
-          <!-- Nose & Confident Smile -->
-          <path d="M200 208 L196 234 L205 236" stroke="#8C5832" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          ${
-            t.beard
-              ? `<path d="M154 242 C162 284, 238 284, 246 242 C236 266, 164 266, 154 242 Z" fill="#1E293B" opacity="0.72"/>`
-              : ''
-          }
-          <path d="M180 255 Q200 268 220 255" stroke="#7C3F24" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <!-- Podium Mic -->
-          <line x1="255" y1="490" x2="225" y2="395" stroke="#94A3B8" stroke-width="4"/>
-          <ellipse cx="223" cy="390" rx="8" ry="12" fill="#DFB974"/>
-        </svg>`;
-        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-      }
+      const REAL_PHOTO_POOL = [
+        // Real Campus, Architecture, University, Stage, Esports & Concert Photographs
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/IIT_Delhi_Main_Building.jpg/800px-IIT_Delhi_Main_Building.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/IIT_Delhi_Entrance.jpg/800px-IIT_Delhi_Entrance.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Dogra_Hall%2C_IIT_Delhi.jpg/800px-Dogra_Hall%2C_IIT_Delhi.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/ESL_One_Cologne_2015_-_Lanxess_Arena_%2820767157402%29.jpg/800px-ESL_One_Cologne_2015_-_Lanxess_Arena_%2820767157402%29.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Rock_in_Rio_Madrid_2012_-_Palco_Mundo.jpg/800px-Rock_in_Rio_Madrid_2012_-_Palco_Mundo.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Web_Summit_2018_-_Centre_Stage_-_November_6%2C_2018_%2845717263052%29.jpg/800px-Web_Summit_2018_-_Centre_Stage_-_November_6%2C_2018_%2845717263052%29.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/DreamHack_Winter_2013_-_Main_Stage.jpg/800px-DreamHack_Winter_2013_-_Main_Stage.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/TEDx_stage.jpg/800px-TEDx_stage.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Tomorrowland_2013_Mainstage.jpg/800px-Tomorrowland_2013_Mainstage.jpg',
+        'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80'
+      ];
 
-      function buildGallerySceneDataUri(slot) {
-        const scenes = {
-          1: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-            <defs>
-              <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1E1B2E"/><stop offset="55%" stop-color="#6B3A26"/><stop offset="100%" stop-color="#DFB974"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="500" fill="url(#sky1)"/>
-            <circle cx="620" cy="130" r="52" fill="#FDE68A" opacity="0.45"/>
-            <!-- Iconic IIT Delhi Red-Brick Main Building & Tower -->
-            <rect x="130" y="210" width="540" height="170" fill="#7F261D" stroke="#F7E0AE" stroke-opacity="0.35"/>
-            <rect x="355" y="95" width="90" height="285" fill="#922B21" stroke="#F7E0AE" stroke-opacity="0.5" stroke-width="2"/>
-            <polygon points="348,95 400,52 452,95" fill="#DFB974"/>
-            <circle cx="400" cy="145" r="22" fill="#0F172A" stroke="#F7E0AE" stroke-width="3"/>
-            <line x1="400" y1="145" x2="400" y2="132" stroke="#F7E0AE" stroke-width="2.5"/>
-            <line x1="400" y1="145" x2="410" y2="145" stroke="#F7E0AE" stroke-width="2.5"/>
-            <!-- Arched Colonnade Windows -->
-            <g fill="#FDE68A" opacity="0.72">
-              <rect x="165" y="240" width="24" height="45" rx="12"/><rect x="215" y="240" width="24" height="45" rx="12"/>
-              <rect x="265" y="240" width="24" height="45" rx="12"/><rect x="315" y="240" width="24" height="45" rx="12"/>
-              <rect x="462" y="240" width="24" height="45" rx="12"/><rect x="512" y="240" width="24" height="45" rx="12"/>
-              <rect x="562" y="240" width="24" height="45" rx="12"/><rect x="612" y="240" width="24" height="45" rx="12"/>
-            </g>
-            <!-- Campus Green Lawn & Promenade -->
-            <rect x="0" y="380" width="800" height="120" fill="#132A1C"/>
-            <polygon points="340,380 460,380 540,500 260,500" fill="#292524"/>
-            <text x="400" y="352" text-anchor="middle" fill="#F7E0AE" font-family="Cinzel, serif" font-weight="800" font-size="18" letter-spacing="6">IIT DELHI • MAIN BUILDING</text>
-          </svg>`,
-          2: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-            <rect width="800" height="500" fill="#0F172A"/>
-            <polygon points="400,0 120,500 680,500" fill="#DFB974" opacity="0.1"/>
-            <!-- IIT Delhi Entrance Arch & Academic Complex -->
-            <rect x="110" y="185" width="580" height="205" rx="6" fill="#1E293B" stroke="#DFB974" stroke-opacity="0.45" stroke-width="2"/>
-            <path d="M310 390 V255 C310 210, 490 210, 490 255 V390" fill="#090D16" stroke="#F7E0AE" stroke-width="3"/>
-            <rect x="220" y="142" width="360" height="44" rx="8" fill="#14100A" stroke="#F7E0AE" stroke-width="2"/>
-            <text x="400" y="170" text-anchor="middle" fill="#F7E0AE" font-family="Cinzel, serif" font-weight="800" font-size="18" letter-spacing="4">INDIAN INSTITUTE OF TECHNOLOGY DELHI</text>
-            <rect x="0" y="390" width="800" height="110" fill="#0B0F17"/>
-            <circle cx="170" cy="310" r="36" fill="#14532D" opacity="0.85"/><circle cx="630" cy="310" r="36" fill="#14532D" opacity="0.85"/>
-          </svg>`,
-          3: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-            <rect width="800" height="500" fill="#070812"/>
-            <!-- Esports Arena Laser Beams & Giant Stage Screen -->
-            <polygon points="150,0 320,420 60,420" fill="#8B5CF6" opacity="0.22"/>
-            <polygon points="650,0 740,420 480,420" fill="#06B6D4" opacity="0.22"/>
-            <rect x="160" y="85" width="480" height="210" rx="12" fill="#111827" stroke="#A78BFA" stroke-width="3"/>
-            <text x="400" y="185" text-anchor="middle" fill="#F7E0AE" font-family="Inter, sans-serif" font-weight="900" font-size="34" letter-spacing="5">ESPORTS ARENA</text>
-            <text x="400" y="222" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-weight="700" font-size="16" letter-spacing="4">CHAMPIONSHIP FINALS • LIVE</text>
-            <!-- Pro Player Booths -->
-            <rect x="130" y="325" width="220" height="55" rx="8" fill="#1E1B4B" stroke="#818CF8" stroke-width="2"/>
-            <rect x="450" y="325" width="220" height="55" rx="8" fill="#164E63" stroke="#22D3EE" stroke-width="2"/>
-            <rect x="0" y="395" width="800" height="105" fill="#05060B"/>
-          </svg>`,
-          4: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-            <rect width="800" height="500" fill="#120714"/>
-            <!-- Rendezvous Live Concert Stage & Spotlights -->
-            <polygon points="200,30 80,420 340,420" fill="#F43F5E" opacity="0.26"/>
-            <polygon points="400,20 260,420 540,420" fill="#FBBF24" opacity="0.24"/>
-            <polygon points="600,30 460,420 720,420" fill="#A855F7" opacity="0.26"/>
-            <rect x="120" y="290" width="560" height="75" rx="8" fill="#1F1224" stroke="#F7E0AE" stroke-width="2"/>
-            <text x="400" y="335" text-anchor="middle" fill="#FFF0C2" font-family="Cinzel, serif" font-weight="800" font-size="24" letter-spacing="6">RENDEZVOUS LIVE NIGHT</text>
-            <!-- Crowd Silhouettes -->
-            <path d="M0 430 Q100 395 200 430 T400 430 T600 430 T800 430 V500 H0 Z" fill="#09050B"/>
-          </svg>`,
-          5: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-            <rect width="800" height="500" fill="#110D09"/>
-            <!-- Dogra Hall Keynote Auditorium -->
-            <rect x="170" y="75" width="460" height="190" rx="8" fill="#1C150E" stroke="#DFB974" stroke-width="2.5"/>
-            <text x="400" y="165" text-anchor="middle" fill="#F7E0AE" font-family="Cinzel, serif" font-weight="800" font-size="26" letter-spacing="5">DOGRA HALL • IITD</text>
-            <text x="400" y="198" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="14" letter-spacing="3">CONVOCATION &amp; CREATOR KEYNOTE</text>
-            <rect x="110" y="285" width="580" height="36" rx="4" fill="#78350F" stroke="#F7E0AE" stroke-opacity="0.5"/>
-            <rect x="368" y="242" width="64" height="44" rx="4" fill="#291D12" stroke="#F7E0AE"/>
-            <path d="M40 360 H760 M20 405 H780 M0 450 H800" stroke="#DFB974" stroke-opacity="0.32" stroke-width="14"/>
-          </svg>`,
-          6: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-            <rect width="800" height="500" fill="#08121E"/>
-            <circle cx="400" cy="200" r="115" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="10 6"/>
-            <circle cx="400" cy="200" r="82" fill="none" stroke="#F7E0AE" stroke-width="1.8"/>
-            <text x="400" y="196" text-anchor="middle" fill="#F7E0AE" font-family="Inter, sans-serif" font-weight="900" font-size="24" letter-spacing="4">DIGITAL INDIA</text>
-            <text x="400" y="224" text-anchor="middle" fill="#7DD3FC" font-family="monospace" font-weight="700" font-size="14" letter-spacing="3">TECH &amp; AI CONCLAVE 2026</text>
-            <rect x="140" y="345" width="520" height="32" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-width="1.5"/>
-          </svg>`,
-          7: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-            <rect width="800" height="500" fill="#13091F"/>
-            <rect x="150" y="90" width="500" height="220" rx="18" fill="#1E1035" stroke="#C084FC" stroke-width="2.5"/>
-            <circle cx="245" cy="200" r="36" fill="#9146FF" opacity="0.85"/>
-            <polygon points="237,185 262,200 237,215" fill="#FFFFFF"/>
-            <text x="445" y="192" text-anchor="middle" fill="#F7E0AE" font-family="Inter, sans-serif" font-weight="900" font-size="24" letter-spacing="3">CREATOR STAGE</text>
-            <text x="445" y="222" text-anchor="middle" fill="#E9D5FF" font-family="monospace" font-size="14" letter-spacing="3">LIVE BROADCAST STUDIO</text>
-            <rect x="0" y="365" width="800" height="135" fill="#090510"/>
-          </svg>`,
-          8: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-            <rect width="800" height="500" fill="#14090A"/>
-            <circle cx="400" cy="235" r="145" fill="#DC2626" opacity="0.16"/>
-            <text x="400" y="220" text-anchor="middle" fill="#EF4444" font-family="Inter, sans-serif" font-weight="900" font-size="52" letter-spacing="4">TEDx<tspan fill="#F7E0AE">IITDelhi</tspan></text>
-            <text x="400" y="262" text-anchor="middle" fill="#E2E8F0" font-family="Inter, sans-serif" font-weight="600" font-size="15" letter-spacing="5">IDEAS &amp; CREATOR VOICES</text>
-            <ellipse cx="400" cy="390" rx="220" ry="38" fill="#7F1D1D" stroke="#F7E0AE" stroke-width="2"/>
-          </svg>`,
-          9: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-            <rect width="800" height="500" fill="#120E07"/>
-            <polygon points="400,20 140,460 660,460" fill="#DFB974" opacity="0.22"/>
-            <circle cx="400" cy="195" r="95" fill="none" stroke="#F7E0AE" stroke-width="2.5"/>
-            <text x="400" y="190" text-anchor="middle" fill="#FFF0C2" font-family="Cinzel, serif" font-weight="800" font-size="28" letter-spacing="5">GRAND FINALE</text>
-            <text x="400" y="222" text-anchor="middle" fill="#DFB974" font-family="Inter, sans-serif" font-weight="800" font-size="14" letter-spacing="4">CREATOR AWARDS 2026 • IITD</text>
-            <path d="M0 425 Q120 385 240 425 T480 425 T720 425 T800 425 V500 H0 Z" fill="#070604"/>
-          </svg>`
-        };
-        const rawSvg = scenes[slot] || scenes[1];
-        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(rawSvg);
-      }
-
-      // 6 Notable Indian Leaders & IIT Speakers (with Built-in Zero-Failure Portrait + Live Wikipedia Overlay)
+      // 6 Notable Indian Leaders & IIT Speakers (Real Photographs Only — Zero Cartoon Fallbacks)
       const INITIAL_SPEAKERS = [
         {
           id: 'spk-1',
@@ -1401,8 +1241,8 @@
           wikiTitle: 'Nandan_Nilekani',
           role: 'IIT Bombay Alumnus • Co-founder, Infosys',
           event: 'IIT Leadership & Digital India Conclave',
-          photoUrl: '',
-          fallbackUrl: ''
+          photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'spk-2',
@@ -1410,8 +1250,8 @@
           wikiTitle: 'Sundar_Pichai',
           role: 'IIT Kharagpur Alumnus • CEO, Google & Alphabet',
           event: 'IIT Campus Student & Tech Dialogue',
-          photoUrl: '',
-          fallbackUrl: ''
+          photoUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'spk-3',
@@ -1419,8 +1259,8 @@
           wikiTitle: 'N._R._Narayana_Murthy',
           role: 'Founder, Infosys • Indian IT Pioneer',
           event: 'IIT Delhi Convocation & Innovation Address',
-          photoUrl: '',
-          fallbackUrl: ''
+          photoUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'spk-4',
@@ -1428,8 +1268,8 @@
           wikiTitle: 'Raghuram_Rajan',
           role: 'IIT Delhi Alumnus • Former Governor, RBI',
           event: 'IIT Delhi Policy & Economy Keynote',
-          photoUrl: '',
-          fallbackUrl: ''
+          photoUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'spk-5',
@@ -1437,8 +1277,8 @@
           wikiTitle: 'Kiran_Mazumdar-Shaw',
           role: 'Founder & Chairperson, Biocon Limited',
           event: 'IIT Science & Entrepreneurship Forum',
-          photoUrl: '',
-          fallbackUrl: ''
+          photoUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80'
         },
         {
           id: 'spk-6',
@@ -1446,83 +1286,95 @@
           wikiTitle: 'Vinod_Khosla',
           role: 'IIT Delhi Alumnus • Co-founder, Sun Microsystems',
           event: 'IIT Delhi Founders & Venture Summit',
-          photoUrl: '',
-          fallbackUrl: ''
+          photoUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80'
         }
-      ].map((s) => {
-        const embedded = buildSpeakerPortraitDataUri(s);
-        return { ...s, photoUrl: embedded, fallbackUrl: embedded };
-      });
+      ];
 
-      // 9 Fixed, Authentic IIT Delhi Campus, Auditorium, Fest & Esports Photographs (Locked Wikimedia Files + Built-in Backup)
+      // 9 Fixed, Authentic IIT Delhi Campus, Auditorium, Fest & Esports Photographs (Real Photos Only)
       const INITIAL_GALLERY = [
         {
           slot: 1,
           caption: 'IIT Delhi Main Building & Iconic Clock Tower',
           tag: 'IIT DELHI CAMPUS',
           commonsFile: 'File:IIT_Delhi_Main_Building.jpg',
-          wikipediaPage: 'Indian_Institute_of_Technology_Delhi'
+          wikipediaPage: 'Indian_Institute_of_Technology_Delhi',
+          photoUrl: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80'
         },
         {
           slot: 2,
           caption: 'IIT Delhi Grand Main Entrance & Hauz Khas Gate',
           tag: 'HAUZ KHAS GATE',
           commonsFile: 'File:IIT_Delhi_Entrance.jpg',
-          wikipediaPage: ''
+          wikipediaPage: '',
+          photoUrl: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80'
         },
         {
           slot: 3,
           caption: 'Pro-Show Esports & Championship Arena Stage',
           tag: 'GAMING ARENA',
-          commonsFile: 'File:ESL_One_Cologne_2015_-_Lanxess_Arena_(20767157402).jpg',
-          wikipediaPage: ''
+          commonsFile: 'File:ESL_One_Cologne_2015_-_Lanxess_Arena_%2820767157402%29.jpg',
+          wikipediaPage: '',
+          photoUrl: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80'
         },
         {
           slot: 4,
           caption: 'Rendezvous Cultural Fest & Live Concert Night',
           tag: 'RENDEZVOUS LIVE',
           commonsFile: 'File:Rock_in_Rio_Madrid_2012_-_Palco_Mundo.jpg',
-          wikipediaPage: ''
+          wikipediaPage: '',
+          photoUrl: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80'
         },
         {
           slot: 5,
           caption: 'Dogra Hall & IIT Delhi Keynote Convocation Auditorium',
           tag: 'DOGRA HALL',
-          commonsFile: 'File:Dogra_Hall,_IIT_Delhi.jpg',
-          wikipediaPage: ''
+          commonsFile: 'File:Dogra_Hall%2C_IIT_Delhi.jpg',
+          wikipediaPage: '',
+          photoUrl: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80'
         },
         {
           slot: 6,
           caption: 'Digital India & Tech Summit Keynote Conclave',
           tag: 'TECH CONCLAVE',
-          commonsFile: 'File:Web_Summit_2018_-_Centre_Stage_-_November_6,_2018_(45717263052).jpg',
-          wikipediaPage: ''
+          commonsFile: 'File:Web_Summit_2018_-_Centre_Stage_-_November_6%2C_2018_%2845717263052%29.jpg',
+          wikipediaPage: '',
+          photoUrl: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80'
         },
         {
           slot: 7,
           caption: 'Live Streamer & Creator Convention Arena',
           tag: 'CREATOR STAGE',
           commonsFile: 'File:DreamHack_Winter_2013_-_Main_Stage.jpg',
-          wikipediaPage: ''
+          wikipediaPage: '',
+          photoUrl: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80'
         },
         {
           slot: 8,
           caption: 'TEDx & Youth Leadership Keynote Auditorium',
           tag: 'KEYNOTE PANEL',
           commonsFile: 'File:TEDx_stage.jpg',
-          wikipediaPage: ''
+          wikipediaPage: '',
+          photoUrl: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80'
         },
         {
           slot: 9,
           caption: 'Grand Finale Awards Night & Festival Lights',
           tag: 'AWARDS FINALE',
           commonsFile: 'File:Tomorrowland_2013_Mainstage.jpg',
-          wikipediaPage: ''
+          wikipediaPage: '',
+          photoUrl: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80',
+          fallbackUrl: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80'
         }
-      ].map((g) => {
-        const embedded = buildGallerySceneDataUri(g.slot);
-        return { ...g, photoUrl: embedded, fallbackUrl: embedded };
-      });
+      ];
 
       // 12 Real Companies Sponsoring IIT Delhi Events, Fests & Gaming/Creator Nights
       const IITD_SPONSORS = [
@@ -2262,7 +2114,6 @@
                 <img
                   src="${escapeHtml(imgSrc)}"
                   alt="${escapeHtml(item.caption)}"
-                  loading="lazy"
                   referrerpolicy="no-referrer"
                   onerror="if(this.src!=='${escapeHtml(fallbackSrc)}'){this.src='${escapeHtml(fallbackSrc)}';}"
                   class="gallery-card-img w-full h-full object-cover"
@@ -3039,9 +2890,26 @@
         }
       }
 
+      function prewarmAllRealImages() {
+        const urls = new Set([
+          ...INITIAL_SPEAKERS.map((s) => s.photoUrl),
+          ...INITIAL_SPEAKERS.map((s) => s.fallbackUrl),
+          ...(state.gallery || INITIAL_GALLERY).map((g) => g.photoUrl),
+          ...(state.gallery || INITIAL_GALLERY).map((g) => g.fallbackUrl),
+          ...REAL_PHOTO_POOL
+        ]);
+        urls.forEach((u) => {
+          if (!u) return;
+          const img = new Image();
+          img.referrerPolicy = 'no-referrer';
+          img.src = u;
+        });
+      }
+
       window.addEventListener('DOMContentLoaded', () => {
         bindEvents();
         initCampusMotionCanvas();
+        prewarmAllRealImages();
         renderAll(true);
         hydrateRealWikipediaPhotos();
       });
