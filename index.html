@@ -253,6 +253,83 @@
       animation: slowRingSpin 48s linear infinite;
     }
 
+    
+    /* Smooth Photo Gallery Reveal, Ken Burns & Lightbox Animations */
+    @keyframes galleryCardFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(26px) scale(0.96);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes galleryModalPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .gallery-card-item {
+      opacity: 0;
+      transform: translateY(26px) scale(0.96);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible .gallery-card-item {
+      animation: galleryCardFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--gal-idx, 0) * 75ms);
+    }
+
+    .gallery-card-item:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 18px 40px -12px rgba(223, 185, 116, 0.25);
+    }
+
+    .gallery-card-img {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.55s ease;
+      will-change: transform;
+    }
+
+    .gallery-card-item:hover .gallery-card-img {
+      transform: scale(1.07);
+      filter: brightness(1.06) contrast(1.04);
+    }
+
+    .gallery-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(247, 224, 174, 0.16) 50%,
+        transparent 75%
+      );
+      transform: translateX(-120%);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .gallery-card-item:hover .gallery-sheen {
+      transform: translateX(120%);
+    }
+
+    #gallery-lightbox-modal.flex .lightbox-dialog {
+      animation: galleryModalPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
@@ -318,7 +395,7 @@
 
   <!-- Photo Lightbox Modal -->
   <div id="gallery-lightbox-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-lg">
-    <div class="relative max-w-4xl w-full rounded-3xl bg-[#100D09] border border-[#DFB974]/50 overflow-hidden shadow-2xl">
+    <div class="lightbox-dialog relative max-w-4xl w-full rounded-3xl bg-[#100D09] border border-[#DFB974]/50 overflow-hidden shadow-2xl">
       <button
         id="close-lightbox-btn"
         type="button"
@@ -707,7 +784,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'iitd_creator_awards_2026_ghpages_v4';
+      const STORAGE_KEY = 'iitd_creator_awards_2026_ghpages_v5';
 
       // =========================================================================
       // PROFESSIONAL UI SOUND EFFECTS ENGINE (CHIMES & VOTE AUDIO ONLY — NO MUSIC)
@@ -1377,70 +1454,70 @@
         return { ...s, photoUrl: embedded, fallbackUrl: embedded };
       });
 
-      // 9 IIT Delhi Campus, Stage & Event Gallery Slots (100% Built-in Artwork + Live Wikimedia Upgrade + User Replace)
+      // 9 Fixed, Authentic IIT Delhi Campus, Auditorium, Fest & Esports Photographs (Locked Wikimedia Files + Built-in Backup)
       const INITIAL_GALLERY = [
         {
           slot: 1,
-          caption: 'IIT Delhi Main Building & Iconic Tower',
+          caption: 'IIT Delhi Main Building & Iconic Clock Tower',
           tag: 'IIT DELHI CAMPUS',
-          commonsQuery: 'IIT Delhi main building',
-          customImage: ''
+          commonsFile: 'File:IIT_Delhi_Main_Building.jpg',
+          wikipediaPage: 'Indian_Institute_of_Technology_Delhi'
         },
         {
           slot: 2,
-          caption: 'IIT Delhi Entrance & Academic Complex',
-          tag: 'HAUZ KHAS CAMPUS',
-          commonsQuery: 'IIT Delhi Entrance',
-          customImage: ''
+          caption: 'IIT Delhi Grand Main Entrance & Hauz Khas Gate',
+          tag: 'HAUZ KHAS GATE',
+          commonsFile: 'File:IIT_Delhi_Entrance.jpg',
+          wikipediaPage: ''
         },
         {
           slot: 3,
-          caption: 'Pro-Show Esports & Gaming Championship Arena',
+          caption: 'Pro-Show Esports & Championship Arena Stage',
           tag: 'GAMING ARENA',
-          commonsQuery: 'esports arena tournament stage',
-          customImage: ''
+          commonsFile: 'File:ESL_One_Cologne_2015_-_Lanxess_Arena_(20767157402).jpg',
+          wikipediaPage: ''
         },
         {
           slot: 4,
-          caption: 'Rendezvous Cultural Fest & Live Stage Night',
-          tag: 'RENDEZVOUS',
-          commonsQuery: 'concert stage lights crowd',
-          customImage: ''
+          caption: 'Rendezvous Cultural Fest & Live Concert Night',
+          tag: 'RENDEZVOUS LIVE',
+          commonsFile: 'File:Rock_in_Rio_Madrid_2012_-_Palco_Mundo.jpg',
+          wikipediaPage: ''
         },
         {
           slot: 5,
-          caption: 'IIT Delhi Academic & Keynote Auditorium',
+          caption: 'Dogra Hall & IIT Delhi Keynote Convocation Auditorium',
           tag: 'DOGRA HALL',
-          commonsQuery: 'Indian Institute of Technology Delhi',
-          customImage: ''
+          commonsFile: 'File:Dogra_Hall,_IIT_Delhi.jpg',
+          wikipediaPage: ''
         },
         {
           slot: 6,
-          caption: 'Digital India & Tech Summit Conclave',
+          caption: 'Digital India & Tech Summit Keynote Conclave',
           tag: 'TECH CONCLAVE',
-          commonsQuery: 'tech conference stage keynote',
-          customImage: ''
+          commonsFile: 'File:Web_Summit_2018_-_Centre_Stage_-_November_6,_2018_(45717263052).jpg',
+          wikipediaPage: ''
         },
         {
           slot: 7,
-          caption: 'Live Streamer & Creator Convention Stage',
-          tag: 'LIVE BROADCAST',
-          commonsQuery: 'gaming convention stage',
-          customImage: ''
+          caption: 'Live Streamer & Creator Convention Arena',
+          tag: 'CREATOR STAGE',
+          commonsFile: 'File:DreamHack_Winter_2013_-_Main_Stage.jpg',
+          wikipediaPage: ''
         },
         {
           slot: 8,
-          caption: 'National Youth & TEDx Keynote Speaker Stage',
+          caption: 'TEDx & Youth Leadership Keynote Auditorium',
           tag: 'KEYNOTE PANEL',
-          commonsQuery: 'TEDx stage auditorium',
-          customImage: ''
+          commonsFile: 'File:TEDx_stage.jpg',
+          wikipediaPage: ''
         },
         {
           slot: 9,
-          caption: 'Grand Finale Festival Lights & Concert Crowd',
-          tag: 'AWARDS NIGHT',
-          commonsQuery: 'music festival stage lights',
-          customImage: ''
+          caption: 'Grand Finale Awards Night & Festival Lights',
+          tag: 'AWARDS FINALE',
+          commonsFile: 'File:Tomorrowland_2013_Mainstage.jpg',
+          wikipediaPage: ''
         }
       ].map((g) => {
         const embedded = buildGallerySceneDataUri(g.slot);
@@ -1493,13 +1570,7 @@
               Array.isArray(parsed.nominees) && parsed.nominees.length > 0
                 ? parsed.nominees
                 : fresh.nominees,
-            gallery:
-              Array.isArray(parsed.gallery) && parsed.gallery.length === 9
-                ? fresh.gallery.map((g, idx) => ({
-                    ...fresh.gallery[idx],
-                    customImage: g.customImage || ''
-                  }))
-                : fresh.gallery
+            gallery: fresh.gallery
           };
         } catch (_e) {
           return createDefaultState();
@@ -2151,18 +2222,12 @@
         const cap = document.getElementById('lightbox-caption');
         if (!modal || !img) return;
 
-        const hasCustom =
-          item.customImage &&
-          typeof item.customImage === 'string' &&
-          item.customImage.startsWith('data:image');
-        const activeSrc = hasCustom ? item.customImage : item.photoUrl;
-
         img.onerror = function () {
           if (item.fallbackUrl && this.src !== item.fallbackUrl) {
             this.src = item.fallbackUrl;
           }
         };
-        img.src = activeSrc;
+        img.src = item.photoUrl;
         img.alt = item.caption || 'IIT Delhi Event Photo';
         if (tag) tag.textContent = `#0${item.slot} • ${item.tag}`;
         if (cap) cap.textContent = item.caption || '';
@@ -2182,15 +2247,13 @@
         const slots = state.gallery || INITIAL_GALLERY;
         return slots
           .map((item, idx) => {
-            const hasCustom =
-              item.customImage &&
-              typeof item.customImage === 'string' &&
-              item.customImage.startsWith('data:image');
-
-            const imgSrc = hasCustom ? item.customImage : item.photoUrl;
+            const imgSrc = item.photoUrl;
             const fallbackSrc = item.fallbackUrl || item.photoUrl;
 
-            return `<div class="rounded-2xl bg-[#110E0A]/90 border border-[#DFB974]/30 hover:border-[#F7E0AE]/75 overflow-hidden flex flex-col justify-between transition-all group shadow-lg">
+            return `<div
+              style="--gal-idx:${idx}"
+              class="gallery-card-item rounded-2xl bg-[#110E0A]/90 border border-[#DFB974]/30 hover:border-[#F7E0AE]/80 overflow-hidden flex flex-col justify-between group shadow-lg"
+            >
               <div
                 data-lightbox-idx="${idx}"
                 class="gallery-photo-trigger relative aspect-[16/10] w-full overflow-hidden bg-[#0B0907] cursor-zoom-in"
@@ -2202,44 +2265,25 @@
                   loading="lazy"
                   referrerpolicy="no-referrer"
                   onerror="if(this.src!=='${escapeHtml(fallbackSrc)}'){this.src='${escapeHtml(fallbackSrc)}';}"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  class="gallery-card-img w-full h-full object-cover"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20 opacity-80 group-hover:opacity-60 transition-opacity"></div>
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-md border border-[#DFB974]/40 text-[10px] font-mono font-bold text-[#F7E0AE]">
+                <div class="gallery-sheen"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 opacity-85 group-hover:opacity-60 transition-opacity duration-500"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-md border border-[#DFB974]/40 text-[10px] font-mono font-bold text-[#F7E0AE]">
                   #0${item.slot} • ${escapeHtml(item.tag)}
                 </span>
-                <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/70 text-[10px] font-semibold text-white/90 opacity-0 group-hover:opacity-100 transition-opacity">
-                  Expand ⤢
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#DFB974]/35 text-[10px] font-semibold text-[#F7E0AE] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  View Full ⤢
                 </span>
               </div>
 
-              <div class="p-3.5 flex items-center justify-between gap-2">
-                <p class="text-xs font-semibold text-slate-200 line-clamp-1" title="${escapeHtml(item.caption)}">
+              <div class="px-4 py-3.5 flex items-center justify-between gap-2 bg-gradient-to-r from-[#13100B] to-[#0E0C08]">
+                <p class="text-xs sm:text-[13px] font-semibold text-slate-100 group-hover:text-[#F7E0AE] transition-colors line-clamp-1" title="${escapeHtml(item.caption)}">
                   ${escapeHtml(item.caption)}
                 </p>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <label class="py-1.5 px-2.5 rounded-lg bg-[#DFB974]/15 hover:bg-[#DFB974]/30 border border-[#DFB974]/40 text-[#F7E0AE] font-bold text-[10px] uppercase tracking-wider cursor-pointer transition-all">
-                    Replace
-                    <input
-                      type="file"
-                      accept="image/*"
-                      data-gallery-slot-idx="${idx}"
-                      class="gallery-browse-input hidden"
-                    />
-                  </label>
-                  ${
-                    hasCustom
-                      ? `<button
-                          type="button"
-                          data-clear-gallery-idx="${idx}"
-                          class="gallery-clear-btn py-1.5 px-2 rounded-lg bg-white/5 hover:bg-rose-500/20 border border-white/10 text-[10px] font-bold text-slate-300 hover:text-rose-300 transition-colors"
-                          title="Restore Default Photo"
-                        >
-                          Reset
-                        </button>`
-                      : ''
-                  }
-                </div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-[#DFB974]/60 shrink-0">
+                  IITD • 26
+                </span>
               </div>
             </div>`;
           })
@@ -2255,50 +2299,6 @@
               SoundFX.playSoftTap();
               openGalleryLightbox(item);
             }
-          });
-        });
-
-        document.querySelectorAll('.gallery-browse-input').forEach((input) => {
-          input.addEventListener('change', (e) => {
-            const file = e.target.files?.[0];
-            const idx = parseInt(input.getAttribute('data-gallery-slot-idx'), 10);
-            if (!file || Number.isNaN(idx)) return;
-
-            const reader = new FileReader();
-            reader.onload = () => {
-              SoundFX.playSoftTap();
-              state.gallery[idx] = {
-                ...state.gallery[idx],
-                customImage: reader.result
-              };
-              saveState();
-              const grid = document.getElementById('photo-gallery-grid');
-              if (grid) {
-                grid.innerHTML = renderGallerySlotsHtml();
-                bindGalleryEvents();
-              }
-              showToast(`Gallery Photo #0${idx + 1} updated!`, 'success');
-            };
-            reader.readAsDataURL(file);
-          });
-        });
-
-        document.querySelectorAll('.gallery-clear-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = parseInt(btn.getAttribute('data-clear-gallery-idx'), 10);
-            if (Number.isNaN(idx)) return;
-            SoundFX.playSoftTap();
-            state.gallery[idx] = {
-              ...state.gallery[idx],
-              customImage: ''
-            };
-            saveState();
-            const grid = document.getElementById('photo-gallery-grid');
-            if (grid) {
-              grid.innerHTML = renderGallerySlotsHtml();
-              bindGalleryEvents();
-            }
-            showToast(`Photo #0${idx + 1} restored.`, 'info');
           });
         });
       }
@@ -2939,14 +2939,14 @@
 
 
       // =========================================================================
-      // SAFE LIVE WIKIPEDIA & COMMONS ENHANCER (ONLY SWAPS IF VERIFIED LOADED)
+      // SAFE LIVE WIKIPEDIA & COMMONS ENHANCER (LOCKED EXACT FILES — NO RANDOM RESULTS)
       // =========================================================================
       function preloadAndVerifyImage(url) {
         return new Promise((resolve) => {
           if (!url) return resolve(null);
           const tester = new Image();
           tester.referrerPolicy = 'no-referrer';
-          const timer = setTimeout(() => resolve(null), 6000);
+          const timer = setTimeout(() => resolve(null), 7000);
           tester.onload = () => {
             clearTimeout(timer);
             resolve(tester.naturalWidth > 80 ? url : null);
@@ -2959,27 +2959,51 @@
         });
       }
 
+      async function resolveExactCommonsFile(fileTitle) {
+        if (!fileTitle) return null;
+        try {
+          const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(
+            fileTitle
+          )}&prop=imageinfo&iiprop=url&iiurlwidth=800&format=json&origin=*`;
+          const res = await fetch(apiUrl);
+          if (!res.ok) return null;
+          const data = await res.json();
+          const pages = Object.values(data?.query?.pages || {});
+          const ii = pages[0]?.imageinfo?.[0];
+          return ii?.thumburl || ii?.url || null;
+        } catch (_e) {
+          return null;
+        }
+      }
+
+      async function resolveWikipediaPageImage(pageTitle) {
+        if (!pageTitle) return null;
+        try {
+          const apiUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(
+            pageTitle
+          )}&prop=pageimages&pithumbsize=800&format=json&origin=*`;
+          const res = await fetch(apiUrl);
+          if (!res.ok) return null;
+          const data = await res.json();
+          const pages = Object.values(data?.query?.pages || {});
+          return pages[0]?.thumbnail?.source || null;
+        } catch (_e) {
+          return null;
+        }
+      }
+
       async function hydrateRealWikipediaPhotos() {
-        // 1. Try loading real Wikipedia portraits via MediaWiki pageimages API (CORS-friendly)
+        // 1. Resolve exact Wikipedia portraits for all 6 Past Speakers
         let speakersChanged = false;
         await Promise.all(
           INITIAL_SPEAKERS.map(async (spk) => {
             if (!spk.wikiTitle) return;
-            try {
-              const apiUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(
-                spk.wikiTitle
-              )}&prop=pageimages&pithumbsize=500&format=json&origin=*`;
-              const res = await fetch(apiUrl);
-              if (!res.ok) return;
-              const data = await res.json();
-              const pages = Object.values(data?.query?.pages || {});
-              const candidate = pages[0]?.thumbnail?.source;
-              const verified = await preloadAndVerifyImage(candidate);
-              if (verified) {
-                spk.photoUrl = verified;
-                speakersChanged = true;
-              }
-            } catch (_e) {}
+            const candidate = await resolveWikipediaPageImage(spk.wikiTitle);
+            const verified = await preloadAndVerifyImage(candidate);
+            if (verified) {
+              spk.photoUrl = verified;
+              speakersChanged = true;
+            }
           })
         );
 
@@ -2987,41 +3011,22 @@
           refreshSpeakerSpotOnly();
         }
 
-        // 2. Try loading real Wikimedia Commons photos for Gallery slots (only swap if verified)
+        // 2. Resolve exact, fixed real photographs for all 9 Gallery slots (never random!)
         let galleryChanged = false;
         await Promise.all(
           (state.gallery || INITIAL_GALLERY).map(async (item, idx) => {
-            if (!item.commonsQuery) return;
-            try {
-              const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype:bitmap+${encodeURIComponent(
-                item.commonsQuery
-              )}&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url|size&iiurlwidth=640&format=json&origin=*`;
-              const res = await fetch(apiUrl);
-              if (!res.ok) return;
-              const data = await res.json();
-              const pages = Object.values(data?.query?.pages || {});
-              const valid = pages.find((p) => {
-                const ii = p?.imageinfo?.[0];
-                const title = (p.title || '').toLowerCase();
-                return (
-                  ii?.thumburl &&
-                  (ii.width || 0) >= 600 &&
-                  !title.includes('logo') &&
-                  !title.includes('icon') &&
-                  !title.includes('map')
-                );
-              }) || pages[0];
-
-              const candidate = valid?.imageinfo?.[0]?.thumburl;
-              const verified = await preloadAndVerifyImage(candidate);
-              if (verified) {
-                state.gallery[idx] = {
-                  ...state.gallery[idx],
-                  photoUrl: verified
-                };
-                galleryChanged = true;
-              }
-            } catch (_e) {}
+            let candidate = await resolveExactCommonsFile(item.commonsFile);
+            if (!candidate && item.wikipediaPage) {
+              candidate = await resolveWikipediaPageImage(item.wikipediaPage);
+            }
+            const verified = await preloadAndVerifyImage(candidate);
+            if (verified) {
+              state.gallery[idx] = {
+                ...state.gallery[idx],
+                photoUrl: verified
+              };
+              galleryChanged = true;
+            }
           })
         );
 
