@@ -210,13 +210,13 @@
         transform: translate3d(0, 0, 0);
       }
       100% {
-        transform: translate3d(-50%, 0, 0);
+        transform: translate3d(-33.333333%, 0, 0);
       }
     }
 
     @keyframes sponsorOrbitReverse {
       0% {
-        transform: translate3d(-50%, 0, 0);
+        transform: translate3d(-33.333333%, 0, 0);
       }
       100% {
         transform: translate3d(0, 0, 0);
@@ -232,20 +232,58 @@
       }
     }
 
-    .sponsor-orbit-track {
-      display: flex;
-      width: max-content;
-      animation: sponsorOrbitForward 32s linear infinite;
-    }
-
+    .sponsor-orbit-track,
     .sponsor-orbit-track-reverse {
       display: flex;
       width: max-content;
-      animation: sponsorOrbitReverse 36s linear infinite;
+      min-width: max-content;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    .sponsor-orbit-track {
+      animation: sponsorOrbitForward 42s linear infinite;
+    }
+
+    .sponsor-orbit-track-reverse {
+      animation: sponsorOrbitReverse 46s linear infinite;
+    }
+
+    @media (max-width: 640px) {
+      .sponsor-orbit-track { animation-duration: 34s; }
+      .sponsor-orbit-track-reverse { animation-duration: 38s; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sponsor-orbit-track,
+      .sponsor-orbit-track-reverse { animation-duration: 120s; }
     }
 
     .orbit-ring-spin {
       animation: slowRingSpin 48s linear infinite;
+    }
+
+    @keyframes speakerCarouselSoftEnter {
+      from { opacity: 0.35; transform: translate3d(0, 12px, 0) scale(0.985); filter: blur(2px); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+    }
+
+    #past-speakers-stage.speaker-carousel-refresh {
+      animation: speakerCarouselSoftEnter 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform, filter;
+    }
+
+    .speaker-card-btn {
+      transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 720ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 500ms ease,
+                  box-shadow 500ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #past-speakers-stage.speaker-carousel-refresh { animation-duration: 1ms; }
+      .speaker-card-btn { transition-duration: 1ms; }
     }
 
     
@@ -1999,7 +2037,11 @@
       function refreshSpeakerSpotOnly() {
         const container = document.getElementById('past-speakers-stage');
         if (!container) return;
+        container.classList.remove('speaker-carousel-refresh');
         container.innerHTML = renderPastSpeakersCarouselHtml();
+        // Restart the transition on each carousel update without delaying the UI.
+        void container.offsetWidth;
+        container.classList.add('speaker-carousel-refresh');
         bindSpeakerCarouselEvents();
       }
 
@@ -2112,7 +2154,7 @@
               data-open-category="${escapeHtml(cat.id)}"
               class="category-card-btn group flex flex-col items-center text-center w-full focus:outline-none"
             >
-              <div class="relative w-full aspect-[4/3] bg-[#090806]/90 border ${pal.border} ${pal.hoverBg} ${pal.glow} transition-all duration-300 flex items-center justify-center group-hover:-translate-y-1">
+              <div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-[#090806]/90 border ${pal.border} ${pal.hoverBg} ${pal.glow} transition-all duration-300 flex items-center justify-center group-hover:-translate-y-1">
                 <div class="transform group-hover:scale-110 transition-transform duration-300">
                   ${renderCategoryWireframeSvg(cat.icon, pal.stroke, 'w-14 h-14 sm:w-20 sm:h-20')}
                 </div>
@@ -2123,9 +2165,6 @@
                       </span>`
                     : ''
                 }
-                <span class="absolute bottom-1.5 right-2 text-[9px] sm:text-[10px] tracking-widest uppercase text-[#DFB974]/70 group-hover:text-[#F7E0AE] transition-colors">
-                  ${count} Creators →
-                </span>
               </div>
               <span class="mt-3 text-xs sm:text-base font-medium tracking-wide ${pal.text} transition-colors leading-snug px-1">
                 ${escapeHtml(cat.title)}
@@ -2141,10 +2180,10 @@
         const firstHalfSponsors = IITD_SPONSORS.slice(0, 6);
         const secondHalfSponsors = IITD_SPONSORS.slice(6);
 
-        const rowOneLoopHtml = [...firstHalfSponsors, ...firstHalfSponsors]
+        const rowOneLoopHtml = [...firstHalfSponsors, ...firstHalfSponsors, ...firstHalfSponsors]
           .map(renderSponsorCard)
           .join('');
-        const rowTwoLoopHtml = [...secondHalfSponsors, ...secondHalfSponsors]
+        const rowTwoLoopHtml = [...secondHalfSponsors, ...secondHalfSponsors, ...secondHalfSponsors]
           .map(renderSponsorCard)
           .join('');
 
@@ -2719,7 +2758,7 @@
           const total = INITIAL_SPEAKERS.length;
           state.activeSpeakerIndex = ((state.activeSpeakerIndex || 0) + 1) % total;
           refreshSpeakerSpotOnly();
-        }, 4500);
+        }, 5200);
       }
 
 
