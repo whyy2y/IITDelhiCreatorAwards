@@ -244,11 +244,6 @@
       animation: sponsorOrbitReverse 36s linear infinite;
     }
 
-    .sponsor-orbit-wrapper:hover .sponsor-orbit-track,
-    .sponsor-orbit-wrapper:hover .sponsor-orbit-track-reverse {
-      animation-play-state: paused;
-    }
-
     .orbit-ring-spin {
       animation: slowRingSpin 48s linear infinite;
     }
@@ -1611,84 +1606,28 @@
       // OFFICIAL BRAND EMBLEM LOGOS FOR IIT DELHI EVENT SPONSORS
       // =========================================================================
       function renderSponsorLogoSvg(sp) {
-        const c = sp.accent || '#F7E0AE';
-        switch (sp.id) {
-          case 'coca-cola':
-            return `<svg viewBox="0 0 176 46" class="h-8 sm:h-9 w-auto" fill="none">
-              <circle cx="23" cy="23" r="16.5" fill="rgba(251,113,133,0.14)" stroke="${c}" stroke-width="1.8" />
-              <path d="M12 24 C17.5 15.5, 28 29, 34 20" stroke="#FFF1F2" stroke-width="2.3" stroke-linecap="round" />
-              <text x="48" y="28" fill="#FFF1F2" font-family="Cinzel, Georgia, serif" font-style="italic" font-weight="800" font-size="16.5" letter-spacing="0.4">Coca-Cola</text>
-            </svg>`;
-          case 'unstop':
-            return `<svg viewBox="0 0 164 46" class="h-8 sm:h-9 w-auto" fill="none">
-              <rect x="7" y="8" width="30" height="30" rx="9" fill="rgba(56,189,248,0.16)" stroke="${c}" stroke-width="1.8" />
-              <path d="M16 16 V25 C16 28.5 18.7 31 22 31 C25.3 31 28 28.5 28 25 V16" stroke="#F0F9FF" stroke-width="2.5" stroke-linecap="round" />
-              <circle cx="28" cy="15" r="2.2" fill="${c}" />
-              <text x="45" y="29" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="17.5" letter-spacing="-0.3">un<tspan fill="${c}">stop</tspan></text>
-            </svg>`;
-          case 'jiosaavn':
-            return `<svg viewBox="0 0 172 46" class="h-8 sm:h-9 w-auto" fill="none">
-              <circle cx="23" cy="23" r="16" fill="rgba(45,212,191,0.15)" stroke="${c}" stroke-width="1.8" />
-              <path d="M16.5 27.5 V18.5 M23 29.5 V15.5 M29.5 26.5 V19.5" stroke="#F0FDFA" stroke-width="2.5" stroke-linecap="round" />
-              <text x="46" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="16">Jio<tspan fill="${c}">Saavn</tspan></text>
-            </svg>`;
-          case 'red-bull':
-            return `<svg viewBox="0 0 168 46" class="h-8 sm:h-9 w-auto" fill="none">
-              <circle cx="23" cy="23" r="15.5" fill="rgba(251,191,36,0.16)" stroke="${c}" stroke-width="1.7" />
-              <path d="M11.5 24 L20.5 19.5 L23 23.5 L14 27 Z M34.5 24 L25.5 19.5 L23 23.5 L32 27 Z" fill="${c}" />
-              <circle cx="23" cy="18.5" r="2" fill="#FFFBEB" />
-              <text x="45" y="28" fill="#FFFBEB" font-family="Inter, sans-serif" font-weight="900" font-size="16.5" letter-spacing="0.5">Red Bull</text>
-            </svg>`;
-          case 'yousta':
-            return `<svg viewBox="0 0 164 46" class="h-8 sm:h-9 w-auto" fill="none">
-              <rect x="7" y="8" width="30" height="30" rx="8" fill="rgba(192,132,252,0.15)" stroke="${c}" stroke-width="1.7" />
-              <polygon points="22,12 25,19.5 32.5,19.5 26.5,24 28.8,31.5 22,27 15.2,31.5 17.5,24 11.5,19.5 19,19.5" fill="${c}" />
-              <text x="45" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="1.6">YOUSTA</text>
-            </svg>`;
-          case 'krafton':
-            return `<svg viewBox="0 0 184 46" class="h-8 sm:h-9 w-auto" fill="none">
-              <polygon points="22,7 35.5,15 35.5,31 22,39 8.5,31 8.5,15" stroke="${c}" stroke-width="1.8" fill="rgba(247,224,174,0.14)" />
-              <path d="M17.5 15.5 V30.5 M17.5 23 L27.5 15.5 M21 20.5 L27.5 30.5" stroke="#FFF3D1" stroke-width="2.2" stroke-linecap="round" />
-              <text x="44" y="28" fill="#F7E0AE" font-family="Inter, sans-serif" font-weight="900" font-size="15" letter-spacing="1.6">KRAFTON</text>
-            </svg>`;
-          case 'spinny':
-            return `<svg viewBox="0 0 160 46" class="h-8 sm:h-9 w-auto" fill="none">
-              <circle cx="23" cy="23" r="15" stroke="${c}" stroke-width="2.2" stroke-dasharray="23 8" />
-              <circle cx="23" cy="23" r="5.5" fill="#FDF2F8" />
-              <text x="46" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="17">Spinny</text>
-            </svg>`;
-          case 'havells':
-            return `<svg viewBox="0 0 166 46" class="h-8 sm:h-9 w-auto" fill="none">
-              <rect x="8" y="8.5" width="29" height="29" rx="5" stroke="${c}" stroke-width="1.8" fill="rgba(248,113,113,0.15)" />
-              <path d="M15.5 15.5 V30.5 M29.5 15.5 V30.5 M15.5 23 H29.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
-              <text x="45" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="16" letter-spacing="1.4">HAVELLS</text>
-            </svg>`;
-          case 'boat':
-            return `<svg viewBox="0 0 150 46" class="h-8 sm:h-9 w-auto" fill="none">
-              <polygon points="23,8 36,34 23,28.5 10,34" stroke="${c}" stroke-width="1.8" fill="rgba(239,68,68,0.2)" />
-              <text x="44" y="29" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="18.5">bo<tspan fill="${c}">A</tspan>t</text>
-            </svg>`;
-          case 'zomato':
-            return `<svg viewBox="0 0 160 46" class="h-8 sm:h-9 w-auto" fill="none">
-              <rect x="8" y="8.5" width="29" height="29" rx="8" fill="rgba(251,146,60,0.18)" stroke="${c}" stroke-width="1.8" />
-              <path d="M14.5 16.5 H30.5 L14.5 29.5 H30.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              <text x="45" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-style="italic" font-weight="900" font-size="17.5">zomato</text>
-            </svg>`;
-          case 'intel':
-            return `<svg viewBox="0 0 150 46" class="h-8 sm:h-9 w-auto" fill="none">
-              <rect x="8" y="8.5" width="29" height="29" rx="6" stroke="${c}" stroke-width="1.8" fill="rgba(96,165,250,0.16)" />
-              <circle cx="22.5" cy="15.5" r="2.2" fill="${c}" />
-              <line x1="22.5" y1="20.5" x2="22.5" y2="30.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
-              <text x="45" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="18.5" letter-spacing="0.4">intel<tspan fill="${c}">.</tspan></text>
-            </svg>`;
-          case 'asus-rog':
-          default:
-            return `<svg viewBox="0 0 176 46" class="h-8 sm:h-9 w-auto" fill="none">
-              <path d="M8 26 C14.5 14, 30 14, 37.5 23.5 C28.5 29, 16.5 29, 8 26 Z" stroke="${c}" stroke-width="1.8" fill="rgba(232,121,249,0.16)" />
-              <circle cx="23.5" cy="21.5" r="2.6" fill="#FFFFFF" />
-              <text x="45" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="15.5" letter-spacing="1.2">ASUS <tspan fill="${c}">ROG</tspan></text>
-            </svg>`;
-        }
+        const brandDomains = {
+          'coca-cola': 'coca-cola.com',
+          'unstop': 'unstop.com',
+          'jiosaavn': 'jiosaavn.com',
+          'red-bull': 'redbull.com',
+          'yousta': 'yousta.com',
+          'krafton': 'krafton.com',
+          'spinny': 'spinny.com',
+          'havells': 'havells.com',
+          'boat': 'boat-lifestyle.com',
+          'zomato': 'zomato.com',
+          'intel': 'intel.com',
+          'asus-rog': 'rog.asus.com'
+        };
+        const domain = brandDomains[sp.id];
+        return `<img
+          src="https://www.google.com/s2/favicons?domain=${domain}&sz=128"
+          alt="${escapeHtml(sp.name)} logo"
+          class="w-14 h-14 sm:w-16 sm:h-16 object-contain"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        />`;
       }
 
       function renderAvatarHtml(nominee, sizeClass = 'w-14 h-14 sm:w-16 sm:h-16') {
@@ -2185,7 +2124,7 @@
                     : ''
                 }
                 <span class="absolute bottom-1.5 right-2 text-[9px] sm:text-[10px] tracking-widest uppercase text-[#DFB974]/70 group-hover:text-[#F7E0AE] transition-colors">
-                  ${count} Nominees →
+                  ${count} Creators →
                 </span>
               </div>
               <span class="mt-3 text-xs sm:text-base font-medium tracking-wide ${pal.text} transition-colors leading-snug px-1">
@@ -2195,13 +2134,8 @@
           })
           .join('');
 
-        const renderSponsorCard = (sp) => `<div class="mx-2.5 sm:mx-3.5 w-56 sm:w-64 shrink-0 rounded-2xl bg-[#110E0A]/90 border border-[#DFB974]/30 hover:border-[#F7E0AE] px-5 py-4 flex flex-col items-center justify-center text-center transition-all hover:scale-105 shadow-lg">
-          <div class="mb-2 flex items-center justify-center">
-            ${renderSponsorLogoSvg(sp)}
-          </div>
-          <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-            ${escapeHtml(sp.tag)}
-          </span>
+        const renderSponsorCard = (sp) => `<div class="mx-2.5 sm:mx-3.5 w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-full bg-[#110E0A]/90 border border-[#DFB974]/30 hover:border-[#F7E0AE] flex items-center justify-center transition-all hover:scale-105 shadow-lg">
+          ${renderSponsorLogoSvg(sp)}
         </div>`;
 
         const firstHalfSponsors = IITD_SPONSORS.slice(0, 6);
