@@ -71,7 +71,6 @@
       100% {
         opacity: 1;
         transform: translateY(0) scale(1);
-        filter: blur(0);
       }
     }
 
@@ -122,24 +121,17 @@
     .reveal-section.is-visible .stagger-item:nth-child(2) { transition-delay: 0.18s; }
     .reveal-section.is-visible .stagger-item:nth-child(3) { transition-delay: 0.28s; }
 
-    /* Live scroll-driven text shadow & gold shimmer */
+    /* Stable Who We Are word reveal: one gentle entrance, no competing scroll transforms. */
     #who-we-are-headline {
-      --scroll-shadow-spread: 14px;
-      --scroll-shadow-alpha: 0.16;
-      --scroll-glide-y: 0px;
-      transform: translate3d(0, var(--scroll-glide-y), 0);
       text-shadow:
-        0 2px var(--scroll-shadow-spread) rgba(223, 185, 116, var(--scroll-shadow-alpha)),
-        0 0 calc(var(--scroll-shadow-spread) * 2.2) rgba(247, 224, 174, calc(var(--scroll-shadow-alpha) * 0.72));
-      transition: transform 0.14s ease-out, text-shadow 0.18s ease-out;
-      will-change: transform, text-shadow;
+        0 2px 14px rgba(223, 185, 116, 0.16),
+        0 0 30px rgba(247, 224, 174, 0.11);
     }
 
     @keyframes wordRiseIn {
       0% {
         opacity: 0;
         transform: translateY(20px) scale(0.96);
-        filter: blur(5px);
       }
       100% {
         opacity: 1;
@@ -156,7 +148,7 @@
 
     .reveal-section.is-visible .who-word {
       animation: wordRiseIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      animation-delay: calc(var(--word-idx, 0) * 42ms);
+      animation-delay: calc(var(--word-idx, 0) * 24ms);
     }
 
     @keyframes goldShimmerSweep {
@@ -210,13 +202,13 @@
         transform: translate3d(0, 0, 0);
       }
       100% {
-        transform: translate3d(-33.333333%, 0, 0);
+        transform: translate3d(-50%, 0, 0);
       }
     }
 
     @keyframes sponsorOrbitReverse {
       0% {
-        transform: translate3d(-33.333333%, 0, 0);
+        transform: translate3d(-50%, 0, 0);
       }
       100% {
         transform: translate3d(0, 0, 0);
@@ -1644,6 +1636,8 @@
       // OFFICIAL BRAND EMBLEM LOGOS FOR IIT DELHI EVENT SPONSORS
       // =========================================================================
       function renderSponsorLogoSvg(sp) {
+        // Vector logo endpoint keeps sponsor marks crisp on high-DPI and large displays.
+        // The favicon fallback is used only if a brand SVG is unavailable.
         const brandDomains = {
           'coca-cola': 'coca-cola.com',
           'unstop': 'unstop.com',
@@ -1658,13 +1652,18 @@
           'intel': 'intel.com',
           'asus-rog': 'rog.asus.com'
         };
-        const domain = brandDomains[sp.id];
+        const domain = brandDomains[sp.id] || '';
+        const vectorLogo = `https://logoapi.sh/${domain}.svg`;
+        const fallbackLogo = `https://www.google.com/s2/favicons?domain=${domain}&sz=256`;
         return `<img
-          src="https://www.google.com/s2/favicons?domain=${domain}&sz=128"
+          src="${vectorLogo}"
+          data-fallback="${fallbackLogo}"
           alt="${escapeHtml(sp.name)} logo"
-          class="w-14 h-14 sm:w-16 sm:h-16 object-contain"
+          class="w-16 h-16 sm:w-[4.5rem] sm:h-[4.5rem] object-contain p-1"
           loading="lazy"
+          decoding="async"
           referrerpolicy="no-referrer"
+          onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src=this.dataset.fallback;this.onerror=null;}"
         />`;
       }
 
@@ -1705,26 +1704,8 @@
       }
 
       // =========================================================================
-      // SCROLL OBSERVER FOR ANIMATED SECTIONS + SCROLL-DRIVEN TEXT SHADOW
+      // SCROLL OBSERVER FOR ANIMATED SECTIONS
       // =========================================================================
-      function updateWhoWeAreScrollShadow() {
-        const headline = document.getElementById('who-we-are-headline');
-        const section = document.getElementById('who-we-are-section');
-        if (!headline || !section) return;
-
-        const rect = section.getBoundingClientRect();
-        const vh = window.innerHeight || 800;
-        const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height * 0.55)));
-
-        const spread = (10 + progress * 24).toFixed(1);
-        const alpha = (0.14 + progress * 0.34).toFixed(3);
-        const glideY = ((0.5 - progress) * 14).toFixed(1);
-
-        headline.style.setProperty('--scroll-shadow-spread', `${spread}px`);
-        headline.style.setProperty('--scroll-shadow-alpha', alpha);
-        headline.style.setProperty('--scroll-glide-y', `${glideY}px`);
-      }
-
       function observeScrollSections() {
         const els = document.querySelectorAll('.reveal-section');
         if (!('IntersectionObserver' in window)) {
@@ -1745,10 +1726,8 @@
           els.forEach((el) => observer.observe(el));
         }
 
-        updateWhoWeAreScrollShadow();
       }
 
-      window.addEventListener('scroll', updateWhoWeAreScrollShadow, { passive: true });
 
       // =========================================================================
       // RENDER HEADER & SOUND TOGGLE
@@ -2177,13 +2156,10 @@
           ${renderSponsorLogoSvg(sp)}
         </div>`;
 
-        const firstHalfSponsors = IITD_SPONSORS.slice(0, 6);
-        const secondHalfSponsors = IITD_SPONSORS.slice(6);
-
-        const rowOneLoopHtml = [...firstHalfSponsors, ...firstHalfSponsors, ...firstHalfSponsors]
-          .map(renderSponsorCard)
-          .join('');
-        const rowTwoLoopHtml = [...secondHalfSponsors, ...secondHalfSponsors, ...secondHalfSponsors]
+        // Keep every sponsor unique within each visible pass. One duplicated set is
+        // enough for a seamless loop and avoids the same logo repeating every few cards.
+        const sponsorSet = [...IITD_SPONSORS];
+        const rowOneLoopHtml = [...sponsorSet, ...sponsorSet]
           .map(renderSponsorCard)
           .join('');
 
@@ -2322,13 +2298,10 @@
               </p>
             </div>
 
-            <!-- Seamless Dual-Row Round Orbital Carousel (Pauses on Hover) -->
-            <div class="sponsor-orbit-wrapper relative z-10 space-y-4 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <!-- Single-row seamless sponsor marquee: all brands appear once per pass -->
+            <div class="sponsor-orbit-wrapper relative z-10 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
               <div class="sponsor-orbit-track">
                 ${rowOneLoopHtml}
-              </div>
-              <div class="sponsor-orbit-track-reverse">
-                ${rowTwoLoopHtml}
               </div>
             </div>
           </section>
