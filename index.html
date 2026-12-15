@@ -626,6 +626,9 @@
         </svg>
         <span>Continue with Google Account</span>
       </button>
+      <p class="mt-3 text-[10px] leading-relaxed text-slate-500">
+        Privacy notice: Google sign-in provides your account identity to verify access. The voting system stores a unique account ID, your selected category and creator, and the vote timestamp to prevent repeat voting. Your email address is not copied into the vote record. Authorized event administrators can access vote records for election integrity and support. Data is stored in Firebase; the event organizer must publish its retention period and privacy contact before public voting opens.
+      </p>
 
       <!-- Instant Gmail Quick-Pass Box -->
       <form id="google-quick-pass-form" class="hidden mt-3.5 p-3.5 rounded-2xl bg-black/75 border border-[#DFB974]/35 space-y-2.5">
@@ -1671,6 +1674,9 @@
       }
 
       function renderAvatarHtml(nominee, sizeClass = 'w-14 h-14 sm:w-16 sm:h-16') {
+        if (nominee.imageUrl) {
+          return `<img src="${escapeHtml(nominee.imageUrl)}" alt="${escapeHtml(nominee.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="${sizeClass} rounded-2xl object-cover bg-black/30 shrink-0" onerror="this.style.display='none';" />`;
+        }
         if (nominee.id === 'cat-gaming-streamer-2026__nom-1' || (nominee.name || '').toLowerCase() === 'graphylive') {
           return `<div class="${sizeClass} rounded-2xl bg-gradient-to-br from-[#9146FF] via-[#4C1D95] to-[#0B0716] flex flex-col items-center justify-center relative overflow-hidden shrink-0 select-none">
             <span class="absolute top-1 right-1 px-1 py-0.2 bg-rose-600 text-[7px] font-black text-white rounded">LIVE</span>
@@ -2608,7 +2614,18 @@
       // Narrow bridge used by the Firebase module; no credentials or trusted data live in localStorage.
       window.getAwardNominees = () => state.nominees.map((n) => ({ ...n }));
       window.getInitialAwardNominees = () => buildInitialNominees().map((n) => ({ ...n }));
-      window.applyFirebaseAwardState = (profile, voteMap, countMap) => {
+      window.applyFirebaseNomineeOverrides = (overrides) => {
+        const safe = overrides || {};
+        state.nominees = state.nominees.map((n) => safe[n.id] ? {
+          ...n,
+          name: typeof safe[n.id].name === 'string' ? safe[n.id].name : n.name,
+          handle: typeof safe[n.id].handle === 'string' ? safe[n.id].handle : n.handle,
+          platform: typeof safe[n.id].platform === 'string' ? safe[n.id].platform : n.platform,
+          imageUrl: typeof safe[n.id].imageUrl === 'string' ? safe[n.id].imageUrl : ''
+        } : n);
+        renderAll();
+      };
+      window.applyFirebaseAwardState = (profile, voteMap, countMap, deferPendingVote = false) => {
         state.voterProfile = profile ? {
           uid: profile.uid,
           displayName: profile.displayName || 'Google Voter',
@@ -2625,7 +2642,7 @@
         }
         closeAuthModal();
         renderAll();
-        if (pendingVoteNomineeId && profile) {
+        if (!deferPendingVote && pendingVoteNomineeId && profile) {
           const pending = state.nominees.find((n) => n.id === pendingVoteNomineeId);
           pendingVoteNomineeId = null;
           if (pending) castVote(pending);
@@ -2825,9 +2842,11 @@
       window.addEventListener('DOMContentLoaded', () => {
         bindEvents();
         initCampusMotionCanvas();
-        prewarmAllRealImages();
+        // Avoid downloading the entire photo pool during first paint.
         renderAll(true);
-        hydrateRealWikipediaPhotos();
+        const idleHydration = () => hydrateRealWikipediaPhotos();
+        if ('requestIdleCallback' in window) requestIdleCallback(idleHydration, { timeout: 5000 });
+        else setTimeout(idleHydration, 3500);
       });
     })();
   </script>
@@ -2837,11 +2856,11 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js';
     import {
       getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
-      getRedirectResult, onAuthStateChanged, signOut
+      getRedirectResult, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence
     } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js';
     import {
       getFirestore, collection, doc, getDoc, getDocs, query, where,
-      runTransaction, writeBatch, serverTimestamp
+      runTransaction, writeBatch, serverTimestamp, setDoc, limit, orderBy
     } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js';
 
     const firebaseConfig = {
@@ -2885,19 +2904,18 @@
 
     async function seedMissingCountsForAdmin() {
       const baseline = window.getInitialAwardNominees?.() || [];
+      const existingSnap = await getDocs(collection(db, 'nomineeCounts'));
+      const existing = new Set(existingSnap.docs.map((d) => d.id));
       const batch = writeBatch(db);
       let writes = 0;
       for (const nominee of baseline) {
-        const ref = countRef(nominee.id);
-        const existing = await getDoc(ref);
-        if (!existing.exists()) {
-          batch.set(ref, {
-            totalVotes: Math.max(0, Number(nominee.votes) || 0),
-            updatedAt: serverTimestamp(),
-            seededBy: activeUser.uid
-          });
-          writes++;
-        }
+        if (existing.has(nominee.id)) continue;
+        batch.set(countRef(nominee.id), {
+          totalVotes: Math.max(0, Number(nominee.votes) || 0),
+          updatedAt: serverTimestamp(),
+          seededBy: activeUser.uid
+        });
+        writes++;
       }
       if (writes) await batch.commit();
     }
@@ -2907,41 +2925,141 @@
       if (!panel) {
         panel = document.createElement('div');
         panel.id = 'firebase-admin-panel';
-        panel.className = 'fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md';
+        panel.className = 'fixed inset-0 z-[120] hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md';
         panel.innerHTML = `
-          <section class="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#110F0C] border border-[#DFB974]/50 p-5 sm:p-7 shadow-2xl">
-            <div class="flex items-start justify-between gap-4 mb-5">
+          <section class="w-full max-w-4xl max-h-[94vh] overflow-hidden rounded-3xl bg-[#110F0C] border border-[#DFB974]/50 shadow-2xl flex flex-col">
+            <header class="flex items-start justify-between gap-4 p-5 sm:p-7 border-b border-white/10">
               <div><p class="text-[10px] uppercase tracking-[.22em] text-[#DFB974] font-bold">Restricted access</p>
-              <h2 class="text-2xl font-black text-white mt-1">Creator Awards Admin</h2>
-              <p class="text-xs text-slate-400 mt-1">Signed in as ${ADMIN_EMAIL}. All count changes are recorded in an audit log.</p></div>
+              <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Creator Awards Admin</h2>
+              <p class="text-xs text-slate-400 mt-1">Signed in as ${ADMIN_EMAIL}</p></div>
               <button id="close-firebase-admin" class="text-slate-400 hover:text-white text-2xl" aria-label="Close admin panel">×</button>
-            </div>
-            <div class="space-y-3">
-              <label class="block text-[11px] uppercase tracking-wider font-bold text-slate-400">Creator / nominee</label>
-              <select id="admin-nominee" class="w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3"></select>
-              <div class="grid grid-cols-2 gap-3">
-                <div><label class="block text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-1">Change by</label>
-                  <input id="admin-delta" type="number" step="1" value="1" min="1" class="w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3" /></div>
-                <div><label class="block text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-1">Action</label>
-                  <select id="admin-direction" class="w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3"><option value="1">Increase</option><option value="-1">Decrease</option></select></div>
+            </header>
+            <nav class="flex gap-2 px-4 sm:px-6 py-3 border-b border-white/10 overflow-x-auto">
+              <button data-admin-tab="overview" class="admin-tab rounded-xl px-4 py-2 text-xs font-bold bg-[#DFB974] text-black whitespace-nowrap">Overview</button>
+              <button data-admin-tab="creators" class="admin-tab rounded-xl px-4 py-2 text-xs font-bold bg-white/5 text-slate-300 whitespace-nowrap">Creators</button>
+              <button data-admin-tab="votes" class="admin-tab rounded-xl px-4 py-2 text-xs font-bold bg-white/5 text-slate-300 whitespace-nowrap">Vote management</button>
+              <button data-admin-tab="activity" class="admin-tab rounded-xl px-4 py-2 text-xs font-bold bg-white/5 text-slate-300 whitespace-nowrap">Activity log</button>
+            </nav>
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+              <div data-admin-view="overview" class="admin-view grid sm:grid-cols-3 gap-3">
+                <div class="rounded-2xl bg-white/[.04] border border-white/10 p-4"><p class="text-xs text-slate-400">Creators</p><p id="admin-stat-creators" class="text-2xl font-black text-white mt-1">—</p></div>
+                <div class="rounded-2xl bg-white/[.04] border border-white/10 p-4"><p class="text-xs text-slate-400">Categories</p><p id="admin-stat-categories" class="text-2xl font-black text-white mt-1">—</p></div>
+                <div class="rounded-2xl bg-white/[.04] border border-white/10 p-4"><p class="text-xs text-slate-400">Visible votes</p><p id="admin-stat-votes" class="text-2xl font-black text-white mt-1">—</p></div>
+                <p class="sm:col-span-3 text-xs text-slate-400">Creator identity fields can be edited without changing stable creator IDs or deleting voter records.</p>
               </div>
-              <div><label class="block text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-1">Reason (required)</label>
-                <input id="admin-reason" maxlength="240" placeholder="Reason for this correction" class="w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3" /></div>
-              <button id="admin-apply-adjustment" class="w-full rounded-xl py-3 bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 font-black">Apply audited adjustment</button>
-              <p id="admin-current-count" class="text-center text-sm text-[#F7E0AE]"></p>
-              <p class="text-[11px] leading-relaxed text-slate-500">This changes the displayed tally only. Original voter records remain immutable and are not removed.</p>
+              <div data-admin-view="creators" class="admin-view hidden space-y-3">
+                <label class="block text-[11px] uppercase tracking-wider font-bold text-slate-400">Choose creator</label>
+                <select id="admin-edit-nominee" class="w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3"></select>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <label class="text-xs text-slate-400">Display name<input id="admin-edit-name" maxlength="80" class="mt-1 w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3"></label>
+                  <label class="text-xs text-slate-400">Handle<input id="admin-edit-handle" maxlength="80" class="mt-1 w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3"></label>
+                  <label class="text-xs text-slate-400">Platform<input id="admin-edit-platform" maxlength="30" class="mt-1 w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3"></label>
+                  <label class="text-xs text-slate-400">Image URL (optional)<input id="admin-edit-image" type="url" maxlength="1000" placeholder="https://..." class="mt-1 w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3"></label>
+                </div>
+                <button id="admin-save-creator" class="w-full rounded-xl py-3 bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 font-black">Save creator details</button>
+                <p class="text-[11px] text-slate-500">Only display details change. Creator ID, category ID, votes and existing voter records remain unchanged.</p>
+              </div>
+              <div data-admin-view="votes" class="admin-view hidden space-y-3">
+                <label class="block text-[11px] uppercase tracking-wider font-bold text-slate-400">Creator / nominee</label>
+                <select id="admin-nominee" class="w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3"></select>
+                <div class="grid grid-cols-2 gap-3">
+                  <div><label class="block text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-1">Change by</label><input id="admin-delta" type="number" step="1" value="1" min="1" class="w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3" /></div>
+                  <div><label class="block text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-1">Action</label><select id="admin-direction" class="w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3"><option value="1">Increase</option><option value="-1">Decrease</option></select></div>
+                </div>
+                <div><label class="block text-[11px] uppercase tracking-wider font-bold text-slate-400 mb-1">Reason (required)</label><input id="admin-reason" maxlength="240" placeholder="Reason for this correction" class="w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3" /></div>
+                <button id="admin-apply-adjustment" class="w-full rounded-xl py-3 bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950 font-black">Apply audited adjustment</button>
+                <p id="admin-current-count" class="text-center text-sm text-[#F7E0AE]"></p>
+                <p class="text-[11px] leading-relaxed text-slate-500">This changes the tally only. Original voter records remain immutable and are not removed.</p>
+              </div>
+              <div data-admin-view="activity" class="admin-view hidden space-y-2"><div class="flex items-center justify-between gap-3"><h3 class="text-white font-bold">Recent admin changes</h3><button id="admin-refresh-activity" class="text-xs text-[#DFB974]">Refresh</button></div><div id="admin-activity-list" class="space-y-2 text-xs text-slate-300">Loading activity…</div></div>
             </div>
           </section>`;
         document.body.appendChild(panel);
         panel.querySelector('#close-firebase-admin').addEventListener('click', () => panel.classList.add('hidden'));
         panel.querySelector('#admin-nominee').addEventListener('change', updateAdminCountLabel);
         panel.querySelector('#admin-apply-adjustment').addEventListener('click', applyAdminAdjustment);
+        panel.querySelector('#admin-edit-nominee').addEventListener('change', loadCreatorEditor);
+        panel.querySelector('#admin-save-creator').addEventListener('click', saveCreatorEditor);
+        panel.querySelector('#admin-refresh-activity').addEventListener('click', loadAdminActivity);
+        panel.querySelectorAll('[data-admin-tab]').forEach((btn) => btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab)));
       }
-      const select = panel.querySelector('#admin-nominee');
       const nominees = window.getAwardNominees?.() || [];
-      select.innerHTML = nominees.map((n) => `<option value="${String(n.id).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">${String(n.name).replace(/&/g,'&amp;').replace(/</g,'&lt;')} — ${String(n.handle || '')}</option>`).join('');
+      const options = nominees.map((n) => `<option value="${escapeHtml(n.id)}">${escapeHtml(n.name)} — ${escapeHtml(n.handle || '')}</option>`).join('');
+      panel.querySelector('#admin-nominee').innerHTML = options;
+      panel.querySelector('#admin-edit-nominee').innerHTML = options;
+      const counts = nominees.reduce((a,n)=>a+(Number(n.votes)||0),0);
+      panel.querySelector('#admin-stat-creators').textContent = String(nominees.length);
+      panel.querySelector('#admin-stat-categories').textContent = String(new Set(nominees.map(n=>n.categoryId)).size);
+      panel.querySelector('#admin-stat-votes').textContent = counts.toLocaleString();
       panel.classList.remove('hidden'); panel.classList.add('flex');
+      loadCreatorEditor();
       updateAdminCountLabel();
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('#firebase-admin-panel [data-admin-view]').forEach((view) => view.classList.toggle('hidden', view.dataset.adminView !== tab));
+      document.querySelectorAll('#firebase-admin-panel [data-admin-tab]').forEach((btn) => {
+        const active = btn.dataset.adminTab === tab;
+        btn.className = `admin-tab rounded-xl px-4 py-2 text-xs font-bold whitespace-nowrap ${active ? 'bg-[#DFB974] text-black' : 'bg-white/5 text-slate-300'}`;
+      });
+      if (tab === 'activity') loadAdminActivity();
+    }
+
+    function loadCreatorEditor() {
+      const id = document.getElementById('admin-edit-nominee')?.value;
+      const nominee = (window.getAwardNominees?.() || []).find((n) => n.id === id);
+      if (!nominee) return;
+      document.getElementById('admin-edit-name').value = nominee.name || '';
+      document.getElementById('admin-edit-handle').value = nominee.handle || '';
+      document.getElementById('admin-edit-platform').value = nominee.platform || '';
+      document.getElementById('admin-edit-image').value = nominee.imageUrl || '';
+    }
+
+    async function saveCreatorEditor() {
+      if (!activeUser || !isAdmin) return;
+      const id = document.getElementById('admin-edit-nominee').value;
+      const original = (window.getAwardNominees?.() || []).find((n) => n.id === id);
+      const name = document.getElementById('admin-edit-name').value.trim();
+      const handle = document.getElementById('admin-edit-handle').value.trim();
+      const platform = document.getElementById('admin-edit-platform').value.trim();
+      const imageUrl = document.getElementById('admin-edit-image').value.trim();
+      if (!original || !name || !handle || !platform || (imageUrl && !/^https:\/\//i.test(imageUrl))) {
+        window.showAwardToast?.('Enter a name, handle, platform and a valid HTTPS image URL.', 'error'); return;
+      }
+      try {
+        await setDoc(doc(db, 'nomineeProfiles', id), {
+          name, handle, platform, imageUrl,
+          categoryId: original.categoryId,
+          updatedAt: serverTimestamp(),
+          updatedBy: activeUser.uid
+        }, { merge: true });
+        const updated = {};
+        updated[id] = { name, handle, platform, imageUrl };
+        window.applyFirebaseNomineeOverrides?.(updated);
+        window.showAwardToast?.('Creator details saved.', 'success');
+      } catch (error) {
+        console.error('Creator update failed:', error);
+        window.showAwardToast?.(error.message || 'Could not save creator details. Check Firestore rules.', 'error');
+      }
+    }
+
+    async function loadAdminActivity() {
+      if (!activeUser || !isAdmin) return;
+      const target = document.getElementById('admin-activity-list');
+      if (!target) return;
+      target.textContent = 'Loading activity…';
+      try {
+        const snap = await getDocs(query(collection(db, 'adminAdjustments'), orderBy('createdAt','desc'), limit(30)));
+        if (snap.empty) { target.textContent = 'No admin changes recorded yet.'; return; }
+        target.innerHTML = snap.docs.map((d) => {
+          const a = d.data();
+          const date = a.createdAt?.toDate ? a.createdAt.toDate().toLocaleString() : 'Recent';
+          const nominee = (window.getAwardNominees?.() || []).find(n=>n.id===a.nomineeId);
+          return `<div class="rounded-xl bg-white/[.04] border border-white/10 p-3"><div class="flex justify-between gap-3"><strong class="text-white">${escapeHtml(nominee?.name || a.nomineeId)}</strong><span class="${a.delta>=0?'text-emerald-300':'text-rose-300'} font-bold">${a.delta>0?'+':''}${Number(a.delta)||0}</span></div><p class="text-slate-400 mt-1">${escapeHtml(a.reason || '')}</p><p class="text-slate-500 mt-1">${escapeHtml(date)}</p></div>`;
+        }).join('');
+      } catch (error) {
+        target.textContent = 'Could not load activity. Check adminAdjustments read rules.';
+      }
     }
 
     function updateAdminCountLabel() {
@@ -2991,16 +3109,21 @@
     }
 
     window.firebaseGoogleSignIn = async () => {
+      const button = document.getElementById('google-continue-btn');
+      if (button) { button.disabled = true; button.dataset.originalText ||= button.textContent; button.textContent = 'Connecting to Google…'; }
       try {
+        await setPersistence(auth, browserLocalPersistence);
         await signInWithPopup(auth, provider);
       } catch (error) {
         if (['auth/popup-blocked','auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(error.code)) {
-          await signInWithRedirect(auth, provider);
-          return;
+          try { await signInWithRedirect(auth, provider); return; }
+          catch (redirectError) { error = redirectError; }
         }
         window.showAwardToast?.(error.code === 'auth/unauthorized-domain'
           ? 'Add whyy2y.github.io to Firebase Authentication > Settings > Authorized domains.'
           : `Google sign-in failed: ${error.message}`, 'error');
+      } finally {
+        if (button) { button.disabled = false; button.textContent = button.dataset.originalText || 'Continue with Google'; }
       }
     };
     window.firebaseGoogleSignOut = () => signOut(auth);
@@ -3018,7 +3141,6 @@
           const nextTotal = (Number(countSnap.data().totalVotes) || 0) + 1;
           tx.set(vRef, {
             uid: activeUser.uid,
-            email: activeUser.email || null,
             categoryId: nominee.categoryId,
             nomineeId: nominee.id,
             createdAt: serverTimestamp()
@@ -3038,7 +3160,10 @@
       }
     };
 
-    getRedirectResult(auth).catch((error) => console.error('Google redirect result:', error));
+    getRedirectResult(auth).catch((error) => {
+      console.error('Google redirect result:', error);
+      window.showAwardToast?.('Google sign-in redirect failed. Please try again.', 'error');
+    });
     onAuthStateChanged(auth, async (user) => {
       activeUser = user || null;
       isAdmin = Boolean(user && user.emailVerified && user.email?.toLowerCase() === ADMIN_EMAIL);
@@ -3047,10 +3172,17 @@
         document.getElementById('firebase-admin-panel')?.classList.add('hidden');
         return;
       }
+      // Show authenticated account immediately; do not hide the login state while Firestore loads.
+      const profile = { uid: user.uid, displayName: user.displayName, email: user.email, photoURL: user.photoURL };
+      window.applyFirebaseAwardState?.(profile, {}, null, true);
       try {
         if (isAdmin) await seedMissingCountsForAdmin();
-        const [votes, counts] = await Promise.all([readMyVotes(user), readCounts()]);
-        const profile = { uid: user.uid, displayName: user.displayName, email: user.email, photoURL: user.photoURL };
+        const [votes, counts, profileSnap] = await Promise.all([
+          readMyVotes(user), readCounts(), getDocs(collection(db, 'nomineeProfiles'))
+        ]);
+        const overrides = {};
+        profileSnap.forEach((d) => { overrides[d.id] = d.data(); });
+        window.applyFirebaseNomineeOverrides?.(overrides);
         window.applyFirebaseAwardState?.(profile, votes, counts);
         if (isAdmin) showAdminPanel();
         else document.getElementById('firebase-admin-panel')?.classList.add('hidden');
@@ -3058,9 +3190,10 @@
         else if (user.email?.toLowerCase() === ADMIN_EMAIL) window.showAwardToast?.('Admin email must be Google-verified before admin access.', 'error');
       } catch (error) {
         console.error('Cloud voting state load failed:', error);
-        window.showAwardToast?.('Could not load secure voting data. Check Firestore setup/rules.', 'error');
+        window.showAwardToast?.('You are signed in, but cloud voting data could not load. Check Firestore rules/network.', 'error');
       }
     });
+
   </script>
 </body>
 </html>
