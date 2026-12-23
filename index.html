@@ -1060,174 +1060,126 @@
         }
       ];
 
-      // 8 Streamers per category (128 total) across Twitch, YouTube, and Kick
+      // Curated nominees: only public Indian creator accounts that could be
+      // matched to their own platform profiles during the December 2026 review.
+      // Slot positions remain stable so existing nominee IDs and vote documents
+      // continue to map to the same slot (Option 2). Empty slots are intentionally
+      // omitted rather than filled with unverified or fictional creators.
+      const NOMINEE_DIRECTORY_VERSION = '2026-12-final';
       function buildInitialNominees() {
+        // Creator directory refresh only. Existing slot IDs and their vote totals
+        // are retained; newly added slots start at zero. No creator is repeated.
         const map = {
           'cat-gaming-streamer-2026': [
-            ['Graphylive', '@graphylive', 'Twitch', 15420],
-            ['ShadowViper', '@ShadowViperLive', 'YouTube', 13680],
-            ['KairoPlays', '@KairoKick', 'Kick', 12490],
-            ['NovaStrike', '@NovaStrikeFPS', 'YouTube', 10820],
-            ['ZexyClutch', '@ZexyClutch', 'Twitch', 9540],
-            ['VexxLIVE', '@VexxKickGG', 'Kick', 8810],
-            ['BlazeFrag', '@BlazeFragTV', 'Twitch', 7950],
-            ['VortexAce', '@VortexAceLive', 'YouTube', 7020]
+            ['Graphylive', '@graphylive', 'Twitch', 15420, 'https://unavatar.io/twitch/graphylive'],
+            ['Anish Max', '@anishmax', 'YouTube', 13680, 'https://unavatar.io/youtube/@anishmax'],
+            ['WANTED GaminG', 'UCOgaAtQ3_mDw9w4QASeLWHw', 'YouTube', 12490, 'https://unavatar.io/youtube/UCOgaAtQ3_mDw9w4QASeLWHw'],
+            ['YRG GAMING', '@YrgOp', 'Kick', 0, 'https://unavatar.io/kick/YrgOp'],
+            ['Prashant is Live', '@prashantislivee', 'YouTube', 0, 'https://unavatar.io/youtube/@prashantislivee'],
+            ['Robo49', '@robo49', 'YouTube', 0, 'https://unavatar.io/youtube/@robo49'],
+            ['Just Another Gaming Site', '@jagsin', 'YouTube', 0, 'https://unavatar.io/youtube/@jagsin'],
+            ['BlazeMG', '@Blaze-MG-Gaming', 'YouTube', 0, 'https://unavatar.io/youtube/@Blaze-MG-Gaming']
           ],
-          'cat-irl-streamer-2026': [
-            ['Rohan Roams', '@RohanIRL', 'YouTube', 12840],
-            ['StreetPulse', '@StreetPulseKick', 'Kick', 11520],
-            ['Kabir On Wheels', '@KabirMotoIRL', 'YouTube', 10190],
-            ['DesiNomadLive', '@DesiNomad', 'Kick', 9140],
-            ['NightWalksTV', '@NightWalksIRL', 'Twitch', 7890],
-            ['MetroVibes', '@MetroVibesLive', 'Twitch', 6940],
-            ['BackpackYash', '@BackpackYash', 'YouTube', 6120],
-            ['UrbanDrift', '@UrbanDriftKick', 'Kick', 5310]
-          ],
+          'cat-irl-streamer-2026': [],
           'cat-reaction-streamer-2026': [
-            ['ReactKingDev', '@ReactKingDev', 'YouTube', 14120],
-            ['ClipMasterZ', '@ClipMasterKick', 'Kick', 12390],
-            ['AaravReacts', '@AaravReactsLive', 'YouTube', 11080],
-            ['MemeBunker', '@MemeBunkerTV', 'Twitch', 9640],
-            ['HypeWatch', '@HypeWatchKick', 'Kick', 8520],
-            ['NoFilterSid', '@NoFilterSid', 'YouTube', 7690],
-            ['StreamRadar', '@StreamRadar', 'Twitch', 6740],
-            ['KaranTakes', '@KaranTakesYT', 'YouTube', 5980]
+            ['Mazhar Reacts', '@mazharreacts', 'YouTube', 14120, 'https://unavatar.io/youtube/@mazharreacts'],
+            ['Poonam And Deb Reaction', '@PoonamAndDeb', 'YouTube', 12390, 'https://unavatar.io/youtube/@PoonamAndDeb'],
+            ['Suraj Kumar Reacts', '@SurajKumarReacts', 'YouTube', 0, 'https://unavatar.io/youtube/@SurajKumarReacts'],
+            ['Gaurav reaction', 'UCbhr23ENAxuvDTF5skMr4yA', 'YouTube', 0, 'https://unavatar.io/youtube/UCbhr23ENAxuvDTF5skMr4yA'],
+            ['Reaction By Jaishree', '@himanshujaya', 'YouTube', 0, 'https://unavatar.io/youtube/@himanshujaya']
           ],
           'cat-female-streamer-2026': [
-            ['Zara Uncut', '@ZaraStreams', 'Twitch', 14560],
-            ['AnanyaLive', '@AnanyaStreams', 'YouTube', 13120],
-            ['KiaraVibes', '@KiaraKickTV', 'Kick', 11640],
-            ['MeeraOnAir', '@MeeraOnAir', 'YouTube', 10230],
-            ['SanaStarlight', '@SanaStarlight', 'Twitch', 8910],
-            ['RiyaGlow', '@RiyaGlowKick', 'Kick', 7840],
-            ['TaraBuzz', '@TaraBuzzTV', 'Twitch', 7020],
-            ['NishaWave', '@NishaWave', 'YouTube', 6290]
+            ['Geetini', '@geetini', 'YouTube', 14560, 'https://unavatar.io/youtube/@geetini'],
+            ['Kaira', '@KairaGaming', 'YouTube', 13120, 'https://unavatar.io/youtube/@KairaGaming']
           ],
           'cat-female-gaming-2026': [
-            ['ValkyrieRia', '@ValkyrieRiaFPS', 'Twitch', 13920],
-            ['NyxQueen', '@NyxQueenGaming', 'YouTube', 12680],
-            ['KavyaClutch', '@KavyaKickFPS', 'Kick', 11140],
-            ['LunaSniper', '@LunaSniperTV', 'Twitch', 9840],
-            ['MiraFrag', '@MiraFragKick', 'Kick', 8620],
-            ['SimranPlays', '@SimranPlaysYT', 'YouTube', 7750],
-            ['AriaPixel', '@AriaPixelGG', 'Twitch', 6910],
-            ['DiyaRush', '@DiyaRushGaming', 'YouTube', 6140]
+            ['Meow16K', '@Meow16k', 'YouTube', 13920, 'https://unavatar.io/youtube/@Meow16k'],
+            ['NoobPaRi', 'UCb1z2jYV3eCjBE2b7MWwwTQ', 'YouTube', 0, 'https://unavatar.io/youtube/UCb1z2jYV3eCjBE2b7MWwwTQ'],
+            ['Meghana Mishra', '@ig_missmegs', 'YouTube', 0, 'https://unavatar.io/youtube/@ig_missmegs']
           ],
-          'cat-just-chatting-2026': [
-            ['MidnightSam', '@MidnightSamLive', 'Twitch', 13450],
-            ['ChaiWithVikram', '@ChaiWithVikram', 'YouTube', 12180],
-            ['TalksWithNeha', '@TalksWithNeha', 'Kick', 10720],
-            ['LoungeBoyAdi', '@LoungeBoyAdi', 'YouTube', 9480],
-            ['LateNightKunal', '@LateNightKick', 'Kick', 8390],
-            ['BanterClub', '@BanterClubLive', 'YouTube', 7540],
-            ['RheaUnplugged', '@RheaUnplugged', 'Twitch', 6720],
-            ['VibeCheckDev', '@VibeCheckDev', 'Twitch', 5910]
-          ],
+          'cat-just-chatting-2026': [],
           'cat-lifestyle-2026': [
-            ['AryanFitLife', '@AryanFitLife', 'YouTube', 13190],
-            ['SiaAesthetics', '@SiaAesthetics', 'YouTube', 11840],
-            ['KabirHustle', '@KabirKickLife', 'Kick', 10450],
-            ['MayaDaily', '@MayaDailyVlogs', 'Twitch', 9310],
-            ['ZenWithDev', '@ZenWithDev', 'YouTube', 8420],
-            ['FitNikhil', '@FitNikhilLive', 'Kick', 7590],
-            ['TaraLuxe', '@TaraLuxeTV', 'Twitch', 6740],
-            ['RohanStudio', '@RohanStudioYT', 'YouTube', 6020]
+            ['Khushi Das Vlogs', '@khushidasvlogsyt', 'YouTube', 0, 'https://unavatar.io/youtube/@khushidasvlogsyt'],
+            ['Divyanshu Diaries', '@divyanshudiaries', 'YouTube', 0, 'https://unavatar.io/youtube/@divyanshudiaries'],
+            ['Nitin Singh Daily Vlogs', '@nitinsinghdailyvlogs', 'YouTube', 0, 'https://unavatar.io/youtube/@nitinsinghdailyvlogs'],
+            ['AADHYA GUPTA', '@aadhyaguptavlogs', 'YouTube', 0, 'https://unavatar.io/youtube/@aadhyaguptavlogs'],
+            ['Snehal Mishra', '@snehalmishra', 'YouTube', 0, 'https://unavatar.io/youtube/@snehalmishra'],
+            ['Shivani Karnica', '@shivani_karnica', 'YouTube', 0, 'https://unavatar.io/youtube/@shivani_karnica'],
+            ['Sukanya daily life style', '@sukanyadailifestyle', 'YouTube', 0, 'https://unavatar.io/youtube/@sukanyadailifestyle'],
+            ['Ajay Manisha Vlog', '@ajaymanishavlog', 'YouTube', 0, 'https://unavatar.io/youtube/@ajaymanishavlog']
           ],
           'cat-comedy-2026': [
-            ['BakchodBilla', '@BakchodBillaLive', 'YouTube', 14380],
-            ['RoastMasterJay', '@RoastMasterKick', 'Kick', 12990],
-            ['ComedyKaran', '@ComedyKaran', 'Twitch', 11620],
-            ['HasyaClub', '@HasyaClubYT', 'YouTube', 10110],
-            ['PranksterAdi', '@PranksterKick', 'Kick', 8870],
-            ['LolWithAnkit', '@LolWithAnkit', 'Twitch', 7920],
-            ['SkitQueenRia', '@SkitQueenRia', 'YouTube', 7110],
-            ['TrollKingOP', '@TrollKingKick', 'Kick', 6240]
+            ['Dev Malhotra', '@DevMalhotracomedy', 'YouTube', 14380, 'https://unavatar.io/youtube/@DevMalhotracomedy'],
+            ['Sapan Verma', '@sapanv', 'YouTube', 0, 'https://unavatar.io/youtube/@sapanv'],
+            ['Srijan Kaushik', '@srijan.kaushik', 'YouTube', 0, 'https://unavatar.io/youtube/@srijan.kaushik'],
+            ['Rohan Gujral', '@rohangujral', 'YouTube', 0, 'https://unavatar.io/youtube/@rohangujral'],
+            ['Joel Dsouza', 'UC9F4aovuPZFPk5C4iRKgm_A', 'YouTube', 0, 'https://unavatar.io/youtube/UC9F4aovuPZFPk5C4iRKgm_A'],
+            ['Vishal Tyagi', '@vishaltyagicomedy', 'YouTube', 0, 'https://unavatar.io/youtube/@vishaltyagicomedy'],
+            ['Vishal Jadon', '@vish_jd', 'YouTube', 0, 'https://unavatar.io/youtube/@vish_jd'],
+            ['Comedy Crackerz', '@comedycrackerz89', 'YouTube', 0, 'https://unavatar.io/youtube/@comedycrackerz89']
           ],
           'cat-music-2026': [
-            ['DJ NeonPulse', '@DJNeonPulse', 'Twitch', 13720],
-            ['AaravBeats', '@AaravBeatsKick', 'Kick', 12410],
-            ['RiyaVocals', '@RiyaVocalsLive', 'YouTube', 11090],
-            ['BassDropSid', '@BassDropSid', 'Twitch', 9740],
-            ['LoFiKabir', '@LoFiKabirYT', 'YouTube', 8610],
-            ['FreestyleZed', '@FreestyleKick', 'Kick', 7820],
-            ['SynthWaveTara', '@SynthWaveTara', 'Twitch', 6980],
-            ['DesiDropz', '@DesiDropzLive', 'YouTube', 6110]
+            ['Peiyush Sharma', '@peiyushsharma', 'YouTube', 13720, 'https://unavatar.io/youtube/@peiyushsharma'],
+            ['Sumit Rajwanshi', '@sumitrajwanshi', 'YouTube', 12410, 'https://unavatar.io/youtube/@sumitrajwanshi'],
+            ['Donbeatz', '@Donbeatzzz', 'YouTube', 0, 'https://unavatar.io/youtube/@Donbeatzzz'],
+            ['ProdbySoundScape', '@prodbysoundscape', 'YouTube', 0, 'https://unavatar.io/youtube/@prodbysoundscape'],
+            ['Dheeraj Bangari Beatz', 'UCS64Pn9O3fA1AKWezqR1nJQ', 'YouTube', 0, 'https://unavatar.io/youtube/UCS64Pn9O3fA1AKWezqR1nJQ'],
+            ['Kurfaat Records', '@KurFaatRecords', 'YouTube', 0, 'https://unavatar.io/youtube/@KurFaatRecords'],
+            ['Shubhadip Dey', '@shubhadipdey', 'YouTube', 0, 'https://unavatar.io/youtube/@shubhadipdey'],
+            ['Bittu Singh', '@bittusingh-official1', 'YouTube', 0, 'https://unavatar.io/youtube/@bittusingh-official1']
           ],
-          'cat-esports-2026': [
-            ['ClutchKingIN', '@ClutchKingPro', 'YouTube', 14920],
-            ['ReaperIGL', '@ReaperKickPro', 'Kick', 13480],
-            ['PhantomAim', '@PhantomAimGG', 'Twitch', 12150],
-            ['SnipeGodYash', '@SnipeGodYash', 'YouTube', 10690],
-            ['ViperEntry', '@ViperKickGG', 'Kick', 9480],
-            ['ZeroLatency', '@ZeroLatencyTV', 'Twitch', 8520],
-            ['AceTactician', '@AceTactician', 'YouTube', 7690],
-            ['TitanSlayer', '@TitanSlayerGG', 'Twitch', 6840]
-          ],
+          'cat-esports-2026': [],
           'cat-rising-star-2026': [
-            ['DesiVibeKick', '@DesiVibeKick', 'Kick', 14050],
-            ['RohanXLive', '@RohanXLive', 'Twitch', 12590],
-            ['ZoyaNextUp', '@ZoyaNextUp', 'YouTube', 11280],
-            ['KaranBlitz', '@KaranBlitzKick', 'Kick', 9960],
-            ['PixelAarav', '@PixelAarav', 'Twitch', 8840],
-            ['NehaSpark', '@NehaSparkYT', 'YouTube', 7790],
-            ['TurboDev', '@TurboDevKick', 'Kick', 6920],
-            ['SkylineAdi', '@SkylineAdi', 'YouTube', 6090]
+            ['Satyajeet Ka KONTENT', '@satyajeetkakontent', 'YouTube', 0, 'https://unavatar.io/youtube/@satyajeetkakontent'],
+            ['Roshan Behera', '@roshanbeheraofficial', 'YouTube', 0, 'https://unavatar.io/youtube/@roshanbeheraofficial'],
+            ['Mr Gamer', '@mohammadsalim-v7i', 'YouTube', 0, 'https://unavatar.io/youtube/@mohammadsalim-v7i'],
+            ['RealSamnuzZ', '@realsamnuzz', 'YouTube', 0, 'https://unavatar.io/youtube/@realsamnuzz'],
+            ['Shreeyxaa', '@shreeyxaa', 'YouTube', 0, 'https://unavatar.io/youtube/@shreeyxaa']
           ],
           'cat-tech-ai-2026': [
-            ['NeuralRaghav', '@NeuralRaghav', 'YouTube', 14210],
-            ['PromptCraftIN', '@PromptCraftKick', 'Kick', 12640],
-            ['KernelVani', '@KernelVaniLive', 'Twitch', 11320],
-            ['BuildWithSamar', '@BuildWithSamar', 'YouTube', 9980],
-            ['AgenticDev', '@AgenticKick', 'Kick', 8790],
-            ['SiliconDiaries', '@SiliconDiaries', 'YouTube', 7840],
-            ['CloudPulseTV', '@CloudPulseTV', 'Twitch', 6950],
-            ['ByteCraftSam', '@ByteCraftSam', 'YouTube', 6180]
+            ['AI WITH Rithesh', '@RitheshSreenivasan', 'YouTube', 14210, 'https://unavatar.io/youtube/@RitheshSreenivasan'],
+            ['Luxmi Shanker', '@LuxmiShanker', 'YouTube', 12640, 'https://unavatar.io/youtube/@LuxmiShanker'],
+            ['Gadgets Munch', '@gadgetsmunch', 'YouTube', 0, 'https://unavatar.io/youtube/@gadgetsmunch'],
           ],
           'cat-travel-vlogging-2026': [
-            ['HimalayaDiaries', '@HimalayaDiaries', 'YouTube', 13680],
-            ['RoadTripKick', '@RoadTripKick', 'Kick', 12140],
-            ['NainaAcrossMaps', '@NainaMapsLive', 'Twitch', 10890],
-            ['SpitiVlogs', '@SpitiVlogsYT', 'YouTube', 9540],
-            ['CoastalTrail', '@CoastalKick', 'Kick', 8410],
-            ['WanderlustMeera', '@WanderlustMeera', 'YouTube', 7520],
-            ['AltitudeLive', '@AltitudeLiveTV', 'Twitch', 6690],
-            ['CompassKabir', '@CompassKabir', 'YouTube', 5940]
+            ['Shashank Voyage', '@shashankvoyage', 'YouTube', 13680, 'https://unavatar.io/youtube/@shashankvoyage'],
+            ['The Zero Mile Travellers', '@TheZeroMileTravellers', 'YouTube', 12140, 'https://unavatar.io/youtube/@TheZeroMileTravellers'],
+            ['Nomad Saikat', '@NomadSaikat', 'YouTube', 10890, 'https://unavatar.io/youtube/@NomadSaikat'],
+            ['Digital Nomad India', '@digitalnomadindia', 'YouTube', 9540, 'https://unavatar.io/youtube/@digitalnomadindia'],
+            ['Ankush Chetal', '@travelwithankushchetal', 'YouTube', 0, 'https://unavatar.io/youtube/@travelwithankushchetal'],
+            ['Kalarchand', '@kalarchand', 'YouTube', 0, 'https://unavatar.io/youtube/@kalarchand'],
+            ['Travel Diaries Official', '@Traveldiariesofficial', 'YouTube', 0, 'https://unavatar.io/youtube/@Traveldiariesofficial'],
+            ['Kishore Asokan - My Travel Diary', '@kisaso', 'YouTube', 0, 'https://unavatar.io/youtube/@kisaso']
           ],
           'cat-podcast-storytelling-2026': [
-            ['FoundersDeskIN', '@FoundersDeskYT', 'YouTube', 13840],
-            ['MidnightLore', '@MidnightLoreKick', 'Kick', 12290],
-            ['EchoesOfDelhi', '@EchoesOfDelhi', 'Twitch', 10940],
-            ['ChronicleRohan', '@ChronicleRohan', 'YouTube', 9620],
-            ['DeepDiveKick', '@DeepDiveKick', 'Kick', 8490],
-            ['StoryVaultAnanya', '@StoryVaultYT', 'YouTube', 7610],
-            ['VoicesAfterDark', '@VoicesAfterDark', 'Twitch', 6780],
-            ['NarrativeLab', '@NarrativeLab', 'YouTube', 6010]
+            ['True INDIAN Podcast', '@TrueIndianPodcast', 'YouTube', 13840, 'https://unavatar.io/youtube/@TrueIndianPodcast'],
+            ['Agni Originals', '@agnioriginals', 'YouTube', 0, 'https://unavatar.io/youtube/@agnioriginals'],
+            ['The Ankit Podcast', '@theankitpodcast', 'YouTube', 0, 'https://unavatar.io/youtube/@theankitpodcast']
           ],
           'cat-education-edtech-2026': [
-            ['ConceptForge', '@ConceptForgeYT', 'YouTube', 14490],
-            ['AlgoSprintLive', '@AlgoSprintKick', 'Kick', 12870],
-            ['MathCraftRiya', '@MathCraftRiya', 'YouTube', 11540],
-            ['CodeArenaDev', '@CodeArenaTwitch', 'Twitch', 10120],
-            ['ExamPulseKick', '@ExamPulseKick', 'Kick', 8940],
-            ['ScholarGrid', '@ScholarGridYT', 'YouTube', 7980],
-            ['LogicLounge', '@LogicLoungeTV', 'Twitch', 7120],
-            ['EduStreamIN', '@EduStreamIN', 'YouTube', 6340]
+            ['CS & IT Tutorials by Vrushali', '@csittutorialsbyvrushali', 'YouTube', 14490, 'https://unavatar.io/youtube/@csittutorialsbyvrushali'],
+            ['Amit Khurana', '@AmitKhuranaSir', 'YouTube', 0, 'https://unavatar.io/youtube/@AmitKhuranaSir'],
+            ['Codingal Education', 'UCOdn2GlN-Y8Q1PSDImaDm9w', 'YouTube', 0, 'https://unavatar.io/youtube/UCOdn2GlN-Y8Q1PSDImaDm9w'],
+            ['Aakash Singh', '@aakashsingh7.7', 'YouTube', 0, 'https://unavatar.io/youtube/@aakashsingh7.7'],
+            ['Vedang Classes', '@vedang_classes', 'YouTube', 0, 'https://unavatar.io/youtube/@vedang_classes']
           ],
           'cat-fitness-wellness-2026': [
-            ['IronFormVikram', '@IronFormVikram', 'YouTube', 13560],
-            ['CalisthenicsKick', '@CalisthenicsKick', 'Kick', 12080],
-            ['PranaFlowTara', '@PranaFlowTara', 'Twitch', 10760],
-            ['StrengthLabIN', '@StrengthLabYT', 'YouTube', 9420],
-            ['EnduranceKick', '@EnduranceKick', 'Kick', 8310],
-            ['MindsetMatRhea', '@MindsetMatYT', 'YouTube', 7450],
-            ['MobilityPulse', '@MobilityPulseTV', 'Twitch', 6610],
-            ['PeakCondition', '@PeakCondition', 'YouTube', 5870]
+            ['Kilo Fitness & Lifestyle', '@kilofitnessdv', 'YouTube', 13560, 'https://unavatar.io/youtube/@kilofitnessdv'],
+            ['Fitness Wala', '@Officialfitnesswala', 'YouTube', 0, 'https://unavatar.io/youtube/@Officialfitnesswala'],
+            ['Indian Fitness Guy', '@indianfitnessguy', 'YouTube', 0, 'https://unavatar.io/youtube/@indianfitnessguy'],
+            ['Indian Fitness Era', 'UCZgjJyEHl6t7h1NvXv8h06A', 'YouTube', 0, 'https://unavatar.io/youtube/UCZgjJyEHl6t7h1NvXv8h06A'],
+            ['Pritish Kujur', '@pritishkujur', 'YouTube', 0, 'https://unavatar.io/youtube/@pritishkujur'],
+            ['ADARSH FITNESS', '@adarshfitness-yt', 'YouTube', 0, 'https://unavatar.io/youtube/@adarshfitness-yt'],
+            ['Himalayan Stallion', '@HimalayanStallion', 'YouTube', 0, 'https://unavatar.io/youtube/@HimalayanStallion'],
+            ['Prafull Nishad', '@PrafullNishad', 'YouTube', 0, 'https://unavatar.io/youtube/@PrafullNishad']
           ]
         };
 
         const list = [];
         Object.entries(map).forEach(([catId, entries]) => {
-          entries.forEach(([name, handle, platform, votes], idx) => {
+          entries.forEach((entry, idx) => {
+            if (!entry) return;
+            const [name, handle, platform, votes, imageUrl] = entry;
             list.push({
               id: `${catId}__nom-${idx + 1}`,
               categoryId: catId,
@@ -1235,6 +1187,8 @@
               handle,
               platform,
               avatar: '',
+              imageUrl: imageUrl || '',
+              directoryVersion: NOMINEE_DIRECTORY_VERSION,
               votes
             });
           });
@@ -1242,7 +1196,6 @@
         return list;
       }
 
-      
       // =========================================================================
       // PERMANENT REAL PHOTOGRAPHY ENGINE (ZERO SVG CARTOONS — REAL PHOTOS ONLY)
       // =========================================================================
@@ -2480,7 +2433,7 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            ${cardsHtml}
+            ${cardsHtml || `<div class="md:col-span-2 lg:col-span-3 rounded-2xl border border-white/10 bg-[#100D09]/70 p-6 text-center text-sm text-slate-400">No verified nominees are available in this category yet. Unverified accounts have not been added.</div>`}
           </div>
         </section>`;
 
@@ -2616,13 +2569,15 @@
       window.getInitialAwardNominees = () => buildInitialNominees().map((n) => ({ ...n }));
       window.applyFirebaseNomineeOverrides = (overrides) => {
         const safe = overrides || {};
-        state.nominees = state.nominees.map((n) => safe[n.id] ? {
-          ...n,
-          name: typeof safe[n.id].name === 'string' ? safe[n.id].name : n.name,
-          handle: typeof safe[n.id].handle === 'string' ? safe[n.id].handle : n.handle,
-          platform: typeof safe[n.id].platform === 'string' ? safe[n.id].platform : n.platform,
-          imageUrl: typeof safe[n.id].imageUrl === 'string' ? safe[n.id].imageUrl : ''
-        } : n);
+        state.nominees = state.nominees.map((n) =>
+          safe[n.id] && safe[n.id].directoryVersion === NOMINEE_DIRECTORY_VERSION ? {
+            ...n,
+            name: typeof safe[n.id].name === 'string' ? safe[n.id].name : n.name,
+            handle: typeof safe[n.id].handle === 'string' ? safe[n.id].handle : n.handle,
+            platform: typeof safe[n.id].platform === 'string' ? safe[n.id].platform : n.platform,
+            imageUrl: typeof safe[n.id].imageUrl === 'string' ? safe[n.id].imageUrl : ''
+          } : n
+        );
         renderAll();
       };
       window.applyFirebaseAwardState = (profile, voteMap, countMap, deferPendingVote = false) => {
@@ -3030,11 +2985,12 @@
         await setDoc(doc(db, 'nomineeProfiles', id), {
           name, handle, platform, imageUrl,
           categoryId: original.categoryId,
+          directoryVersion: '2026-12-curated',
           updatedAt: serverTimestamp(),
           updatedBy: activeUser.uid
         }, { merge: true });
         const updated = {};
-        updated[id] = { name, handle, platform, imageUrl };
+        updated[id] = { name, handle, platform, imageUrl, directoryVersion: '2026-12-curated' };
         window.applyFirebaseNomineeOverrides?.(updated);
         window.showAwardToast?.('Creator details saved.', 'success');
       } catch (error) {
