@@ -1063,7 +1063,7 @@
             ['Mazhar Reacts', '@mazharreacts', 'YouTube', 0, 'https://unavatar.io/youtube/@mazharreacts'],
             ['Poonam And Deb Reaction', '@PoonamAndDeb', 'YouTube', 0, 'https://unavatar.io/youtube/@PoonamAndDeb'],
             ['Suraj Kumar Reacts', '@SurajKumarReacts', 'YouTube', 0, 'https://unavatar.io/youtube/@SurajKumarReacts'],
-            ['Gaurav reaction', 'UCbhr23ENAxuvDTF5skMr4yA', 'YouTube', 0, 'https://unavatar.io/youtube/UCbhr23ENAxuvDTF5skMr4yA'],
+            null, // Removed at user request; keep slot index stable.
             ['Reaction By Jaishree', '@himanshujaya', 'YouTube', 0, 'https://unavatar.io/youtube/@himanshujaya']
           ],
           'cat-female-streamer-2026': [
@@ -1640,7 +1640,10 @@
         const addCandidate = (url) => {
           if (typeof url === 'string' && /^https?:\/\//i.test(url) && !candidates.includes(url)) candidates.push(url);
         };
-        addCandidate(nominee.imageUrl);
+        // Prefer a manually supplied/admin-saved image URL. Bundled Unavatar URLs
+        // are normalized below so YouTube handles use the provider's documented form.
+        const bundledAvatarUrl = /^https?:\/\/unavatar\.io\/youtube\//i.test(String(nominee.imageUrl || ''));
+        if (nominee.imageUrl && !bundledAvatarUrl) addCandidate(nominee.imageUrl);
         const rawHandle = String(nominee.handle || '').trim();
         const channelIdMatch = rawHandle.match(/UC[a-zA-Z0-9_-]{20,}/);
         const cleanHandle = rawHandle
@@ -1649,20 +1652,25 @@
           .replace(/^@/, '')
           .replace(/\/$/, '');
         if (nominee.platform === 'YouTube') {
-          if (cleanHandle && !/^UC[a-zA-Z0-9_-]{20,}$/.test(cleanHandle)) {
-            addCandidate(`https://unavatar.io/youtube/${encodeURIComponent(cleanHandle)}`);
+          if (cleanHandle && !/^UC[a-zA-Z0-9_-]{24}$/.test(cleanHandle)) {
+            // Use Unavatar's documented YouTube username/handle route. Long cache
+            // lifetime avoids needless repeat lookups for already-resolved photos.
+            addCandidate(`https://unavatar.io/youtube/${encodeURIComponent(cleanHandle)}?ttl=28d`);
+            addCandidate(`https://unavatar.io/youtube/@${encodeURIComponent(cleanHandle)}?ttl=28d`);
           }
-          if (channelIdMatch) addCandidate(`https://unavatar.io/youtube/${channelIdMatch[0]}`);
+          if (channelIdMatch) addCandidate(`https://unavatar.io/youtube/${channelIdMatch[0]}?ttl=28d`);
         } else if (nominee.platform === 'Twitch' || nominee.platform === 'Kick') {
           const platform = nominee.platform.toLowerCase();
           if (cleanHandle) addCandidate(`https://unavatar.io/${platform}/${encodeURIComponent(cleanHandle)}`);
         }
+        // Keep the original bundled image URL as a final direct attempt.
+        if (bundledAvatarUrl) addCandidate(nominee.imageUrl);
         // Proxy attempts help when a host blocks direct browser image requests.
         const directCandidates = [...candidates];
         directCandidates.forEach((url) => addCandidate(`https://images.weserv.nl/?url=${encodeURIComponent(url.replace(/^https?:\/\//i, ''))}`));
 
         const image = candidates.length
-          ? `<img src="${escapeHtml(candidates[0])}" data-avatar-candidates="${escapeHtml(JSON.stringify(candidates))}" data-avatar-index="0" alt="${escapeHtml(nominee.name)}" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-2xl object-cover" onerror="window.handleCreatorAvatarError(this)" />`
+          ? `<img src="${escapeHtml(candidates[0])}" data-avatar-candidates="${escapeHtml(JSON.stringify(candidates))}" data-avatar-index="0" alt="${escapeHtml(nominee.name)}" loading="eager" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-2xl object-cover" onerror="window.handleCreatorAvatarError(this)" />`
           : '';
         return `<div class="${sizeClass} rounded-2xl relative overflow-hidden bg-black/30 shrink-0">${fallback}${image}</div>`;
       }
@@ -2583,7 +2591,6 @@
       window.applyFirebaseNomineeOverrides = (overrides) => {
         const safe = overrides || {};
         const legacyProfileIds = {
-          'cat-reaction-streamer-2026__nom-4': { handle: 'UCbhr23ENAxuvDTF5skMr4yA', imageUrl: 'https://unavatar.io/youtube/UCbhr23ENAxuvDTF5skMr4yA' },
           'cat-female-gaming-2026__nom-2': { handle: 'UCb1z2jYV3eCjBE2b7MWwwTQ', imageUrl: 'https://unavatar.io/youtube/UCb1z2jYV3eCjBE2b7MWwwTQ' },
           'cat-comedy-2026__nom-5': { handle: 'UC9F4aovuPZFPk5C4iRKgm_A', imageUrl: 'https://unavatar.io/youtube/UC9F4aovuPZFPk5C4iRKgm_A' },
           'cat-education-edtech-2026__nom-3': { handle: 'UCOdn2GlN-Y8Q1PSDImaDm9w', imageUrl: 'https://unavatar.io/youtube/UCOdn2GlN-Y8Q1PSDImaDm9w' },
@@ -3108,11 +3115,12 @@
 
     async function commitAdminAdjustment(nomineeId, amountValue, directionValue, reasonValue, row = null) {
       if (!activeUser || !isAdmin) return;
-      const amount = Math.floor(Math.abs(Number(amountValue)));
+      const parsedAmount = Number(amountValue);
+      const amount = Math.abs(parsedAmount);
       const direction = Number(directionValue) === -1 ? -1 : 1;
       const reason = String(reasonValue || '').trim();
-      if (!nomineeId || !Number.isFinite(amount) || amount < 1 || !reason) {
-        window.showAwardToast?.('Enter a positive whole number and a reason.', 'error'); return;
+      if (!nomineeId || !Number.isSafeInteger(amount) || amount < 1 || !reason) {
+        window.showAwardToast?.('Enter a positive whole-number amount and a reason.', 'error'); return;
       }
       const delta = amount * direction;
       const auditRef = doc(collection(db, 'adminAdjustments'));
@@ -3148,7 +3156,11 @@
         updateAdminCountLabel();
       } catch (error) {
         console.error('Admin adjustment failed:', error);
-        window.showAwardToast?.(error.message || 'Could not update the total.', 'error');
+        const code = String(error?.code || '');
+        const message = code.includes('permission-denied')
+          ? 'Firebase rules are blocking admin vote adjustments. Add the admin UPDATE rule for nomineeCounts and CREATE rule for adminAdjustments, then retry.'
+          : (error.message || 'Could not update the total.');
+        window.showAwardToast?.(message, 'error');
       } finally {
         if (button) { button.disabled = false; button.textContent = row ? 'Apply' : 'Apply audited adjustment'; }
       }
