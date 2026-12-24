@@ -954,13 +954,6 @@
           accent: 'gold'
         },
         {
-          id: 'cat-irl-streamer-2026',
-          title: 'Best IRL Streamer of the Year',
-          subtitle: 'Honouring real-life broadcasts across Indian streets, campus fests, and spontaneous city adventures.',
-          icon: 'irl',
-          accent: 'emerald'
-        },
-        {
           id: 'cat-reaction-streamer-2026',
           title: 'Best Reaction Streamer of the Year',
           subtitle: 'Recognizing sharp commentary, desi watch-parties, and electric live chat moments.',
@@ -1073,10 +1066,6 @@
             ['Just Another Gaming Site', '@jagsin', 'YouTube', 0, 'https://unavatar.io/youtube/@jagsin'],
             ['BlazeMG', '@Blaze-MG-Gaming', 'YouTube', 0, 'https://unavatar.io/youtube/@Blaze-MG-Gaming']
           ],
-          'cat-irl-streamer-2026': [
-            ['Vanshaj Singh', '@vanshajsingh', 'Kick', 0, 'https://unavatar.io/kick/vanshajsingh'],
-            ['Sinisterplayss', '@sinisterplayss', 'Kick', 0, 'https://unavatar.io/kick/sinisterplayss']
-          ],
           'cat-reaction-streamer-2026': [
             ['Mazhar Reacts', '@mazharreacts', 'YouTube', 14120, 'https://unavatar.io/youtube/@mazharreacts'],
             ['Poonam And Deb Reaction', '@PoonamAndDeb', 'YouTube', 12390, 'https://unavatar.io/youtube/@PoonamAndDeb'],
@@ -1096,7 +1085,6 @@
           'cat-just-chatting-2026': [
             ['BeastStats Official', '@beaststatsofficial', 'Twitch', 0, 'https://unavatar.io/twitch/beaststatsofficial'],
             ['Shaviwoo', '@shaviwoo', 'Twitch', 0, 'https://unavatar.io/twitch/shaviwoo'],
-            ['ShreemanLegend', '@shreemanlegend', 'Kick', 0, 'https://unavatar.io/kick/shreemanlegend'],
             ['AntaryamiGaming', '@antaryamigaming', 'Kick', 0, 'https://unavatar.io/kick/antaryamigaming']
           ],
           'cat-lifestyle-2026': [
@@ -1114,7 +1102,7 @@
             ['Sapan Verma', '@sapanv', 'YouTube', 0, 'https://unavatar.io/youtube/@sapanv'],
             ['Srijan Kaushik', '@srijan.kaushik', 'YouTube', 0, 'https://unavatar.io/youtube/@srijan.kaushik'],
             ['Rohan Gujral', '@rohangujral', 'YouTube', 0, 'https://unavatar.io/youtube/@rohangujral'],
-            ['Joel Dsouza', 'UC9F4aovuPZFPk5C4iRKgm_A', 'YouTube', 0, 'https://unavatar.io/youtube/UC9F4aovuPZFPk5C4iRKgm_A'],
+            ['Joel Dsouza', 'youtube.com/channel/UC9F4aovuPZFPk5C4iRKgm_A', 'YouTube', 0, 'https://unavatar.io/youtube/UC9F4aovuPZFPk5C4iRKgm_A'],
             ['Vishal Tyagi', '@vishaltyagicomedy', 'YouTube', 0, 'https://unavatar.io/youtube/@vishaltyagicomedy'],
             ['Vishal Jadon', '@vish_jd', 'YouTube', 0, 'https://unavatar.io/youtube/@vish_jd'],
             ['Comedy Crackerz', '@comedycrackerz89', 'YouTube', 0, 'https://unavatar.io/youtube/@comedycrackerz89']
@@ -1124,7 +1112,7 @@
             ['Sumit Rajwanshi', '@sumitrajwanshi', 'YouTube', 12410, 'https://unavatar.io/youtube/@sumitrajwanshi'],
             ['Donbeatz', '@Donbeatzzz', 'YouTube', 0, 'https://unavatar.io/youtube/@Donbeatzzz'],
             ['ProdbySoundScape', '@prodbysoundscape', 'YouTube', 0, 'https://unavatar.io/youtube/@prodbysoundscape'],
-            ['Dheeraj Bangari Beatz', 'UCS64Pn9O3fA1AKWezqR1nJQ', 'YouTube', 0, 'https://unavatar.io/youtube/UCS64Pn9O3fA1AKWezqR1nJQ'],
+            ['Dheeraj Bangari Beatz', 'youtube.com/channel/UCS64Pn9O3fA1AKWezqR1nJQ', 'YouTube', 0, 'https://unavatar.io/youtube/UCS64Pn9O3fA1AKWezqR1nJQ'],
             ['Kurfaat Records', '@KurFaatRecords', 'YouTube', 0, 'https://unavatar.io/youtube/@KurFaatRecords'],
             ['Shubhadip Dey', '@shubhadipdey', 'YouTube', 0, 'https://unavatar.io/youtube/@shubhadipdey'],
             ['Bittu Singh', '@bittusingh-official1', 'YouTube', 0, 'https://unavatar.io/youtube/@bittusingh-official1']
@@ -1627,38 +1615,37 @@
       }
 
       function renderAvatarHtml(nominee, sizeClass = 'w-14 h-14 sm:w-16 sm:h-16') {
-        if (nominee.imageUrl) {
-          const isGraphylive = nominee.id === 'cat-gaming-streamer-2026__nom-1' || (nominee.name || '').toLowerCase() === 'graphylive';
-          const initials = (nominee.name || 'CR').split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
-          const colorIdx = (nominee.name || '').split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % AVATAR_GRADIENTS.length;
-          const fallback = isGraphylive
-            ? `<div class="absolute inset-0 bg-gradient-to-br from-[#9146FF] via-[#4C1D95] to-[#0B0716] flex items-center justify-center"><span class="text-xl font-black text-white">G</span></div>`
-            : `<div class="absolute inset-0 bg-gradient-to-br ${AVATAR_GRADIENTS[colorIdx]} flex items-center justify-center"><span class="text-base font-black tracking-wider text-white">${escapeHtml(initials)}</span></div>`;
-          const fallbackUrl = nominee.imageUrl.includes('/youtube/@') ? nominee.imageUrl.replace('/youtube/@', '/youtube/') : '';
-          return `<div class="${sizeClass} rounded-2xl relative overflow-hidden bg-black/30 shrink-0">${fallback}<img src="${escapeHtml(nominee.imageUrl)}" data-fallback-src="${escapeHtml(fallbackUrl)}" alt="${escapeHtml(nominee.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-2xl object-cover" onerror="if(this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc){this.src=this.dataset.fallbackSrc;this.dataset.fallbackSrc='';}else{this.remove();}" /></div>`;
-        }
-        if (nominee.id === 'cat-gaming-streamer-2026__nom-1' || (nominee.name || '').toLowerCase() === 'graphylive') {
-          return `<div class="${sizeClass} rounded-2xl bg-gradient-to-br from-[#9146FF] via-[#4C1D95] to-[#0B0716] flex flex-col items-center justify-center relative overflow-hidden shrink-0 select-none">
-            <span class="absolute top-1 right-1 px-1 py-0.2 bg-rose-600 text-[7px] font-black text-white rounded">LIVE</span>
-            <span class="text-xl sm:text-2xl font-black tracking-tighter text-white leading-none">G</span>
-            <span class="text-[7px] font-bold tracking-widest text-purple-200 uppercase mt-0.5">TWITCH</span>
-          </div>`;
-        }
+        const isGraphylive = nominee.id === 'cat-gaming-streamer-2026__nom-1' || (nominee.name || '').toLowerCase() === 'graphylive';
+        const initials = (nominee.name || 'CR').split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
+        const colorIdx = (nominee.name || '').split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0) % AVATAR_GRADIENTS.length;
+        const fallback = isGraphylive
+          ? `<div class="absolute inset-0 bg-gradient-to-br from-[#9146FF] via-[#4C1D95] to-[#0B0716] flex items-center justify-center"><span class="text-xl font-black text-white">G</span></div>`
+          : `<div class="absolute inset-0 bg-gradient-to-br ${AVATAR_GRADIENTS[colorIdx]} flex items-center justify-center"><span class="text-base font-black tracking-wider text-white">${escapeHtml(initials)}</span></div>`;
 
-        const initials = (nominee.name || 'CR')
-          .split(/\s+/)
-          .map((p) => p[0])
-          .join('')
-          .slice(0, 2)
-          .toUpperCase();
-        const colorIdx =
-          (nominee.name || '').split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0) %
-          AVATAR_GRADIENTS.length;
-
-        return `<div class="${sizeClass} rounded-2xl bg-gradient-to-br ${AVATAR_GRADIENTS[colorIdx]} flex items-center justify-center relative overflow-hidden shrink-0 select-none">
-          <div class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white/10"></div>
-          <span class="text-base sm:text-lg font-black tracking-wider text-white">${escapeHtml(initials)}</span>
-        </div>`;
+        const platform = String(nominee.platform || 'YouTube').toLowerCase();
+        const rawHandle = String(nominee.handle || '').trim();
+        const handle = rawHandle
+          .replace(/^https?:\/\/(www\.)?(youtube\.com|twitch\.tv|kick\.com)\//i, '')
+          .replace(/^@/, '')
+          .replace(/^channel\//i, '')
+          .replace(/\/$/, '');
+        const urls = [];
+        const addUrl = (url) => { if (url && /^https:\/\//i.test(url) && !urls.includes(url)) urls.push(url); };
+        addUrl(nominee.imageUrl);
+        if (handle) {
+          if (platform === 'twitch') addUrl(`https://unavatar.io/twitch/${encodeURIComponent(handle)}`);
+          else if (platform === 'kick') addUrl(`https://unavatar.io/kick/${encodeURIComponent(handle)}`);
+          else {
+            addUrl(`https://unavatar.io/youtube/${encodeURIComponent(handle)}`);
+            if (handle.startsWith('UC')) addUrl(`https://unavatar.io/youtube/channel/${encodeURIComponent(handle)}`);
+          }
+        }
+        if (isGraphylive) addUrl('https://unavatar.io/twitch/graphylive');
+        const fallbackList = escapeHtml(JSON.stringify(urls));
+        const image = urls.length
+          ? `<img src="${escapeHtml(urls[0])}" data-fallbacks="${fallbackList}" data-fallback-index="0" alt="${escapeHtml(nominee.name)} profile picture" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-2xl object-cover" onerror="try{const a=JSON.parse(this.dataset.fallbacks||'[]');let i=Number(this.dataset.fallbackIndex||0)+1;if(i<a.length){this.dataset.fallbackIndex=String(i);this.src=a[i];}else{this.remove();}}catch(e){this.remove();}" />`
+          : '';
+        return `<div class="${sizeClass} rounded-2xl relative overflow-hidden bg-black/30 shrink-0">${fallback}${image}</div>`;
       }
 
       function getPlatformBadgeHtml(platform) {
@@ -2582,7 +2569,7 @@
             name: typeof safe[n.id].name === 'string' ? safe[n.id].name : n.name,
             handle: typeof safe[n.id].handle === 'string' ? safe[n.id].handle : n.handle,
             platform: typeof safe[n.id].platform === 'string' ? safe[n.id].platform : n.platform,
-            imageUrl: typeof safe[n.id].imageUrl === 'string' ? safe[n.id].imageUrl : ''
+            imageUrl: typeof safe[n.id].imageUrl === 'string' && safe[n.id].imageUrl.trim() ? safe[n.id].imageUrl.trim() : n.imageUrl
           } : n
         );
         renderAll();
