@@ -961,13 +961,6 @@
           accent: 'crimson'
         },
         {
-          id: 'cat-female-streamer-2026',
-          title: 'Best Female Streamer of the Year',
-          subtitle: 'Celebrating trailblazing women leading live entertainment, variety shows, and Indian creator communities.',
-          icon: 'female',
-          accent: 'violet'
-        },
-        {
           id: 'cat-female-gaming-2026',
           title: 'Best Female Gaming Streamer of the Year',
           subtitle: 'Honouring top Indian female competitive grinders, tactical shooters, and live gaming creators.',
@@ -1051,15 +1044,15 @@
       // Slot positions remain stable so existing nominee IDs and vote documents
       // continue to map to the same slot (Option 2). Empty slots are intentionally
       // omitted rather than filled with unverified or fictional creators.
-      const NOMINEE_DIRECTORY_VERSION = '2026-12-final';
+      const NOMINEE_DIRECTORY_VERSION = '2026-12-24-refresh';
       function buildInitialNominees() {
         // Creator directory refresh only. Existing slot IDs and their vote totals
         // are retained; newly added slots start at zero. No creator is repeated.
         const map = {
           'cat-gaming-streamer-2026': [
-            ['Graphylive', '@graphylive', 'Twitch', 15420, 'https://unavatar.io/twitch/graphylive'],
-            ['Anish Max', '@anishmax', 'YouTube', 13680, 'https://unavatar.io/youtube/@anishmax'],
-            ['WANTED GaminG', '@ig_wantedgaming', 'YouTube', 12490, 'https://unavatar.io/youtube/UCOgaAtQ3_mDw9w4QASeLWHw'],
+            ['Graphylive', '@graphylive', 'Twitch', 0, 'https://unavatar.io/twitch/graphylive'],
+            ['Anish Max', '@anishmax', 'YouTube', 0, 'https://unavatar.io/youtube/@anishmax'],
+            ['WANTED GaminG', '@ig_wantedgaming', 'YouTube', 0, 'https://unavatar.io/youtube/UCOgaAtQ3_mDw9w4QASeLWHw'],
             ['YRG GAMING', '@YrgOp', 'Kick', 0, 'https://unavatar.io/kick/YrgOp'],
             ['Prashant is Live', '@prashantislivee', 'YouTube', 0, 'https://unavatar.io/youtube/@prashantislivee'],
             ['Robo49', '@robo49', 'YouTube', 0, 'https://unavatar.io/youtube/@robo49'],
@@ -1067,19 +1060,19 @@
             ['BlazeMG', '@Blaze-MG-Gaming', 'YouTube', 0, 'https://unavatar.io/youtube/@Blaze-MG-Gaming']
           ],
           'cat-reaction-streamer-2026': [
-            ['Mazhar Reacts', '@mazharreacts', 'YouTube', 14120, 'https://unavatar.io/youtube/@mazharreacts'],
-            ['Poonam And Deb Reaction', '@PoonamAndDeb', 'YouTube', 12390, 'https://unavatar.io/youtube/@PoonamAndDeb'],
+            ['Mazhar Reacts', '@mazharreacts', 'YouTube', 0, 'https://unavatar.io/youtube/@mazharreacts'],
+            ['Poonam And Deb Reaction', '@PoonamAndDeb', 'YouTube', 0, 'https://unavatar.io/youtube/@PoonamAndDeb'],
             ['Suraj Kumar Reacts', '@SurajKumarReacts', 'YouTube', 0, 'https://unavatar.io/youtube/@SurajKumarReacts'],
             ['Gaurav reaction', 'UCbhr23ENAxuvDTF5skMr4yA', 'YouTube', 0, 'https://unavatar.io/youtube/UCbhr23ENAxuvDTF5skMr4yA'],
             ['Reaction By Jaishree', '@himanshujaya', 'YouTube', 0, 'https://unavatar.io/youtube/@himanshujaya']
           ],
           'cat-female-streamer-2026': [
-            ['Geetini', '@geetini', 'YouTube', 14560, 'https://unavatar.io/youtube/@geetini'],
-            ['Kaira', '@KairaGaming', 'YouTube', 13120, 'https://unavatar.io/youtube/@KairaGaming']
+            ['Geetini', '@geetini', 'YouTube', 0, 'https://unavatar.io/youtube/@geetini'],
+            ['Kaira', '@KairaGaming', 'YouTube', 0, 'https://unavatar.io/youtube/@KairaGaming']
           ],
           'cat-female-gaming-2026': [
-            ['Meow16K', '@Meow16k', 'YouTube', 13920, 'https://unavatar.io/youtube/@Meow16k'],
-            ['NoobPaRi', 'UCb1z2jYV3eCjBE2b7MWwwTQ', 'YouTube', 0, 'https://unavatar.io/youtube/UCb1z2jYV3eCjBE2b7MWwwTQ'],
+            ['Meow16K', '@Meow16k', 'YouTube', 0, 'https://unavatar.io/youtube/@Meow16k'],
+            ['NoobPaRi', '@NoobPaRiYT', 'YouTube', 0, 'https://unavatar.io/youtube/NoobPaRiYT'],
             ['Meghana Mishra', '@ig_missmegs', 'YouTube', 0, 'https://unavatar.io/youtube/@ig_missmegs']
           ],
           'cat-just-chatting-2026': [
@@ -1098,21 +1091,20 @@
             ['Ajay Manisha Vlog', '@ajaymanishavlog', 'YouTube', 0, 'https://unavatar.io/youtube/@ajaymanishavlog']
           ],
           'cat-comedy-2026': [
-            ['Dev Malhotra', '@DevMalhotracomedy', 'YouTube', 14380, 'https://unavatar.io/youtube/@DevMalhotracomedy'],
+            ['Dev Malhotra', '@DevMalhotracomedy', 'YouTube', 0, 'https://unavatar.io/youtube/@DevMalhotracomedy'],
             ['Sapan Verma', '@sapanv', 'YouTube', 0, 'https://unavatar.io/youtube/@sapanv'],
             ['Srijan Kaushik', '@srijan.kaushik', 'YouTube', 0, 'https://unavatar.io/youtube/@srijan.kaushik'],
             ['Rohan Gujral', '@rohangujral', 'YouTube', 0, 'https://unavatar.io/youtube/@rohangujral'],
-            ['Joel Dsouza', 'youtube.com/channel/UC9F4aovuPZFPk5C4iRKgm_A', 'YouTube', 0, 'https://unavatar.io/youtube/UC9F4aovuPZFPk5C4iRKgm_A'],
             ['Vishal Tyagi', '@vishaltyagicomedy', 'YouTube', 0, 'https://unavatar.io/youtube/@vishaltyagicomedy'],
             ['Vishal Jadon', '@vish_jd', 'YouTube', 0, 'https://unavatar.io/youtube/@vish_jd'],
             ['Comedy Crackerz', '@comedycrackerz89', 'YouTube', 0, 'https://unavatar.io/youtube/@comedycrackerz89']
           ],
           'cat-music-2026': [
-            ['Peiyush Sharma', '@peiyushsharma', 'YouTube', 13720, 'https://unavatar.io/youtube/@peiyushsharma'],
-            ['Sumit Rajwanshi', '@sumitrajwanshi', 'YouTube', 12410, 'https://unavatar.io/youtube/@sumitrajwanshi'],
+            ['Peiyush Sharma', '@peiyushsharma', 'YouTube', 0, 'https://unavatar.io/youtube/@peiyushsharma'],
+            ['Sumit Rajwanshi', '@sumitrajwanshi', 'YouTube', 0, 'https://unavatar.io/youtube/@sumitrajwanshi'],
             ['Donbeatz', '@Donbeatzzz', 'YouTube', 0, 'https://unavatar.io/youtube/@Donbeatzzz'],
             ['ProdbySoundScape', '@prodbysoundscape', 'YouTube', 0, 'https://unavatar.io/youtube/@prodbysoundscape'],
-            ['Dheeraj Bangari Beatz', 'youtube.com/channel/UCS64Pn9O3fA1AKWezqR1nJQ', 'YouTube', 0, 'https://unavatar.io/youtube/UCS64Pn9O3fA1AKWezqR1nJQ'],
+            ['Dheeraj Bangari Beatz', '@dheerajbangaribeatz', 'YouTube', 0, 'https://unavatar.io/youtube/dheerajbangaribeatz'],
             ['Kurfaat Records', '@KurFaatRecords', 'YouTube', 0, 'https://unavatar.io/youtube/@KurFaatRecords'],
             ['Shubhadip Dey', '@shubhadipdey', 'YouTube', 0, 'https://unavatar.io/youtube/@shubhadipdey'],
             ['Bittu Singh', '@bittusingh-official1', 'YouTube', 0, 'https://unavatar.io/youtube/@bittusingh-official1']
@@ -1125,37 +1117,36 @@
             ['Shreeyxaa', '@shreeyxaa', 'YouTube', 0, 'https://unavatar.io/youtube/@shreeyxaa']
           ],
           'cat-tech-ai-2026': [
-            ['AI WITH Rithesh', '@RitheshSreenivasan', 'YouTube', 14210, 'https://unavatar.io/youtube/@RitheshSreenivasan'],
-            ['Luxmi Shanker', '@LuxmiShanker', 'YouTube', 12640, 'https://unavatar.io/youtube/@LuxmiShanker'],
+            ['AI WITH Rithesh', '@RitheshSreenivasan', 'YouTube', 0, 'https://unavatar.io/youtube/@RitheshSreenivasan'],
+            ['Luxmi Shanker', '@LuxmiShanker', 'YouTube', 0, 'https://unavatar.io/youtube/@LuxmiShanker'],
             ['Gadgets Munch', '@gadgetsmunch', 'YouTube', 0, 'https://unavatar.io/youtube/@gadgetsmunch'],
           ],
           'cat-travel-vlogging-2026': [
-            ['Shashank Voyage', '@shashankvoyage', 'YouTube', 13680, 'https://unavatar.io/youtube/UC9jFS6UxvsCe8GZ3w4xU5nQ'],
-            ['The Zero Mile Travellers', '@TheZeroMileTravellers', 'YouTube', 12140, 'https://unavatar.io/youtube/UCVFTfN9IfyahiqMYYZF0h8A'],
-            ['Nomad Saikat', '@NomadSaikat', 'YouTube', 10890, 'https://unavatar.io/youtube/UCFVV32DXQWhthR9UBcJfdRw'],
-            ['Digital Nomad India', '@digitalnomadindia', 'YouTube', 9540, 'https://unavatar.io/youtube/UCwV9uRZu5IiaCU5VE4YFvgA'],
+            ['Shashank Voyage', '@shashankvoyage', 'YouTube', 0, 'https://unavatar.io/youtube/UC9jFS6UxvsCe8GZ3w4xU5nQ'],
+            ['The Zero Mile Travellers', '@TheZeroMileTravellers', 'YouTube', 0, 'https://unavatar.io/youtube/UCVFTfN9IfyahiqMYYZF0h8A'],
+            ['Nomad Saikat', '@NomadSaikat', 'YouTube', 0, 'https://unavatar.io/youtube/UCFVV32DXQWhthR9UBcJfdRw'],
+            ['Digital Nomad India', '@digitalnomadindia', 'YouTube', 0, 'https://unavatar.io/youtube/UCwV9uRZu5IiaCU5VE4YFvgA'],
             ['Ankush Chetal', '@travelwithankushchetal', 'YouTube', 0, 'https://unavatar.io/youtube/@travelwithankushchetal'],
             ['Kalarchand', '@kalarchand', 'YouTube', 0, 'https://unavatar.io/youtube/@kalarchand'],
             ['Travel Diaries Official', '@Traveldiariesofficial', 'YouTube', 0, 'https://unavatar.io/youtube/UCvf4g4MwfsDRQHgIsb4e-RA'],
             ['Kishore Asokan - My Travel Diary', '@kisaso', 'YouTube', 0, 'https://unavatar.io/youtube/UCKYmfiRUBGLtRWZ_2OySuLA']
           ],
           'cat-podcast-storytelling-2026': [
-            ['True INDIAN Podcast', '@TrueIndianPodcast', 'YouTube', 13840, 'https://unavatar.io/youtube/UCMM5KM3qsBZhfIGFBmTTceA'],
+            ['True INDIAN Podcast', '@TrueIndianPodcast', 'YouTube', 0, 'https://unavatar.io/youtube/UCMM5KM3qsBZhfIGFBmTTceA'],
             ['Agni Originals', '@agnioriginals', 'YouTube', 0, 'https://unavatar.io/youtube/UCyAaf_P1roxa29WCM_v06yQ'],
             ['The Ankit Podcast', '@theankitpodcast', 'YouTube', 0, 'https://unavatar.io/youtube/@theankitpodcast']
           ],
           'cat-education-edtech-2026': [
-            ['CS & IT Tutorials by Vrushali', '@csittutorialsbyvrushali', 'YouTube', 14490, 'https://unavatar.io/youtube/UCapyHygDZ_pEJ5pwwZZKV3w'],
+            ['CS & IT Tutorials by Vrushali', '@csittutorialsbyvrushali', 'YouTube', 0, 'https://unavatar.io/youtube/UCapyHygDZ_pEJ5pwwZZKV3w'],
             ['Amit Khurana', '@AmitKhuranaSir', 'YouTube', 0, 'https://unavatar.io/youtube/@AmitKhuranaSir'],
-            ['Codingal Education', 'UCOdn2GlN-Y8Q1PSDImaDm9w', 'YouTube', 0, 'https://unavatar.io/youtube/UCOdn2GlN-Y8Q1PSDImaDm9w'],
+            ['Codingal Education', '@codingal.education', 'YouTube', 0, 'https://unavatar.io/youtube/codingal.education'],
             ['Aakash Singh', '@aakashsingh7.7', 'YouTube', 0, 'https://unavatar.io/youtube/@aakashsingh7.7'],
             ['Vedang Classes', '@vedang_classes', 'YouTube', 0, 'https://unavatar.io/youtube/@vedang_classes']
           ],
           'cat-fitness-wellness-2026': [
-            ['Kilo Fitness & Lifestyle', '@kilofitnessdv', 'YouTube', 13560, 'https://unavatar.io/youtube/@kilofitnessdv'],
+            ['Kilo Fitness & Lifestyle', '@kilofitnessdv', 'YouTube', 0, 'https://unavatar.io/youtube/@kilofitnessdv'],
             ['Fitness Wala', '@Officialfitnesswala', 'YouTube', 0, 'https://unavatar.io/youtube/@Officialfitnesswala'],
             ['Indian Fitness Guy', '@indianfitnessguy', 'YouTube', 0, 'https://unavatar.io/youtube/@indianfitnessguy'],
-            ['Indian Fitness Era', 'UCZgjJyEHl6t7h1NvXv8h06A', 'YouTube', 0, 'https://unavatar.io/youtube/UCZgjJyEHl6t7h1NvXv8h06A'],
             ['Pritish Kujur', '@pritishkujur', 'YouTube', 0, 'https://unavatar.io/youtube/@pritishkujur'],
             ['ADARSH FITNESS', '@adarshfitness-yt', 'YouTube', 0, 'https://unavatar.io/youtube/@adarshfitness-yt'],
             ['Himalayan Stallion', '@HimalayanStallion', 'YouTube', 0, 'https://unavatar.io/youtube/@HimalayanStallion'],
@@ -1170,7 +1161,7 @@
             const [name, handle, platform, votes, imageUrl] = entry;
             list.push({
               id: `${catId}__nom-${idx + 1}`,
-              categoryId: catId,
+              categoryId: catId === 'cat-female-streamer-2026' ? 'cat-gaming-streamer-2026' : catId,
               name,
               handle,
               platform,
@@ -1389,6 +1380,8 @@
           return {
             ...fresh,
             ...parsed,
+            currentView: 'categories',
+            activeCategoryId: fresh.categories[0]?.id || fresh.activeCategoryId,
             voterProfile: null,
             registeredUsers: [],
             userVotes: {},
@@ -1614,6 +1607,23 @@
         />`;
       }
 
+      // Try the saved image first, then platform-derived profile endpoints, then a
+      // lightweight image proxy. If every source fails, the initials layer remains.
+      window.handleCreatorAvatarError = function (img) {
+        try {
+          const candidates = JSON.parse(img.dataset.avatarCandidates || '[]');
+          const nextIndex = Number(img.dataset.avatarIndex || 0) + 1;
+          if (nextIndex < candidates.length) {
+            img.dataset.avatarIndex = String(nextIndex);
+            img.src = candidates[nextIndex];
+          } else {
+            img.remove();
+          }
+        } catch (_e) {
+          img.remove();
+        }
+      };
+
       function renderAvatarHtml(nominee, sizeClass = 'w-14 h-14 sm:w-16 sm:h-16') {
         const isGraphylive = nominee.id === 'cat-gaming-streamer-2026__nom-1' || (nominee.name || '').toLowerCase() === 'graphylive';
         const initials = (nominee.name || 'CR').split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
@@ -1622,28 +1632,37 @@
           ? `<div class="absolute inset-0 bg-gradient-to-br from-[#9146FF] via-[#4C1D95] to-[#0B0716] flex items-center justify-center"><span class="text-xl font-black text-white">G</span></div>`
           : `<div class="absolute inset-0 bg-gradient-to-br ${AVATAR_GRADIENTS[colorIdx]} flex items-center justify-center"><span class="text-base font-black tracking-wider text-white">${escapeHtml(initials)}</span></div>`;
 
-        const platform = String(nominee.platform || 'YouTube').toLowerCase();
+        if (isGraphylive && !nominee.imageUrl) {
+          return `<div class="${sizeClass} rounded-2xl bg-gradient-to-br from-[#9146FF] via-[#4C1D95] to-[#0B0716] flex flex-col items-center justify-center relative overflow-hidden shrink-0 select-none"><span class="absolute top-1 right-1 px-1 py-0.2 bg-rose-600 text-[7px] font-black text-white rounded">LIVE</span><span class="text-xl sm:text-2xl font-black tracking-tighter text-white leading-none">G</span><span class="text-[7px] font-bold tracking-widest text-purple-200 uppercase mt-0.5">TWITCH</span></div>`;
+        }
+
+        const candidates = [];
+        const addCandidate = (url) => {
+          if (typeof url === 'string' && /^https?:\/\//i.test(url) && !candidates.includes(url)) candidates.push(url);
+        };
+        addCandidate(nominee.imageUrl);
         const rawHandle = String(nominee.handle || '').trim();
-        const handle = rawHandle
+        const channelIdMatch = rawHandle.match(/UC[a-zA-Z0-9_-]{20,}/);
+        const cleanHandle = rawHandle
+          .replace(/^Channel ID:\s*/i, '')
           .replace(/^https?:\/\/(www\.)?(youtube\.com|twitch\.tv|kick\.com)\//i, '')
           .replace(/^@/, '')
-          .replace(/^channel\//i, '')
           .replace(/\/$/, '');
-        const urls = [];
-        const addUrl = (url) => { if (url && /^https:\/\//i.test(url) && !urls.includes(url)) urls.push(url); };
-        addUrl(nominee.imageUrl);
-        if (handle) {
-          if (platform === 'twitch') addUrl(`https://unavatar.io/twitch/${encodeURIComponent(handle)}`);
-          else if (platform === 'kick') addUrl(`https://unavatar.io/kick/${encodeURIComponent(handle)}`);
-          else {
-            addUrl(`https://unavatar.io/youtube/${encodeURIComponent(handle)}`);
-            if (handle.startsWith('UC')) addUrl(`https://unavatar.io/youtube/channel/${encodeURIComponent(handle)}`);
+        if (nominee.platform === 'YouTube') {
+          if (cleanHandle && !/^UC[a-zA-Z0-9_-]{20,}$/.test(cleanHandle)) {
+            addCandidate(`https://unavatar.io/youtube/${encodeURIComponent(cleanHandle)}`);
           }
+          if (channelIdMatch) addCandidate(`https://unavatar.io/youtube/${channelIdMatch[0]}`);
+        } else if (nominee.platform === 'Twitch' || nominee.platform === 'Kick') {
+          const platform = nominee.platform.toLowerCase();
+          if (cleanHandle) addCandidate(`https://unavatar.io/${platform}/${encodeURIComponent(cleanHandle)}`);
         }
-        if (isGraphylive) addUrl('https://unavatar.io/twitch/graphylive');
-        const fallbackList = escapeHtml(JSON.stringify(urls));
-        const image = urls.length
-          ? `<img src="${escapeHtml(urls[0])}" data-fallbacks="${fallbackList}" data-fallback-index="0" alt="${escapeHtml(nominee.name)} profile picture" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-2xl object-cover" onerror="try{const a=JSON.parse(this.dataset.fallbacks||'[]');let i=Number(this.dataset.fallbackIndex||0)+1;if(i<a.length){this.dataset.fallbackIndex=String(i);this.src=a[i];}else{this.remove();}}catch(e){this.remove();}" />`
+        // Proxy attempts help when a host blocks direct browser image requests.
+        const directCandidates = [...candidates];
+        directCandidates.forEach((url) => addCandidate(`https://images.weserv.nl/?url=${encodeURIComponent(url.replace(/^https?:\/\//i, ''))}`));
+
+        const image = candidates.length
+          ? `<img src="${escapeHtml(candidates[0])}" data-avatar-candidates="${escapeHtml(JSON.stringify(candidates))}" data-avatar-index="0" alt="${escapeHtml(nominee.name)}" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-2xl object-cover" onerror="window.handleCreatorAvatarError(this)" />`
           : '';
         return `<div class="${sizeClass} rounded-2xl relative overflow-hidden bg-black/30 shrink-0">${fallback}${image}</div>`;
       }
@@ -2563,15 +2582,29 @@
       window.getInitialAwardNominees = () => buildInitialNominees().map((n) => ({ ...n }));
       window.applyFirebaseNomineeOverrides = (overrides) => {
         const safe = overrides || {};
-        state.nominees = state.nominees.map((n) =>
-          safe[n.id] && safe[n.id].directoryVersion === NOMINEE_DIRECTORY_VERSION ? {
+        const legacyProfileIds = {
+          'cat-reaction-streamer-2026__nom-4': { handle: 'UCbhr23ENAxuvDTF5skMr4yA', imageUrl: 'https://unavatar.io/youtube/UCbhr23ENAxuvDTF5skMr4yA' },
+          'cat-female-gaming-2026__nom-2': { handle: 'UCb1z2jYV3eCjBE2b7MWwwTQ', imageUrl: 'https://unavatar.io/youtube/UCb1z2jYV3eCjBE2b7MWwwTQ' },
+          'cat-comedy-2026__nom-5': { handle: 'UC9F4aovuPZFPk5C4iRKgm_A', imageUrl: 'https://unavatar.io/youtube/UC9F4aovuPZFPk5C4iRKgm_A' },
+          'cat-education-edtech-2026__nom-3': { handle: 'UCOdn2GlN-Y8Q1PSDImaDm9w', imageUrl: 'https://unavatar.io/youtube/UCOdn2GlN-Y8Q1PSDImaDm9w' },
+          'cat-fitness-wellness-2026__nom-4': { handle: 'UCZgjJyEHl6t7h1NvXv8h06A', imageUrl: 'https://unavatar.io/youtube/UCZgjJyEHl6t7h1NvXv8h06A' }
+        };
+        state.nominees = state.nominees.map((n) => {
+          const saved = safe[n.id];
+          if (!saved || saved.directoryVersion !== NOMINEE_DIRECTORY_VERSION) return n;
+          const legacy = legacyProfileIds[n.id];
+          const savedHandle = typeof saved.handle === 'string' ? saved.handle.trim() : '';
+          const savedImage = typeof saved.imageUrl === 'string' ? saved.imageUrl.trim() : '';
+          return {
             ...n,
-            name: typeof safe[n.id].name === 'string' ? safe[n.id].name : n.name,
-            handle: typeof safe[n.id].handle === 'string' ? safe[n.id].handle : n.handle,
-            platform: typeof safe[n.id].platform === 'string' ? safe[n.id].platform : n.platform,
-            imageUrl: typeof safe[n.id].imageUrl === 'string' && safe[n.id].imageUrl.trim() ? safe[n.id].imageUrl.trim() : n.imageUrl
-          } : n
-        );
+            name: typeof saved.name === 'string' ? saved.name : n.name,
+            // Replace known stale channel-ID values with the corrected bundled entry,
+            // while still allowing a later, intentional admin edit to take precedence.
+            handle: savedHandle && (!legacy || savedHandle !== legacy.handle) ? savedHandle : n.handle,
+            platform: typeof saved.platform === 'string' ? saved.platform : n.platform,
+            imageUrl: savedImage && (!legacy || savedImage !== legacy.imageUrl) ? savedImage : n.imageUrl
+          };
+        });
         renderAll();
       };
       window.applyFirebaseAwardState = (profile, voteMap, countMap, deferPendingVote = false) => {
@@ -2847,7 +2880,15 @@
       const map = {};
       snap.forEach((d) => {
         const v = d.data();
-        if (v.categoryId) map[v.categoryId] = v.nomineeId;
+        if (v.categoryId) {
+          // The retired Best Female Streamer category now rolls into Gaming.
+          // Normalize the old category at read time so existing voters stay blocked
+          // from casting a second vote in the merged category; stored records remain untouched.
+          const categoryKey = v.categoryId === 'cat-female-streamer-2026'
+            ? 'cat-gaming-streamer-2026'
+            : v.categoryId;
+          map[categoryKey] = v.nomineeId;
+        }
       });
       return map;
     }
