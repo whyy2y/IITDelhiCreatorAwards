@@ -2598,7 +2598,7 @@
         };
         state.nominees = state.nominees.map((n) => {
           const saved = safe[n.id];
-          if (!saved || saved.directoryVersion !== NOMINEE_DIRECTORY_VERSION) return n;
+          if (!saved || (saved.directoryVersion && saved.directoryVersion !== NOMINEE_DIRECTORY_VERSION)) return n;
           const legacy = legacyProfileIds[n.id];
           const savedHandle = typeof saved.handle === 'string' ? saved.handle.trim() : '';
           const savedImage = typeof saved.imageUrl === 'string' ? saved.imageUrl.trim() : '';
@@ -3065,7 +3065,6 @@
         await setDoc(doc(db, 'nomineeProfiles', id), {
           name, handle, platform, imageUrl,
           categoryId: original.categoryId,
-          directoryVersion: '2026-12-final',
           updatedAt: serverTimestamp(),
           updatedBy: activeUser.uid
         }, { merge: true });
@@ -3114,7 +3113,11 @@
     }
 
     async function commitAdminAdjustment(nomineeId, amountValue, directionValue, reasonValue, row = null) {
-      if (!activeUser || !isAdmin) return;
+      if (!activeUser || !isAdmin || !activeUser.emailVerified ||
+          activeUser.email?.toLowerCase() !== ADMIN_EMAIL) {
+        window.showAwardToast?.('Verified admin Google account required.', 'error');
+        return;
+      }
       const parsedAmount = Number(amountValue);
       const amount = Math.abs(parsedAmount);
       const direction = Number(directionValue) === -1 ? -1 : 1;
@@ -3127,20 +3130,28 @@
       const button = row?.querySelector('[data-quick-adjust]') || document.getElementById('admin-apply-adjustment');
       if (button) { button.disabled = true; button.textContent = 'Applying…'; }
       try {
+        // Refresh the ID token so Firestore evaluates the latest verified-admin claims.
+        await activeUser.getIdToken(true);
         await runTransaction(db, async (tx) => {
           const ref = countRef(nomineeId);
           const snap = await tx.get(ref);
           if (!snap.exists()) throw new Error('Count record is missing. Ask the admin to refresh setup.');
-          const current = Number(snap.data().totalVotes) || 0;
-          if (current + delta < 0) throw new Error('Total votes cannot go below zero.');
+          const current = Number(snap.data().totalVotes);
+          if (!Number.isSafeInteger(current) || current < 0) {
+            throw new Error('The saved vote total is invalid. Refresh the admin panel and try again.');
+          }
+          const nextTotal = current + delta;
+          if (!Number.isSafeInteger(nextTotal) || nextTotal < 0) {
+            throw new Error('Total votes cannot go below zero.');
+          }
           tx.update(ref, {
-            totalVotes: current + delta,
+            totalVotes: nextTotal,
             updatedAt: serverTimestamp(),
             lastAdjustmentId: auditRef.id
           });
           tx.set(auditRef, {
             nomineeId, delta, reason, adminUid: activeUser.uid,
-            adminEmail: activeUser.email, createdAt: serverTimestamp()
+            adminEmail: ADMIN_EMAIL, createdAt: serverTimestamp()
           });
         });
         const counts = await readCounts();
