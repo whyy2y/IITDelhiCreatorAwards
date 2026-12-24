@@ -447,7 +447,7 @@
   </div>
 
   <!-- Toast Notifications -->
-  <div id="toast-container" class="fixed top-24 right-4 sm:right-6 z-[95] flex flex-col gap-2.5 pointer-events-none max-w-[90vw]"></div>
+  <div id="toast-container" class="fixed bottom-5 right-4 sm:right-6 z-[95] flex flex-col gap-2 pointer-events-none w-[min(380px,calc(100vw-2rem))]"></div>
 
   <!-- =========================================================================
        MODAL: REGISTER / SIGN IN & GOOGLE AUTHENTICATION GATE
@@ -1416,7 +1416,14 @@
       function showToast(msg, type = 'info') {
         const container = document.getElementById('toast-container');
         if (!container) return;
+        // Prevent stacked duplicate notifications when a control is clicked repeatedly.
+        const duplicate = [...container.children].find((item) =>
+          item.dataset.toastMessage === String(msg) && item.dataset.toastType === type
+        );
+        if (duplicate) return;
         const el = document.createElement('div');
+        el.dataset.toastMessage = String(msg);
+        el.dataset.toastType = type;
         const cls =
           type === 'success'
             ? 'bg-emerald-950/95 border-emerald-400/50 text-emerald-200'
@@ -2989,7 +2996,7 @@
             row.dataset.quickRow,
             row.querySelector('[data-quick-amount]')?.value,
             row.querySelector('[data-quick-direction]')?.value,
-            row.querySelector('[data-quick-reason]')?.value,
+            row.querySelector('[data-quick-reason]')?.value || 'Admin tally correction',
             row
           );
         });
@@ -3025,7 +3032,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-[.7fr_.8fr_1.5fr_auto] gap-2 items-end">
             <label class="text-[10px] text-slate-400">Amount<input data-quick-amount type="number" min="1" step="1" value="1" class="mt-1 w-full rounded-lg bg-black border border-[#DFB974]/30 text-white px-2 py-2 text-xs" /></label>
             <label class="text-[10px] text-slate-400">Action<select data-quick-direction class="mt-1 w-full rounded-lg bg-black border border-[#DFB974]/30 text-white px-2 py-2 text-xs"><option value="1">Increase</option><option value="-1">Decrease</option></select></label>
-            <label class="col-span-2 sm:col-span-1 text-[10px] text-slate-400">Reason (required)<input data-quick-reason maxlength="240" placeholder="Reason for correction" class="mt-1 w-full rounded-lg bg-black border border-[#DFB974]/30 text-white px-2 py-2 text-xs" /></label>
+            <label class="col-span-2 sm:col-span-1 text-[10px] text-slate-400">Reason (optional)<input data-quick-reason maxlength="240" placeholder="Default: Admin tally correction" class="mt-1 w-full rounded-lg bg-black border border-[#DFB974]/30 text-white px-2 py-2 text-xs" /></label>
             <button type="button" data-quick-adjust class="col-span-2 sm:col-span-1 rounded-lg px-3 py-2 text-xs font-black bg-gradient-to-r from-[#F7E0AE] via-[#DFB974] to-[#B78E46] text-slate-950">Apply</button>
           </div>
         </div>`).join('');
@@ -3108,7 +3115,7 @@
       const nomineeId = document.getElementById('admin-nominee')?.value;
       const amount = document.getElementById('admin-delta')?.value;
       const direction = document.getElementById('admin-direction')?.value;
-      const reason = document.getElementById('admin-reason')?.value || '';
+      const reason = document.getElementById('admin-reason')?.value || 'Admin tally correction';
       await commitAdminAdjustment(nomineeId, amount, direction, reason, null);
     }
 
