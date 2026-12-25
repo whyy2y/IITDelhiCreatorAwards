@@ -2325,11 +2325,17 @@
         }
 
         const pal = ACCENT_PALETTES[category.accent] || ACCENT_PALETTES.gold;
+        // Keep nominees in their original directory order. Do not reorder cards
+        // after a vote, otherwise the selected creator jumps to the first position
+        // and can look like the vote was recorded for the first nominee.
         const nomineesInCat = state.nominees
-          .filter((n) => n.categoryId === category.id)
-          .sort((a, b) => (Number(b.votes) || 0) - (Number(a.votes) || 0));
+          .filter((n) => n.categoryId === category.id);
 
         const totalCatVotes = nomineesInCat.reduce((sum, n) => sum + (Number(n.votes) || 0), 0);
+        const leaderNominee = nomineesInCat.reduce((leader, n) =>
+          !leader || (Number(n.votes) || 0) > (Number(leader.votes) || 0) ? n : leader,
+          null
+        );
         const myVoteId = state.userVotes ? state.userVotes[category.id] : null;
         const hasVotedInCat = Boolean(myVoteId);
 
@@ -2337,7 +2343,7 @@
           .map((nominee, idx) => {
             const votes = Number(nominee.votes) || 0;
             const pct = totalCatVotes > 0 ? Math.round((votes / totalCatVotes) * 100) : 0;
-            const isLeader = idx === 0 && votes > 0;
+            const isLeader = Boolean(leaderNominee && leaderNominee.id === nominee.id && votes > 0);
             const isMyVote = myVoteId === nominee.id;
 
             let btnClass =
