@@ -2486,7 +2486,7 @@
               openAuthModal(nominee.id);
               return;
             }
-            castVote(nominee);
+            requestVote(nominee);
           });
         });
       }
@@ -2552,12 +2552,28 @@
           const target = state.nominees.find((n) => n.id === pendingVoteNomineeId);
           pendingVoteNomineeId = null;
           if (target) {
-            castVote(target);
+            requestVote(target);
             return;
           }
         }
         SoundFX.playSoftTap();
       }
+
+      // Ask for an explicit final confirmation before any vote is written.
+      // The same confirmation is used when a voter signs in after selecting a nominee.
+      function requestVote(nominee) {
+        if (!nominee) return;
+        if (!state.voterProfile) {
+          openAuthModal(nominee.id);
+          return;
+        }
+        const confirmed = window.confirm(
+          `Confirm your vote for ${nominee.name}?\n\nYou can vote only once in this category. This vote cannot be changed after submission.`
+        );
+        if (confirmed) castVote(nominee);
+      }
+
+      const votesInProgress = new Set();
 
       async function castVote(nominee) {
         if (!nominee) return;
@@ -2565,6 +2581,7 @@
           openAuthModal(nominee.id);
           return;
         }
+        if (votesInProgress.has(nominee.id)) return;
         if (state.userVotes && state.userVotes[nominee.categoryId]) {
           showToast('You have already submitted your vote in this category.', 'error');
           return;
@@ -2573,6 +2590,19 @@
           showToast('Secure voting is not ready yet. Please refresh in a moment.', 'error');
           return;
         }
+
+        // Give instant feedback and block repeat clicks while Firebase responds.
+        votesInProgress.add(nominee.id);
+        const voteButton = [...document.querySelectorAll('.vote-action-btn')]
+          .find((button) => button.getAttribute('data-vote-nominee') === nominee.id);
+        const originalButtonHtml = voteButton?.innerHTML;
+        if (voteButton) {
+          voteButton.disabled = true;
+          voteButton.setAttribute('aria-busy', 'true');
+          voteButton.classList.add('opacity-80', 'cursor-wait');
+          voteButton.innerHTML = '<span class="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></span><span>Submitting vote...</span>';
+        }
+
         const categoryTitle =
           state.categories.find((c) => c.id === nominee.categoryId)?.title || 'this category';
         try {
@@ -2595,6 +2625,14 @@
         } catch (error) {
           console.error('Secure vote failed:', error);
           showToast(error?.message || 'Vote could not be saved. Please try again.', 'error');
+        } finally {
+          votesInProgress.delete(nominee.id);
+          if (voteButton?.isConnected) {
+            voteButton.disabled = false;
+            voteButton.removeAttribute('aria-busy');
+            voteButton.classList.remove('opacity-80', 'cursor-wait');
+            if (originalButtonHtml) voteButton.innerHTML = originalButtonHtml;
+          }
         }
       }
 
@@ -2648,7 +2686,7 @@
         if (!deferPendingVote && pendingVoteNomineeId && profile) {
           const pending = state.nominees.find((n) => n.id === pendingVoteNomineeId);
           pendingVoteNomineeId = null;
-          if (pending) castVote(pending);
+          if (pending) requestVote(pending);
         }
       };
       window.refreshAwardCounts = (countMap) => {
