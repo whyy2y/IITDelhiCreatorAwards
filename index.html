@@ -475,7 +475,7 @@
 
       <h3 class="text-2xl font-black text-white mb-1">Voter Pass Verification</h3>
       <p class="text-xs sm:text-sm text-slate-400 mb-5">
-        Google account se sign in karke har category mein ek verified vote cast karo.
+        Sign in with your Google account to cast one verified vote in each category.
       </p>
 
       <!-- Google-only authentication; email/password options are intentionally disabled. -->
@@ -627,13 +627,13 @@
         <span>Continue with Google Account</span>
       </button>
       <p class="mt-3 text-[10px] leading-relaxed text-slate-500">
-        Privacy notice: Google sign-in provides your account identity to verify access. The voting system stores a unique account ID, your selected category and creator, and the vote timestamp to prevent repeat voting. Your email address is not copied into the vote record. Authorized event administrators can access vote records for election integrity and support. Data is stored in Firebase; the event organizer must publish its retention period and privacy contact before public voting opens.
+        Google sign-in verifies your account. The voting system stores a unique account ID, your selected category and creator, and the vote timestamp to prevent repeat voting. Your email address is not copied into the vote record. Authorized event administrators can access vote records for election integrity and support. Data is stored securely in Firebase.
       </p>
 
       <!-- Instant Gmail Quick-Pass Box -->
       <form id="google-quick-pass-form" class="hidden mt-3.5 p-3.5 rounded-2xl bg-black/75 border border-[#DFB974]/35 space-y-2.5">
         <p class="text-[11px] text-[#F7E0AE] font-semibold">
-          Verify your Google / Gmail address to continue:
+          Enter your Google account email address to continue:
         </p>
         <input
           id="google-quick-email"
@@ -2977,7 +2977,7 @@
                 <p id="admin-current-count" class="text-center text-sm text-[#F7E0AE]"></p>
                 <p class="text-[11px] leading-relaxed text-slate-500">This changes the tally only. Original voter records remain immutable and are not removed.</p>
                 <div class="border-t border-white/10 pt-4 mt-4 space-y-3">
-                  <div><h3 class="text-white font-bold">Reset vote totals</h3><p class="text-[11px] text-slate-500 mt-1">All categories ya sirf selected category ke sabhi nominees ke vote totals zero karo.</p></div>
+                  <div><h3 class="text-white font-bold">Reset vote totals</h3><p class="text-[11px] text-slate-500 mt-1">Reset vote totals for every category or only the selected category.</p></div>
                   <label class="block text-[11px] uppercase tracking-wider font-bold text-slate-400">Select category</label>
                   <select id="admin-reset-category" class="w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3"></select>
                   <div class="grid sm:grid-cols-2 gap-2">
@@ -2987,7 +2987,7 @@
                   <p class="text-[10px] leading-relaxed text-slate-500">Reset sirf displayed vote totals ko zero karta hai. Existing voter records preserve rahenge, isliye same account dobara vote nahi kar sakta. Har reset activity log mein record hoga.</p>
                 </div>
                 <div class="border-t border-white/10 pt-4 mt-4 space-y-3">
-                  <div><h3 class="text-white font-bold">Custom votes for each nominee</h3><p class="text-[11px] text-slate-500 mt-1">Har nominee ke saamne amount, increase/decrease aur reason set karke audited adjustment apply karo.</p></div>
+                  <div><h3 class="text-white font-bold">Custom votes for each nominee</h3><p class="text-[11px] text-slate-500 mt-1">Set an amount, choose increase or decrease, and provide a reason to apply an audited adjustment for each nominee.</p></div>
                   <div id="admin-nominee-vote-list" class="space-y-3"></div>
                 </div>
               </div>
@@ -3101,7 +3101,7 @@
       } catch (error) {
         console.error('Vote total reset failed:', error);
         const message = String(error?.code || '').includes('permission-denied')
-          ? 'Firebase rules blocked the reset. Admin UPDATE access to nomineeCounts and CREATE access to adminAdjustments are required.'
+          ? 'Reset failed because Firestore denied the write. Confirm that the latest rules are published and that you are signed in with the verified administrator account.'
           : (error.message || 'Could not reset vote totals.');
         window.showAwardToast?.(message, 'error');
       } finally {
