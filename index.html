@@ -2594,6 +2594,7 @@
 
       // Narrow bridge used by the Firebase module; no credentials or trusted data live in localStorage.
       window.getAwardNominees = () => state.nominees.map((n) => ({ ...n }));
+      window.getAwardCategories = () => INITIAL_CATEGORIES.map((category) => ({ id: category.id, title: category.title }));
       window.getInitialAwardNominees = () => buildInitialNominees().map((n) => ({ ...n }));
       window.applyFirebaseNomineeOverrides = (overrides) => {
         const safe = overrides || {};
@@ -2976,6 +2977,16 @@
                 <p id="admin-current-count" class="text-center text-sm text-[#F7E0AE]"></p>
                 <p class="text-[11px] leading-relaxed text-slate-500">This changes the tally only. Original voter records remain immutable and are not removed.</p>
                 <div class="border-t border-white/10 pt-4 mt-4 space-y-3">
+                  <div><h3 class="text-white font-bold">Reset vote totals</h3><p class="text-[11px] text-slate-500 mt-1">All categories ya sirf selected category ke sabhi nominees ke vote totals zero karo.</p></div>
+                  <label class="block text-[11px] uppercase tracking-wider font-bold text-slate-400">Select category</label>
+                  <select id="admin-reset-category" class="w-full rounded-xl bg-black border border-[#DFB974]/35 text-white px-3 py-3"></select>
+                  <div class="grid sm:grid-cols-2 gap-2">
+                    <button type="button" id="admin-reset-one-category" class="w-full rounded-xl py-3 bg-white/10 border border-[#DFB974]/40 text-[#F7E0AE] font-bold">Reset selected category</button>
+                    <button type="button" id="admin-reset-all-categories" class="w-full rounded-xl py-3 bg-rose-950/70 border border-rose-400/40 text-rose-200 font-bold">Reset all categories</button>
+                  </div>
+                  <p class="text-[10px] leading-relaxed text-slate-500">Reset sirf displayed vote totals ko zero karta hai. Existing voter records preserve rahenge, isliye same account dobara vote nahi kar sakta. Har reset activity log mein record hoga.</p>
+                </div>
+                <div class="border-t border-white/10 pt-4 mt-4 space-y-3">
                   <div><h3 class="text-white font-bold">Custom votes for each nominee</h3><p class="text-[11px] text-slate-500 mt-1">Har nominee ke saamne amount, increase/decrease aur reason set karke audited adjustment apply karo.</p></div>
                   <div id="admin-nominee-vote-list" class="space-y-3"></div>
                 </div>
@@ -2987,6 +2998,8 @@
         panel.querySelector('#close-firebase-admin').addEventListener('click', () => panel.classList.add('hidden'));
         panel.querySelector('#admin-nominee').addEventListener('change', updateAdminCountLabel);
         panel.querySelector('#admin-apply-adjustment').addEventListener('click', applyAdminAdjustment);
+        panel.querySelector('#admin-reset-one-category').addEventListener('click', () => resetAdminVoteTotals('category'));
+        panel.querySelector('#admin-reset-all-categories').addEventListener('click', () => resetAdminVoteTotals('all'));
         panel.querySelector('#admin-nominee-vote-list').addEventListener('click', (event) => {
           const button = event.target.closest('[data-quick-adjust]');
           if (!button) return;
@@ -3009,6 +3022,11 @@
       const options = nominees.map((n) => `<option value="${escapeHtml(n.id)}">${escapeHtml(n.name)} — ${escapeHtml(n.handle || '')}</option>`).join('');
       panel.querySelector('#admin-nominee').innerHTML = options;
       panel.querySelector('#admin-edit-nominee').innerHTML = options;
+      const categorySelect = panel.querySelector('#admin-reset-category');
+      const categoryTitles = new Map((window.getAwardCategories?.() || []).map((category) => [category.id, category.title]));
+      const categories = [...new Set(nominees.map((n) => n.categoryId))]
+        .map((id) => [id, categoryTitles.get(id) || id]);
+      categorySelect.innerHTML = categories.map(([id, title]) => `<option value="${escapeHtml(id)}">${escapeHtml(title)}</option>`).join('');
       renderAdminNomineeVoteList();
       const counts = nominees.reduce((a,n)=>a+(Number(n.votes)||0),0);
       panel.querySelector('#admin-stat-creators').textContent = String(nominees.length);
@@ -3017,6 +3035,78 @@
       panel.classList.remove('hidden'); panel.classList.add('flex');
       loadCreatorEditor();
       updateAdminCountLabel();
+    }
+
+    async function resetAdminVoteTotals(scope) {
+      if (!activeUser || !isAdmin || !activeUser.emailVerified ||
+          activeUser.email?.toLowerCase() !== ADMIN_EMAIL) {
+        window.showAwardToast?.('Verified admin Google account required.', 'error');
+        return;
+      }
+      const nominees = window.getAwardNominees?.() || [];
+      const categoryId = document.getElementById('admin-reset-category')?.value;
+      const targets = scope === 'all'
+        ? nominees
+        : nominees.filter((n) => n.categoryId === categoryId);
+      if (!targets.length) {
+        window.showAwardToast?.('No nominees found for this selection.', 'error');
+        return;
+      }
+      const categoryTitle = (window.getAwardCategories?.() || []).find((category) => category.id === categoryId)?.title;
+      const scopeLabel = scope === 'all' ? 'ALL categories' : (categoryTitle || categoryId);
+      const confirmed = window.confirm(
+        `Confirm reset? This will set vote totals of ${targets.length} nominees in ${scopeLabel} to ZERO. Existing voter records will NOT be deleted, so voters cannot vote again.`
+      );
+      if (!confirmed) return;
+
+      const buttons = [
+        document.getElementById('admin-reset-one-category'),
+        document.getElementById('admin-reset-all-categories')
+      ].filter(Boolean);
+      buttons.forEach((button) => { button.disabled = true; button.dataset.oldText = button.textContent; button.textContent = 'Resetting…'; });
+      try {
+        await activeUser.getIdToken(true);
+        // Each nominee count and one audit entry are committed atomically.
+        const batch = writeBatch(db);
+        const resetIds = [];
+        for (const nominee of targets) {
+          batch.set(countRef(nominee.id), {
+            totalVotes: 0,
+            updatedAt: serverTimestamp(),
+            lastResetBy: activeUser.uid
+          }, { merge: true });
+          resetIds.push(nominee.id);
+        }
+        const auditRef = doc(collection(db, 'adminAdjustments'));
+        batch.set(auditRef, {
+          type: 'vote-total-reset',
+          scope,
+          categoryId: scope === 'category' ? categoryId : null,
+          nomineeIds: resetIds,
+          nomineeCount: resetIds.length,
+          reason: scope === 'all' ? 'Admin reset: all categories' : `Admin reset: ${scopeLabel}`,
+          adminUid: activeUser.uid,
+          adminEmail: ADMIN_EMAIL,
+          createdAt: serverTimestamp()
+        });
+        await batch.commit();
+        const counts = await readCounts();
+        window.refreshAwardCounts?.(counts);
+        renderAdminNomineeVoteList();
+        updateAdminCountLabel();
+        const total = Object.values(counts).reduce((sum, value) => sum + (Number(value) || 0), 0);
+        const stat = document.getElementById('admin-stat-votes');
+        if (stat) stat.textContent = total.toLocaleString();
+        window.showAwardToast?.(`Reset complete: ${resetIds.length} nominees now have zero votes. Voter records preserved.`, 'success');
+      } catch (error) {
+        console.error('Vote total reset failed:', error);
+        const message = String(error?.code || '').includes('permission-denied')
+          ? 'Firebase rules blocked the reset. Admin UPDATE access to nomineeCounts and CREATE access to adminAdjustments are required.'
+          : (error.message || 'Could not reset vote totals.');
+        window.showAwardToast?.(message, 'error');
+      } finally {
+        buttons.forEach((button) => { button.disabled = false; button.textContent = button.dataset.oldText || (button.id === 'admin-reset-all-categories' ? 'Reset all categories' : 'Reset selected category'); });
+      }
     }
 
     function renderAdminNomineeVoteList() {
@@ -3097,7 +3187,10 @@
           const a = d.data();
           const date = a.createdAt?.toDate ? a.createdAt.toDate().toLocaleString() : 'Recent';
           const nominee = (window.getAwardNominees?.() || []).find(n=>n.id===a.nomineeId);
-          return `<div class="rounded-xl bg-white/[.04] border border-white/10 p-3"><div class="flex justify-between gap-3"><strong class="text-white">${escapeHtml(nominee?.name || a.nomineeId)}</strong><span class="${a.delta>=0?'text-emerald-300':'text-rose-300'} font-bold">${a.delta>0?'+':''}${Number(a.delta)||0}</span></div><p class="text-slate-400 mt-1">${escapeHtml(a.reason || '')}</p><p class="text-slate-500 mt-1">${escapeHtml(date)}</p></div>`;
+          const isReset = a.type === 'vote-total-reset';
+          const activityTitle = isReset ? `Vote totals reset (${Number(a.nomineeCount) || 0} nominees)` : (nominee?.name || a.nomineeId || 'Admin adjustment');
+          const activityValue = isReset ? 'RESET' : `${a.delta>0?'+':''}${Number(a.delta)||0}`;
+          return `<div class="rounded-xl bg-white/[.04] border border-white/10 p-3"><div class="flex justify-between gap-3"><strong class="text-white">${escapeHtml(activityTitle)}</strong><span class="${isReset?'text-rose-300':a.delta>=0?'text-emerald-300':'text-rose-300'} font-bold">${activityValue}</span></div><p class="text-slate-400 mt-1">${escapeHtml(a.reason || '')}</p><p class="text-slate-500 mt-1">${escapeHtml(date)}</p></div>`;
         }).join('');
       } catch (error) {
         target.textContent = 'Could not load activity. Check adminAdjustments read rules.';
